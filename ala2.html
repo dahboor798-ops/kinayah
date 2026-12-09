@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#176b58">
+<title>مسعف الملعب | لعبة الإصابات الرياضية</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+:root{
+  --green:#176b58;--green2:#23866e;--mint:#e8f5ef;--gold:#f4c95d;
+  --ink:#183b35;--muted:#60756f;--paper:#fffdf8;--red:#c94b4b;
+  --shadow:0 12px 32px rgba(24,75,62,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Amiri",Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#e8f5ef 0%,#f8f4e8 55%,#eaf2f8 100%);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(100% - 28px,980px);margin:auto;padding:22px 0 34px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:54px;height:54px;border-radius:17px;background:var(--green);color:white;display:grid;place-items:center;font-size:30px;box-shadow:var(--shadow)}
+.brand h1{font-size:clamp(23px,4vw,34px);margin:0;color:var(--green);line-height:1.1}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:16px}
+.pill{background:#fff;border:1px solid #d8e9e1;border-radius:999px;padding:7px 14px;color:var(--green);font-weight:bold;white-space:nowrap}
+.hero{background:var(--green);color:#fff;border-radius:26px;padding:25px clamp(18px,4vw,34px);display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:center;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:230px;height:230px;border:28px solid rgba(255,255,255,.08);border-radius:50%;left:-55px;top:-105px}
+.hero h2{font-size:clamp(25px,4vw,38px);margin:0 0 8px}
+.hero p{font-size:19px;line-height:1.6;margin:0;color:#e5f4ed}
+.hero-art{text-align:center;font-size:clamp(68px,10vw,105px);filter:drop-shadow(0 8px 5px #0d514444)}
+.instructions{margin:18px 0;background:#fff;border:1px solid #e3eee8;border-radius:18px;padding:13px 18px;display:flex;gap:12px;align-items:center;color:var(--muted);box-shadow:0 5px 16px #204b3d0a}
+.instructions strong{color:var(--green)}
+.game{background:var(--paper);border:1px solid #e7e5d9;border-radius:26px;padding:clamp(17px,4vw,30px);box-shadow:var(--shadow)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+.progress-label{font-weight:bold;color:var(--green);font-size:17px}
+.score{background:#fff3cf;color:#775b0d;border-radius:999px;padding:6px 13px;font-weight:bold}
+.track{height:10px;background:#e7eee9;border-radius:99px;overflow:hidden;margin-bottom:23px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#2b9b79,#8bcf9f);transition:width .35s}
+.scene{display:flex;align-items:center;gap:15px;margin-bottom:14px}
+.scene-icon{width:76px;height:76px;flex:none;border-radius:22px;background:var(--mint);display:grid;place-items:center;font-size:42px}
+.scene h3{font-size:clamp(22px,3.5vw,29px);margin:0 0 3px}
+.scene p{font-size:18px;color:var(--muted);margin:0;line-height:1.45}
+.question{font-size:22px;font-weight:bold;margin:18px 0 13px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{background:#fff;border:2px solid #e0e9e3;border-radius:16px;padding:14px 16px;text-align:right;color:var(--ink);font-size:19px;line-height:1.4;min-height:74px;transition:.18s}
+.answer:hover{border-color:var(--green2);transform:translateY(-2px);background:#f7fcf9}
+.answer:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.answer.correct{border-color:#25966d;background:#e8f7ef}
+.answer.wrong{border-color:#d76a6a;background:#fff0ef}
+.answer:disabled{cursor:default;transform:none}
+.feedback{display:none;margin-top:16px;border-radius:16px;padding:14px 17px;font-size:18px;line-height:1.5}
+.feedback.show{display:block}
+.feedback.good{background:#e8f7ef;color:#145b42;border:1px solid #b9e5ce}
+.feedback.bad{background:#fff3e8;color:#7a4a19;border:1px solid #f2d4b4}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.btn{border:0;border-radius:14px;padding:11px 24px;font-size:19px;font-weight:bold}
+.primary{background:var(--green);color:white;box-shadow:0 5px 12px #176b5830}
+.primary:hover{background:#105543}
+.secondary{background:#edf3ef;color:var(--green)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.start,.finish{text-align:center;padding:15px 4px}
+.big-emoji{font-size:78px;margin:0 0 8px}
+.start h2,.finish h2{font-size:31px;color:var(--green);margin:5px 0}
+.start p,.finish p{font-size:20px;color:var(--muted);line-height:1.6;max-width:650px;margin:8px auto 20px}
+.start .btn,.finish .btn{min-width:190px}
+.result-circle{width:132px;height:132px;border-radius:50%;background:var(--mint);border:8px solid #b9e5ce;margin:14px auto;display:grid;place-items:center;color:var(--green);font-size:34px;font-weight:bold}
+.tip{margin-top:19px;padding:13px 16px;background:#f2f7fb;border-right:5px solid #6b9db6;border-radius:12px;color:#3e6171;font-size:17px;line-height:1.5}
+footer{text-align:center;color:#6e817a;font-size:15px;margin-top:17px}
+@media(max-width:650px){.hero{grid-template-columns:1fr;text-align:center}.hero-art{display:none}.answers{grid-template-columns:1fr}.scene{align-items:flex-start}.scene-icon{width:62px;height:62px;font-size:34px}.controls{flex-wrap:wrap}.controls .btn{flex:1}.pill{font-size:14px;padding:6px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo">✚</div><div><h1>مسعف الملعب</h1><p>لعبة تفاعلية عن الإصابات الرياضية</p></div></div>
+  <div class="pill">التربية الرياضية • الصف الرابع</div>
+</header>
+
+<section class="hero">
+  <div><h2>هل أنت مستعد لتكون مسعفاً واعياً؟</h2><p>اختر التصرف الصحيح في مواقف تحدث في الملعب، وساعد زملاءك على المحافظة على سلامتهم.</p></div>
+  <div class="hero-art" aria-hidden="true">🧑‍⚕️🏅</div>
+</section>
+
+<div class="instructions"><span style="font-size:26px">💡</span><div><strong>طريقة اللعب:</strong> اقرأ الموقف، ثم اختر الإجابة الأنسب. ستحصل على نقطة عند كل إجابة صحيحة، مع توضيح يساعدك على التعلم.</div></div>
+
+<main class="game" aria-live="polite">
+  <section id="startScreen" class="start">
+    <div class="big-emoji">🏟️</div>
+    <h2>مهمة إنقاذ في الملعب!</h2>
+    <p>ستواجه 8 مواقف قصيرة. فكّر بهدوء، ولا تنسَ: سلامة المصاب أولاً، واستدعاء المعلم عند حدوث الإصابة.</p>
+    <button class="btn primary" id="startBtn">ابدأ اللعبة</button>
+    <div class="tip">تذكّر: لا تحرّك الجزء المصاب، ولا تتجمع حول المصاب. اطلب مساعدة المعلم دائماً.</div>
+  </section>
+
+  <section id="quizScreen" class="hidden">
+    <div class="topline"><div class="progress-label" id="counter">الموقف 1 من 8</div><div class="score">⭐ النقاط: <span id="score">0</span></div></div>
+    <div class="track"><div class="fill" id="progress"></div></div>
+    <div class="scene"><div class="scene-icon" id="sceneIcon">🤕</div><div><h3 id="sceneTitle">موقف في الملعب</h3><p id="sceneText"></p></div></div>
+    <div class="question" id="questionText">ماذا تفعل؟</div>
+    <div class="answers" id="answers"></div>
+    <div id="feedback" class="feedback" role="status"></div>
+    <div class="controls"><button class="btn secondary" id="restartBtn">إعادة اللعبة</button><button class="btn primary" id="nextBtn" disabled>الموقف التالي ←</button></div>
+  </section>
+
+  <section id="finishScreen" class="finish hidden">
+    <div class="big-emoji" id="finishEmoji">🏆</div>
+    <h2 id="finishTitle">أحسنت يا بطل السلامة!</h2>
+    <div class="result-circle"><span id="finalScore">0/8</span></div>
+    <p id="resultText"></p>
+    <button class="btn primary" id="playAgainBtn">العب مرة أخرى</button>
+    <div class="tip">رسالتنا: نمارس الرياضة بأمان، ونحافظ على الهدوء، ونطلب مساعدة المعلم عند الإصابة. رقم الطوارئ في الأردن: <strong>911</strong>.</div>
+  </section>
+</main>
+<footer>إعداد تعليمي وفق درس «الإصابات الرياضية» ونتاجات هرم بلوم • تصميم الأستاذ علاء العبد</footer>
+</div>
+<script>
+const questions = [
+ {icon:"🤕",title:"زميلك سقط على أرض الملعب",scene:"تألم زميلك بعد سقوطه، وبدأ بعض الطلاب يركضون نحوه.",q:"ما التصرف الأفضل أولاً؟",a:["أصرخ وأركض مع الجميع نحوه","أحافظ على الهدوء وأستدعي المعلم","أطلب منه الوقوف بسرعة"],correct:1,why:"أحسنت! الهدوء واستدعاء المعلم يساعدان على تقديم المساعدة بطريقة آمنة."},
+ {icon:"🦵",title:"ألم في الساق",scene:"يشتكي زميلك من ألم شديد في ساقه بعد اصطدامه بلاعب آخر.",q:"ماذا يجب أن تتجنب؟",a:["إبعاد الطلاب عن المكان","إخبار المعلم بما حدث","تحريك الساق المصابة"],correct:2,why:"صحيح. لا تحرّك الجزء المصاب؛ فقد تزيد الحركة الإصابة سوءاً. اطلب مساعدة المعلم."},
+ {icon:"👥",title:"تجمع حول المصاب",scene:"سقط لاعب، فتجمع عدد كبير من الطلاب حوله.",q:"لماذا يجب الابتعاد وترك مساحة حول المصاب؟",a:["حتى يستطيع المعلم الوصول إليه ومساعدته","حتى لا يرى أحد ما حدث","لأن المصاب لا يحتاج إلى مساعدة"],correct:0,why:"رائع! عدم التجمع يترك مساحة آمنة ويسمح للمعلم بالوصول إلى المصاب بسهولة."},
+ {icon:"🧊",title:"إصابة مع تورّم",scene:"تعرض زميلك لالتواء في الكاحل وظهر تورّم في المنطقة.",q:"أي خطوة من خطوات الإسعاف الأولي وردت في الدرس؟",a:["الاستمرار في اللعب","وضع الثلج بطريقة مناسبة","تدليك المنطقة بقوة"],correct:1,why:"أحسنت! الثلج من خطوات الراحة والثلج والضغط والرفع التي تعرّفنا إليها. اطلب مساعدة المعلم."},
+ {icon:"🩹",title:"جرح في اليد",scene:"لاحظت جرحاً في يد أحد زملائك أثناء النشاط الرياضي.",q:"ما التصرف الصحيح؟",a:["أتركه وحده","أضع التراب على الجرح","أستدعي المعلم وأطلب المساعدة"],correct:2,why:"إجابة صحيحة. أخبر المعلم ليقدّم المساعدة المناسبة، ولا تجرّب علاج الإصابة بنفسك."},
+ {icon:"🧍",title:"زميل لا يستطيع الحركة بسهولة",scene:"بعد الإصابة، أصبح زميلك يجد صعوبة في تحريك الجزء المصاب.",q:"ماذا تفعل؟",a:["أجبره على تحريك الجزء المصاب","أوقف النشاط وأستدعي المعلم","أطلب منه متابعة اللعب"],correct:1,why:"ممتاز! صعوبة الحركة علامة تدل على الإصابة. أوقف النشاط وأخبر المعلم ولا تجبره على الحركة."},
+ {icon:"🧑‍⚕️",title:"تقديم المساعدة",scene:"وصل المعلم إلى مكان الإصابة وبدأ بتقديم المساعدة.",q:"أي مجموعة تمثل خطوات الإسعاف الأولي المذكورة في الدرس؟",a:["الراحة، الثلج، الضغط، الرفع","الجري، القفز، التدليك، اللعب","الوقوف، التصفيق، الحركة، العودة"],correct:0,why:"صحيح! الخطوات التي تعلمناها هي: الراحة، الثلج، الضغط، الرفع، ويُفضّل أن تتم المساعدة بإرشاد شخص مؤهل."},
+ {icon:"📣",title:"تصرّف مسؤول",scene:"شاهدت زميلاً يتعرض لإصابة أثناء مباراة مدرسية.",q:"ما أفضل تصرف يجمع بين السلامة والمسؤولية؟",a:["أصوّر الموقف وأضحك","أحافظ على الهدوء، وأستدعي المعلم، وأمنع التجمع","أحرّك المصاب إلى مكان آخر"],correct:1,why:"أنت مسعف واعٍ! الهدوء واستدعاء المعلم وعدم تحريك الجزء المصاب ومنع التجمع تصرفات مسؤولة."}
+];
+let order=[],index=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function show(id){["startScreen","quizScreen","finishScreen"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function start(){order=shuffle(questions);index=0;score=0;updateScore();show("quizScreen");render()}
+function updateScore(){$("score").textContent=score}
+function render(){
+ answered=false;
+ const item=order[index];
+ $("counter").textContent=`الموقف ${index+1} من ${order.length}`;
+ $("progress").style.width=`${index/order.length*100}%`;
+ $("sceneIcon").textContent=item.icon;$("sceneTitle").textContent=item.title;$("sceneText").textContent=item.scene;$("questionText").textContent=item.q;
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("nextBtn").disabled=true;$("nextBtn").textContent=index===order.length-1?"عرض النتيجة":"الموقف التالي ←";
+ const box=$("answers");box.innerHTML="";
+ item.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=`${["أ","ب","ج"][i]}. ${answer}`;b.addEventListener("click",()=>choose(i));box.appendChild(b)});
+}
+function choose(choice){
+ if(answered)return;answered=true;
+ const item=order[index],buttons=[...$("answers").children],correct=choice===item.correct;
+ if(correct)score++;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.correct)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});
+ updateScore();
+ const fb=$("feedback");fb.className=`feedback show ${correct?"good":"bad"}`;
+ fb.innerHTML=`<strong>${correct?"⭐ إجابة صحيحة!":"💡 حاول أن تتذكر التصرف الآمن."}</strong><br>${item.why}`;
+ $("nextBtn").disabled=false;
+}
+function next(){if(!answered)return;if(index<order.length-1){index++;render()}else finish()}
+function finish(){
+ show("finishScreen");$("progress").style.width="100%";$("finalScore").textContent=`${score}/8`;
+ $("finishEmoji").textContent=score>=7?"🏆":score>=5?"🥇":"🌟";
+ $("finishTitle").textContent=score>=7?"أحسنت يا بطل السلامة!":score>=5?"عمل جيد، واصل التعلم!":"محاولة جميلة، لنراجع ونتعلم أكثر!";
+ $("resultText").textContent=`أجبت إجابة صحيحة عن ${score} من 8 مواقف. ${score===8?"لقد أتقنت التصرفات الآمنة في مواقف اللعبة.":"أعد اللعبة مرة أخرى لتتدرّب على التصرفات الصحيحة عند الإصابة."}`;
+}
+$("startBtn").addEventListener("click",start);$("nextBtn").addEventListener("click",next);
+$("restartBtn").addEventListener("click",start);$("playAgainBtn").addEventListener("click",start);
+</script>
+</body>
+</html>

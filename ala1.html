@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e6655">
+<title>مهمة إنقاذ الملعب</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800;900&display=swap');
+:root{--forest:#0e6655;--leaf:#25a47e;--lime:#c8ed76;--sky:#dff4f6;--cream:#fff9e9;--ink:#173d35;--muted:#627a70;--gold:#ffc94d;--coral:#ff806d;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#dff4f0,#f8f4df 55%,#e5f0fb);font-family:Tajawal,Arial,sans-serif;color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer}
+.app{width:min(1120px,calc(100% - 24px));margin:auto;padding:15px 0 24px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px}.brandmark{width:48px;height:48px;border-radius:15px;background:var(--forest);display:grid;place-items:center;color:white;font-size:27px;box-shadow:0 6px 0 #084c40}
+.brand h1{margin:0;font-size:clamp(21px,4vw,30px);color:var(--forest);font-weight:900}.brand small{color:var(--muted);font-size:13px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.stat{background:white;border:1px solid #d6e9df;border-radius:13px;padding:8px 12px;font-weight:800;color:var(--forest);box-shadow:0 3px 10px #174c3910}
+.hero{background:linear-gradient(110deg,#0b5d4d,#17876b);color:white;border-radius:23px;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 10px 25px #145f4c25;margin-bottom:12px}
+.hero h2{font-size:clamp(22px,4vw,30px);margin:0 0 3px;font-weight:900}.hero p{margin:0;color:#d8f3e8;font-size:16px;line-height:1.5}.hero .heroicon{font-size:52px;filter:drop-shadow(0 5px 2px #003d3333)}
+.layout{display:grid;grid-template-columns: minmax(0,1fr) 265px;gap:12px;align-items:stretch}
+.playarea{background:#fff;border:1px solid #dfebe2;border-radius:22px;padding:13px;box-shadow:0 8px 24px #184c3c12;min-width:0}
+.sidebar{display:flex;flex-direction:column;gap:10px}
+.mission{background:white;border:1px solid #dfebe2;border-radius:18px;padding:15px;box-shadow:0 8px 24px #184c3c0b}
+.mission h3{margin:0 0 8px;color:var(--forest);font-size:18px}
+.mission p{margin:0;color:var(--muted);line-height:1.55;font-size:15px}
+.missionsteps{display:grid;gap:7px;margin-top:11px}
+.step{display:flex;align-items:center;gap:9px;border-radius:11px;background:#f2f7f3;padding:8px 10px;color:#688077;font-size:14px;font-weight:700}
+.step .num{width:25px;height:25px;border-radius:8px;background:#dcebe3;display:grid;place-items:center;color:var(--forest)}
+.step.active{background:#e5f7ec;color:var(--forest);outline:2px solid #b9e5ca}
+.step.done{background:#e7f4dc;color:#286a39}.step.done .num{background:#b9e6a2}
+.levelbar{height:8px;background:#e7eee9;border-radius:20px;overflow:hidden;margin-top:11px}.levelbar span{display:block;height:100%;background:linear-gradient(90deg,#35b889,#c4e875);width:0;transition:width .4s}
+.scene{height:clamp(310px,43vw,445px);position:relative;border-radius:17px;overflow:hidden;background:linear-gradient(#a9e3f4 0 36%,#83c76c 36% 100%);border:3px solid #e7f0e8;isolation:isolate}
+.cloud{position:absolute;top:26px;left:12%;font-size:35px;opacity:.8}.sun{position:absolute;right:8%;top:17px;width:45px;height:45px;background:#ffdb67;border-radius:50%;box-shadow:0 0 0 9px #ffdf7738}
+.bleachers{position:absolute;top:27%;left:0;right:0;height:35px;background:repeating-linear-gradient(0deg,#b87b4b 0 7px,#f2c17e 7px 11px);transform:skewY(-2deg);opacity:.85}
+.pitch{position:absolute;left:5%;right:5%;bottom:5%;height:54%;border:3px solid #e7f6d9;border-radius:8px;opacity:.9}
+.pitch:before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:2px solid #e7f6d9}
+.pitch:after{content:"";position:absolute;width:85px;height:85px;border:2px solid #e7f6d9;border-radius:50%;left:calc(50% - 42px);top:calc(50% - 42px)}
+.goal{position:absolute;left:2%;bottom:31%;width:65px;height:55px;border:4px solid #fff;border-bottom:0;opacity:.85}
+.tree{position:absolute;right:2%;bottom:32%;font-size:38px}
+.character{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;gap:0;filter:drop-shadow(0 4px 2px #28542c40);user-select:none}
+.character .head{width:35px;height:35px;border-radius:50%;background:#f2bd91;border:2px solid #985c45;display:grid;place-items:center;font-size:22px;position:relative}
+.character .body{width:36px;height:43px;background:#ef684f;border-radius:13px 13px 8px 8px;border:2px solid #fff}
+.character .legs{display:flex;gap:6px}.character .legs i{width:10px;height:29px;background:#254e6d;border-radius:5px}
+.player{left:45%;top:48%;transform:translate(-50%,-50%);cursor:pointer}
+.player .body{background:#e84f46}.player .legs i{background:#263f64}
+.player .head:after{content:"!";position:absolute;top:-23px;right:-18px;background:#ffdf63;color:#704b00;border-radius:50%;font-weight:900;width:20px;height:20px;text-align:center;line-height:20px}
+.teacher{right:16%;top:48%;display:none}.teacher .body{background:#176eaa}.teacher .legs i{background:#3d4c58}
+.helper{left:13%;top:54%;display:none}.helper .body{background:#f2b83f}.helper .legs i{background:#345d7b}
+.spectator{top:37%;z-index:2;cursor:pointer}.spectator .head{width:28px;height:28px;font-size:17px}.spectator .body{width:29px;height:33px;background:#7c65bb}.spectator .legs i{height:22px;width:8px}.spectator.s1{left:27%}.spectator.s2{left:54%}.spectator.s3{left:66%}
+.ball{position:absolute;left:64%;top:70%;font-size:27px;z-index:2}
+.taplabel{position:absolute;z-index:5;bottom:12px;left:50%;transform:translateX(-50%);background:#fffdf0eF;color:#215c4a;padding:7px 14px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 3px 10px #245b3d25;white-space:nowrap}
+.hotspot{position:absolute;z-index:7;border:0;background:transparent;border-radius:50%;width:90px;height:125px;display:none}
+.hotspot:focus-visible{outline:3px dashed #ffca48}
+.toast{margin-top:10px;padding:11px 14px;border-radius:13px;background:#f0f7f3;color:var(--forest);font-weight:700;line-height:1.5;min-height:48px}
+.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:13px;padding:10px 18px;font-weight:900;font-size:16px;transition:.15s}
+.btn:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--forest);color:white;box-shadow:0 4px 0 #084c40}.primary:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 #084c40}
+.soft{background:#edf4ef;color:var(--forest)}
+.modal{position:fixed;inset:0;background:#12382fc2;display:grid;place-items:center;padding:18px;z-index:20}
+.dialog{width:min(520px,100%);background:#fffdf5;border-radius:24px;padding:25px;text-align:center;box-shadow:0 20px 60px #002c2470}
+.dialog .big{font-size:65px}.dialog h2{color:var(--forest);font-size:27px;margin:6px 0}.dialog p{color:var(--muted);line-height:1.65;font-size:17px}
+.dialog button{margin-top:10px}
+.hidden{display:none!important}
+.minirow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.tool{background:#fff;border:2px solid #dbe9df;border-radius:14px;padding:10px 13px;font-weight:800;color:var(--forest);min-width:82px}
+.tool.selected{background:#e5f7e9;border-color:#36a876}
+.dropzones{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.drop{background:#f3f7f2;border:2px dashed #b6ccbd;border-radius:12px;padding:11px 5px;min-height:72px;text-align:center;color:#668075;font-weight:800;font-size:14px}
+.drop.filled{border-style:solid;border-color:#40a678;background:#e7f6eb;color:#175b43}
+.draghint{font-size:14px;color:#60796f;text-align:center;margin:6px 0}
+footer{text-align:center;color:#688077;font-size:13px;margin:14px 0 0}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr}.missionsteps{grid-template-columns:repeat(2,1fr)}.scene{height:340px}}
+@media(max-width:480px){.app{width:calc(100% - 14px);padding-top:9px}.stats .stat{padding:6px 8px;font-size:13px}.hero{padding:13px 15px}.hero .heroicon{font-size:40px}.scene{height:310px}.spectator.s3{left:75%}.dropzones{grid-template-columns:repeat(2,1fr)}.missionsteps{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="brandmark">✚</div><div><h1>مهمة إنقاذ الملعب</h1><small>مغامرة السلامة الرياضية • الصف الرابع</small></div></div>
+ <div class="stats"><div class="stat">⭐ النجوم: <span id="stars">0</span></div><div class="stat">🏅 الشارات: <span id="badges">0</span></div></div>
+</header>
+<section class="hero"><div><h2>كن بطل السلامة!</h2><p>تحرّك في الملعب، نفّذ المهمات، وساعد زميلك المصاب بطريقة آمنة.</p></div><div class="heroicon">🧑‍⚕️⚽</div></section>
+<div class="layout">
+ <main class="playarea">
+  <div class="scene" id="scene" aria-label="ملعب رياضي تفاعلي">
+   <div class="sun"></div><div class="cloud">☁️</div><div class="bleachers"></div><div class="goal"></div><div class="tree">🌳</div>
+   <div class="pitch"></div><div class="ball">⚽</div>
+   <div class="character player" id="player" title="انقر على اللاعب المصاب"><div class="head">😣</div><div class="body"></div><div class="legs"><i></i><i></i></div></div>
+   <div class="character teacher" id="teacher"><div class="head">👨🏻</div><div class="body"></div><div class="legs"><i></i><i></i></div></div>
+   <div class="character helper" id="helper"><div class="head">🙂</div><div class="body"></div><div class="legs"><i></i><i></i></div></div>
+   <div class="character spectator s1" id="s1"><div class="head">😮</div><div class="body"></div><div class="legs"><i></i><i></i></div></div>
+   <div class="character spectator s2" id="s2"><div class="head">😮</div><div class="body"></div><div class="legs"><i></i><i></i></div></div>
+   <div class="character spectator s3" id="s3"><div class="head">😮</div><div class="body"></div><div class="legs"><i></i><i></i></div></div>
+   <div class="taplabel" id="taplabel">ابدأ المهمة من زر «ابدأ الإنقاذ»</div>
+  </div>
+  <div class="toast" id="message" role="status">مرحباً بك! أمامك مهمة لإنقاذ لاعب تعرض للإصابة أثناء المباراة.</div>
+  <div id="interaction"></div>
+  <div class="actions"><button class="btn soft" id="soundBtn">🔊 الصوت: تشغيل</button><button class="btn primary" id="startBtn">ابدأ الإنقاذ ←</button></div>
+ </main>
+ <aside class="sidebar">
+  <section class="mission"><h3>📋 مهمتك الحالية</h3><p id="missionText">ابدأ المغامرة، ثم اتبع التعليمات الظاهرة أمامك.</p><div class="levelbar"><span id="levelFill"></span></div><div class="missionsteps" id="missionsteps">
+   <div class="step active"><span class="num">1</span> اكتشف الإصابة</div><div class="step"><span class="num">2</span> أبعد المتجمهرين</div><div class="step"><span class="num">3</span> استدعِ المعلم</div><div class="step"><span class="num">4</span> اختر أدوات الإسعاف</div>
+  </div></section>
+  <section class="mission"><h3>💚 تذكّر دائماً</h3><p>حافظ على الهدوء، لا تحرّك الجزء المصاب، ولا تتجمع حول المصاب. استدعِ المعلم ليقدّم المساعدة المناسبة.</p></section>
+  <section class="mission"><h3>☎️ رقم الطوارئ</h3><p style="font-size:30px;color:#d85d4b;font-weight:900;text-align:center;margin-top:3px">911</p><p style="text-align:center">رقم الطوارئ في الأردن</p></section>
+ </aside>
+</div>
+<footer>تصميم الأستاذ علاء العبد</footer>
+</div>
+<div class="modal" id="welcome">
+ <div class="dialog"><div class="big">🏟️🩹</div><h2>مستعد لمهمة الإنقاذ؟</h2><p>أحد اللاعبين تعرض لإصابة في الملعب! مهمتك أن تكتشفه، وتُبعد المتجمهرين، وتستدعي المعلم، ثم تتعرّف إلى خطوات الإسعاف الأولي التي تعلمتها.</p><button class="btn primary" id="welcomeBtn">هيا نبدأ اللعب!</button></div>
+</div>
+<div class="modal hidden" id="finish">
+ <div class="dialog"><div class="big">🏆🌟</div><h2>أنت بطل السلامة!</h2><p id="finishText">أنجزت مهمات الإنقاذ بنجاح.</p><div class="minirow"><span class="tool">⭐ <b id="finalStars">0</b> نجوم</span><span class="tool">🏅 4 شارات</span></div><p>تذكّر: الهدوء، وإبعاد المتجمهرين، واستدعاء المعلم، وعدم تحريك الجزء المصاب.</p><button class="btn primary" id="againBtn">العب من جديد ↻</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let stage=0,stars=0,sound=true,doneCrowd=new Set(),tools=[];
+const labels=["اكتشف الإصابة","أبعد المتجمهرين","استدعِ المعلم","اختر أدوات الإسعاف"];
+function say(t){$("message").textContent=t;if(sound){try{let u=new SpeechSynthesisUtterance(t);u.lang="ar";u.rate=1.05;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}}
+function score(n=1){stars+=n;$("stars").textContent=stars}
+function refreshSteps(){document.querySelectorAll(".step").forEach((e,i)=>{e.classList.toggle("active",i===stage);e.classList.toggle("done",i<stage);e.querySelector(".num").textContent=i<stage?"✓":i+1});$("levelFill").style.width=(stage/4*100)+"%"}
+function start(){stage=0;stars=0;doneCrowd.clear();$("stars").textContent=0;$("badges").textContent=0;$("player").style.display="flex";$("teacher").style.display="none";$("helper").style.display="none";["s1","s2","s3"].forEach(x=>$(x).style.display="flex");$("interaction").innerHTML="";$("startBtn").textContent="ابدأ الإنقاذ ←";$("startBtn").disabled=false;$("taplabel").textContent="انقر على اللاعب المصاب لتبدأ";$("missionText").textContent="انقر على اللاعب الذي سقط لتتعرف إلى الموقف.";refreshSteps();say("ابدأ بالبحث عن اللاعب المصاب في الملعب.")}
+function renderStage(){
+ refreshSteps();$("badges").textContent=stage;$("interaction").innerHTML="";
+ if(stage===0){
+  $("missionText").textContent="اعثر على اللاعب الذي سقط في الملعب وانقر عليه.";
+  $("taplabel").textContent="👆 انقر على اللاعب المصاب";
+  $("player").style.cursor="pointer";
+  $("player").onclick=()=>{if(stage!==0)return;score();stage=1;$("taplabel").textContent="أحسنت!";say("وجدت اللاعب المصاب. لاحظ أنه يتألم. حافظ على الهدوء ولا تحرّك الجزء المصاب.");renderStage()};
+  say("ابحث عن اللاعب المصاب وانقر عليه.");
+ }else if(stage===1){
+  $("missionText").textContent="انقر على الطلاب المتجمعين حول المصاب لإبعادهم وترك مساحة آمنة.";
+  $("taplabel").textContent="انقر على كل متفرج ليبتعد";
+  ["s1","s2","s3"].forEach(id=>{let el=$(id);el.style.display="flex";el.style.cursor="pointer";el.onclick=()=>{if(stage!==1||doneCrowd.has(id))return;doneCrowd.add(id);el.style.display="none";score();say("أحسنت! تركنا مساحة للمعلم حتى يصل إلى المصاب.");if(doneCrowd.size===3){stage=2;renderStage()}}});
+  say("أبعد المتجمهرين عن المصاب، انقر على كل متفرج ليبتعد.");
+ }else if(stage===2){
+  $("missionText").textContent="استدعِ المعلم ليصل إلى المصاب ويقدم المساعدة المناسبة.";
+  $("taplabel").textContent="انقر على زر استدعاء المعلم";
+  $("interaction").innerHTML='<div class="minirow"><button class="btn primary" id="callTeacher">📣 استدعاء المعلم</button><button class="btn soft" id="moveInjured">تحريك المصاب</button></div>';
+  $("callTeacher").onclick=()=>{if(stage!==2)return;score(2);$("teacher").style.display="flex";$("helper").style.display="flex";say("وصل المعلم! هذا هو التصرف الصحيح. لا تحرّك الجزء المصاب واتبع إرشادات المعلم.");stage=3;renderStage()};
+  $("moveInjured").onclick=()=>{say("انتبه! لا تحرّك الجزء المصاب. التصرف الصحيح هو استدعاء المعلم.");};
+ }else if(stage===3){
+  $("missionText").textContent="اختر بطاقات خطوات الإسعاف الأولي الأربع وضع كل بطاقة في مكانها.";
+  $("taplabel").textContent="اسحب البطاقات أو انقر عليها ثم اختر مكانها";
+  const names=["الراحة","الثلج","الضغط","الرفع"],icons=["🛑","🧊","🩹","🦶"];
+  $("interaction").innerHTML='<p class="draghint">اسحب البطاقة إلى مكانها، أو انقر عليها ثم انقر على الخانة المناسبة.</p><div class="minirow" id="tools"></div><div class="dropzones" id="drops"></div>';
+  names.forEach((name,i)=>{let b=document.createElement("button");b.className="tool";b.draggable=true;b.textContent=icons[i]+" "+name;b.dataset.tool=name;b.onclick=()=>selectTool(name,b);b.ondragstart=e=>e.dataTransfer.setData("text/plain",name);$("tools").appendChild(b)});
+  names.forEach((name,i)=>{let d=document.createElement("button");d.className="drop";d.textContent="ضع هنا: "+["الأولى","الثانية","الثالثة","الرابعة"][i];d.dataset.expected=name;d.onclick=()=>{if(window.selectedTool)place(name,d)};d.ondragover=e=>e.preventDefault();d.ondrop=e=>{e.preventDefault();place(e.dataTransfer.getData("text/plain"),d)};$("drops").appendChild(d)});
+  say("أكمل المهمة الأخيرة. ضع الراحة والثلج والضغط والرفع في الخانات.");
+ }
+}
+window.selectedTool=null;
+function selectTool(name,button){window.selectedTool=name;document.querySelectorAll("#tools .tool").forEach(x=>x.classList.toggle("selected",x===button));say("اخترت "+name+". الآن اختر الخانة المناسبة.");}
+function place(name,drop){
+ if(stage!==3||drop.classList.contains("filled"))return;
+ if(name!==drop.dataset.expected){say("ليست هذه الخانة المناسبة. حاول مرة أخرى.");return}
+ drop.classList.add("filled");drop.textContent="✓ "+name;score();window.selectedTool=null;
+ document.querySelectorAll("#tools .tool").forEach(x=>{if(x.dataset.tool===name){x.disabled=true;x.classList.add("selected")}else x.classList.remove("selected")});
+ if(document.querySelectorAll("#drops .filled").length===4){$("badges").textContent="4";$("levelFill").style.width="100%";setTimeout(()=>{$("finishText").textContent="أنجزت المهمات الأربع وجمعت "+stars+" نجوم. لقد عرفت كيف تتصرف بأمان عند حدوث إصابة رياضية."; $("finalStars").textContent=stars;$("finish").classList.remove("hidden")},550)}
+}
+$("welcomeBtn").onclick=()=>{$("welcome").classList.add("hidden");start()};
+$("startBtn").onclick=()=>{if(stage===0)renderStage()};
+$("againBtn").onclick=()=>{$("finish").classList.add("hidden");start()};
+$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent=sound?"🔊 الصوت: تشغيل":"🔇 الصوت: إيقاف";if(!sound&&speechSynthesis)speechSynthesis.cancel()};
+</script>
+</body>
+</html>
