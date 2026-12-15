@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#10213d">
+<title>مكونات الحاسوب | درس مصغر تفاعلي مطوّر</title>
+<style>
+:root{
+  --navy:#10213d;
+  --navy2:#1a355b;
+  --cyan:#5ce1ee;
+  --gold:#ffd166;
+  --ink:#14233c;
+  --muted:#d0d9e8;
+  --green:#4bd4a0;
+  --red:#ff778d;
+  --orange:#fb923c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071020;color:#fff;font-family:"Segoe UI",Tahoma,"Traditional Arabic",Arial,sans-serif}
+body{display:grid;place-items:center}
+.deck{position:relative;width:min(100vw,177.7778vh);height:min(100vh,56.25vw);aspect-ratio:16/9;overflow:hidden;background:radial-gradient(ellipse at 16% 12%,#294c72 0,#1b3559 28%,#10213d 72%);box-shadow:0 12px 45px #0008}
+.deck:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(30deg,#fff 1px,transparent 1px),linear-gradient(120deg,#fff 1px,transparent 1px);background-size:46px 46px}
+
+.top{position:absolute;z-index:20;top:1.8%;left:2.5%;right:2.5%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:clamp(10px,1.05vw,16px);font-weight:800;color:#e5efff;display:flex;align-items:center;gap:8px}
+.top-controls{display:flex;align-items:center;gap:8px}
+.score-pill{background:#176b54;border:1px solid var(--green);border-radius:999px;padding:3px 11px;color:#fff;font-size:clamp(10px,1.05vw,15px);font-weight:800}
+.timer{display:flex;align-items:center;gap:6px;background:#07152bdc;border:1px solid #5ce1ee88;border-radius:999px;padding:3px 11px;color:var(--gold);font-size:clamp(11px,1.2vw,17px);font-weight:900;font-variant-numeric:tabular-nums}
+.timer small{font-size:.55em;color:#cbd7e9;font-weight:700}
+.timer.warn{color:var(--red);border-color:var(--red)}
+.fs-btn{background:#ffffff18;border:1px solid #ffffff45;color:#fff;border-radius:999px;padding:3px 10px;font-size:clamp(10px,.95vw,13.5px);font-weight:700;cursor:pointer}
+.fs-btn:hover{background:#5ce1ee2b;border-color:var(--cyan)}
+
+.slide{position:absolute;inset:8% 3% 10.5%;display:none;align-items:center;justify-content:center;min-height:0;overflow:hidden}
+.slide.active{display:flex;animation:appear .25s ease}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.content{width:100%;height:100%;max-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;padding:.4% 1%;gap:clamp(4px,.65vh,8px)}
+.kicker{font-size:clamp(9px,.9vw,13px);font-weight:900;color:var(--cyan);letter-spacing:.02em}
+h1{font-size:clamp(25px,4vw,56px);line-height:1.12;margin:0;font-weight:900}
+h2{font-size:clamp(17px,2.3vw,33px);line-height:1.18;margin:0;font-weight:900}
+h3{font-size:clamp(12px,1.3vw,18px);margin:0}
+p{font-size:clamp(9.5px,1vw,14.5px);line-height:1.45;color:var(--muted);margin:0;max-width:960px}
+.gold{color:var(--gold)}.cyan{color:var(--cyan)}.green{color:var(--green)}
+.hero-icon{width:clamp(58px,8.5vw,115px);height:clamp(58px,8.5vw,115px);display:flex;align-items:center;justify-content:center}
+.hero-icon svg,.card .icon svg,.device-show .icon svg{width:100%;height:100%}
+.hero-emoji{font-size:clamp(40px,6vw,84px);line-height:1}
+.credits{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:.4%}
+.credit{border:1px solid #ffffff3b;background:#ffffff0c;border-radius:10px;padding:4px 11px;font-size:clamp(9px,.9vw,13.5px)}
+
+.card-row{width:min(940px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,.9vw,12px)}
+.card-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{min-width:0;background:#ffffff10;border:1px solid #ffffff32;border-radius:14px;padding:clamp(6px,.85vw,12px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.card .icon{width:clamp(30px,4vw,54px);height:clamp(30px,4vw,54px)}
+.card strong{font-size:clamp(10.5px,1.15vw,16px)}
+.card p{font-size:clamp(8.5px,.88vw,13px)}
+
+.info{width:min(920px,100%);background:#08162bc9;border:1px solid #5ce1ee66;border-radius:13px;padding:clamp(7px,.9vw,12px)}
+.info p{color:#e0e9f7}
+.tag{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:2px 9px;background:#5ce1ee1c;color:var(--cyan);font-size:clamp(8px,.78vw,11.5px);font-weight:800}
+.prompt{font-size:clamp(11.5px,1.35vw,19.5px);font-weight:900;color:#fff;line-height:1.35}
+
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:min(800px,100%)}
+.choice{border:1px solid #ffffff48;background:#ffffff12;color:#fff;border-radius:10px;padding:6px 9px;font:700 clamp(9.5px,.95vw,14px) inherit;cursor:pointer;transition:.15s;line-height:1.3}
+.choice:hover{border-color:var(--cyan);background:#5ce1ee24}
+.choice:disabled{cursor:default;opacity:.88}
+.choice.correct{background:#176b54;border-color:var(--green)}
+.choice.wrong{background:#74384b;border-color:var(--red)}
+.feedback{min-height:1.3em;color:var(--gold);font-size:clamp(9px,.92vw,13.5px);font-weight:800}
+
+/* ===== Random Wheel (Slide 4) ===== */
+.wheel-stage-wrap{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.6vh,8px);width:100%}
+.wheel-area{position:relative;width:clamp(140px,19vh,210px);aspect-ratio:1;margin:0 auto}
+.wheel-rotator{width:100%;height:100%;transition:transform 4.2s cubic-bezier(0.15,0.9,0.25,1);will-change:transform}
+.wheel-rotator svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+.wheel-pointer{position:absolute;top:-9%;left:50%;transform:translateX(-50%);color:var(--gold);font-size:clamp(18px,2.4vw,28px);z-index:3;filter:drop-shadow(0 2px 4px #000);line-height:1;pointer-events:none}
+.wheel-pointer.spinning{animation:pw .15s infinite alternate}
+@keyframes pw{from{transform:translateX(-50%) rotate(-8deg)}to{transform:translateX(-50%) rotate(8deg)}}
+.spin-btn{font-size:clamp(10px,1.1vw,14.5px);padding:7px 20px;border-radius:30px}
+.spin-btn:disabled{opacity:.45;cursor:default}
+
+.device-show{display:flex;align-items:center;justify-content:center;gap:12px}
+.device-show .icon{width:clamp(40px,5vw,70px);height:clamp(40px,5vw,70px)}
+.activity-panel{display:flex;flex-direction:column;align-items:center;gap:clamp(4px,.6vh,8px);width:100%}
+
+/* Matching & Classification */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(860px,100%)}
+.match-col{display:flex;flex-direction:column;gap:5px}
+.match-btn{border:1px solid #ffffff48;background:#ffffff12;color:#fff;border-radius:9px;padding:6px 9px;font:700 clamp(9px,.92vw,13.5px) inherit;cursor:pointer;text-align:right;transition:.15s}
+.match-btn:hover{border-color:var(--cyan)}
+.match-btn.selected{background:#5ce1ee33;border-color:var(--cyan);outline:2px solid var(--gold)}
+.match-btn.matched{background:#176b54;border-color:var(--green);cursor:default}
+
+.chip-pool{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;min-height:32px;padding:5px;background:#ffffff0c;border-radius:9px;width:min(860px,100%)}
+.chip{background:#234672;border:1px solid var(--cyan);color:#fff;padding:4px 10px;border-radius:99px;cursor:pointer;font-size:clamp(8.5px,.88vw,13px);font-weight:700}
+.chip.selected{background:var(--orange);border-color:var(--gold);color:#08162b}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(860px,100%)}
+.bin{border:2px dashed #5ce1ee88;border-radius:11px;padding:6px;min-height:64px;background:#08162b88;cursor:pointer}
+.bin strong{display:block;color:var(--gold);margin-bottom:3px;font-size:clamp(9.5px,.98vw,14px)}
+
+select.inline-sel{background:#0b1c36;color:#fff;border:1px solid #5ce1ee88;border-radius:7px;padding:4px 7px;font:700 clamp(9px,.9vw,13.5px) inherit}
+.scenario-box{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(880px,100%);text-align:right}
+.scenario-card{background:#08162bc9;border:1px solid #ffffff38;border-radius:10px;padding:7px 10px}
+.scenario-card label{display:block;font-size:clamp(9px,.9vw,13px);font-weight:700;margin-bottom:3px;color:#e2e8f0}
+
+/* Sequence */
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;width:min(800px,100%)}
+.mini-card{border:1px solid #ffffff38;background:#ffffff0d;border-radius:10px;padding:7px;cursor:pointer;color:#fff;font:700 clamp(9px,.92vw,13.5px) inherit}
+.mini-card:hover{border-color:var(--cyan)}
+.mini-card.done{background:#176b54;border-color:var(--green)}
+.sequence{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.seq-item{border:1px solid #5ce1ee77;background:#ffffff12;border-radius:9px;padding:5px 9px;font-size:clamp(8.5px,.88vw,13px);font-weight:800}
+.arrow{color:var(--gold);font-weight:900}
+
+/* Bloom Pyramid */
+.bloom-wrap{display:grid;grid-template-columns:.95fr 1.2fr;gap:12px;width:min(940px,100%);align-items:center}
+.pyramid-col{display:flex;flex-direction:column;align-items:center;gap:3px}
+.pyr-lvl{padding:5px 8px;border-radius:7px;font-weight:800;font-size:clamp(9px,.92vw,13.5px);cursor:pointer;color:#fff;border:1px solid #ffffff44;transition:transform .15s;text-align:center}
+.pyr-lvl:hover{transform:scale(1.03)}
+.pyr-lvl.done{outline:2px solid var(--green)}
+.bloom-panel{background:#08162bd9;border:1px solid var(--cyan);border-radius:12px;padding:10px;text-align:right;min-height:185px;display:flex;flex-direction:column;justify-content:space-between}
+
+/* Interactive Table */
+.record{border-collapse:collapse;width:min(860px,100%);font-size:clamp(8.5px,.9vw,13px);background:#ffffff0c}
+.record th,.record td{border:1px solid #ffffff42;padding:4px 7px}
+.record th{color:var(--cyan);background:#5ce1ee18}
+.tf-btn{border:1px solid #ffffff48;background:#ffffff14;color:#fff;border-radius:6px;padding:2px 9px;font:700 clamp(8.5px,.85vw,12.5px) inherit;cursor:pointer;margin:0 2px}
+.tf-btn.active{background:var(--cyan);color:#082039;border-color:var(--cyan)}
+
+.footer-nav{position:absolute;z-index:20;bottom:1.5%;left:2.5%;right:2.5%;display:flex;align-items:center;gap:10px}
+.navbtn{background:#ffffff13;border:1px solid #ffffff45;color:#fff;border-radius:9px;padding:4px 12px;font:700 clamp(9px,.88vw,13px) inherit;cursor:pointer}
+.navbtn:hover:not(:disabled){border-color:var(--cyan);background:#5ce1ee22}
+.navbtn:disabled{opacity:.3;cursor:default}
+.progressbox{flex:1;text-align:center;color:#c9d6e9;font-size:clamp(8px,.78vw,11.5px)}
+.progress{height:4px;border-radius:9px;background:#ffffff28;overflow:hidden;margin-top:3px}
+.progress span{display:block;height:100%;background:var(--cyan);width:0;transition:width .2s}
+.primary{background:var(--cyan);color:#082039;border-color:var(--cyan)}
+.small-note{font-size:clamp(8px,.78vw,11.5px);color:#aebdd3}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(max-aspect-ratio:4/3){.slide{inset:8.5% 2.5% 11%}.content{gap:3px}.card{padding:5px}.info{padding:6px}.wheel-area{width:clamp(120px,17vh,180px)}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+<header class="top">
+  <div class="brand">💻 درس مصغر تفاعلي · مكونات الحاسوب</div>
+  <div class="top-controls">
+    <div class="score-pill" id="scorePill">النقاط: 0</div>
+    <div class="timer" id="timer">◷ <span id="clock">10:00</span> <small id="timerNote">الوقت المتبقي</small></div>
+    <button class="fs-btn" onclick="toggleFS()" title="ملء الشاشة">⛶ ملء الشاشة</button>
+  </div>
+</header>
+
+<!-- 1 الغلاف -->
+<section class="slide active"><div class="content">
+  <div class="kicker">رحلة داخل الحاسوب</div>
+  <div class="hero-icon" id="coverIcon"></div>
+  <h1>مكونات <span class="gold">الحاسوب</span></h1>
+  <p>من إدخال البيانات إلى معالجتها وإخراجها وحفظها</p>
+  <div class="credits">
+    <div class="credit">إعداد وتصميم: <b>الأستاذ عواد دحبور</b></div>
+    <div class="credit">المشرف: <b>د. نور العمري</b></div>
+  </div>
+  <button class="navbtn primary" onclick="startLesson()">ابدأ الدرس والعداد</button>
+  <div class="small-note">مدة الدرس 10 دقائق · شاشة عرض 16:9 · التنقل بالأسهم أو الأزرار</div>
+</div></section>
+
+<!-- 2 التهيئة -->
+<section class="slide"><div class="content">
+  <div class="kicker">1 · التهيئة والتفكير</div>
+  <h2>كيف يعرف الحاسوب ما نريده؟</h2>
+  <div class="hero-emoji">⌨️ ⬅ 🧠 ⬅ 🖥️</div>
+  <div class="info">
+    <div class="prompt">إذا كتبتَ اسمك على لوحة المفاتيح فظهر على الشاشة، فما المكونات التي تعاونت لإنجاز ذلك؟</div>
+    <p>فكّر: من أدخل البيانات؟ من عالجها؟ ومن أظهر النتيجة؟</p>
+  </div>
+  <span class="tag">بلوم: الفهم والتحليل</span>
+</div></section>
+
+<!-- 3 وحدات الإدخال والإخراج -->
+<section class="slide"><div class="content">
+  <div class="kicker">2 · وحدات الإدخال والإخراج</div>
+  <h2>كيف تدخل البيانات وكيف تظهر النتائج؟</h2>
+  <div class="card-row">
+    <div class="card">
+      <div class="icon" id="keyboardIcon"></div>
+      <strong class="cyan">وحدات الإدخال</strong>
+      <p>تُدخل البيانات والأوامر إلى الحاسوب.</p>
+      <p><b>أمثلة:</b> لوحة المفاتيح، الفأرة، الميكروفون، كاميرا الويب والماسح الضوئي.</p>
+    </div>
+    <div class="card">
+      <div class="icon" id="monitorIcon"></div>
+      <strong class="gold">وحدات الإخراج</strong>
+      <p>تُظهر نتائج المعالجة للمستخدم.</p>
+      <p><b>أمثلة:</b> الشاشة، الطابعة والسماعات.</p>
+    </div>
+  </div>
+  <div class="info"><p><b>قاعدة التمييز:</b> إذا أدخلتَ معلومة إلى الحاسوب فهي إدخال، وإذا أخرج الحاسوب نتيجة لتراها أو تسمعها فهي إخراج.</p></div>
+  <span class="tag">بلوم: التذكر والفهم</span>
+</div></section>
+
+<!-- 4 عجلة الأجهزة (Random Wheel) -->
+<section class="slide"><div class="content">
+  <div class="kicker">3 · عجلة الأجهزة</div>
+  <h2>أدر العجلة واكتشف نوع الجهاز 🎡</h2>
+  <p>اضغط «أدر العجلة»؛ ستظهر معدّة عشوائية، ثم صنّفها إلى وحدة إدخال أو إخراج. لن يتكرر أي جهاز.</p>
+
+  <div class="wheel-stage-wrap">
+    <div class="wheel-area">
+      <div class="wheel-pointer" id="wheelPointer">▼</div>
+      <div class="wheel-rotator" id="wheelRotator">
+        <svg viewBox="0 0 200 200" id="wheelSvg" role="img" aria-label="عجلة الأجهزة">
+          <g id="wheelGroup"></g>
+        </svg>
+      </div>
+    </div>
+    <button class="navbtn primary spin-btn" id="spinBtn" onclick="spinWheel()">أدر العجلة 🎯</button>
+    <div class="feedback" id="wheelRemaining" aria-live="polite"></div>
+
+    <div class="activity-panel" id="wheelActivity" hidden>
+      <div class="device-show">
+        <div class="icon" id="wheelImage"></div>
+        <div><div class="small-note">ما نوع هذه المعدّة؟</div><h3 id="wheelName" class="gold"></h3></div>
+      </div>
+      <div class="choices">
+        <button class="choice" data-type="input" onclick="answerWheel('input',this)">وحدة إدخال</button>
+        <button class="choice" data-type="output" onclick="answerWheel('output',this)">وحدة إخراج</button>
+      </div>
+      <div class="feedback" id="wheelFeedback" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="feedback" id="wheelDone" aria-live="polite"></div>
+  <span class="tag">بلوم: التطبيق والتصنيف</span>
+</div></section>
+
+<!-- 5 المعالج -->
+<section class="slide"><div class="content">
+  <div class="kicker">4 · وحدة المعالجة المركزية CPU</div>
+  <h2>المعالج: عقل الحاسوب</h2>
+  <div class="hero-icon" id="cpuIcon"></div>
+  <div class="info"><p><b>وظيفته:</b> يجلب التعليمات والبيانات المحمّلة في الذاكرة الرئيسية (RAM)، ويفكّ ترميزها وينفّذ العمليات الحسابية والمنطقية لإنتاج النتائج.</p></div>
+  <div class="activity-panel">
+    <div class="prompt" style="font-size:clamp(11px,1.25vw,18px)">أكمل مسار تنفيذ عملية حسابية داخل الحاسوب:</div>
+    <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:center;">
+      <span>1. يجلب المعالج التعليمات المحمّلة في:</span>
+      <select class="inline-sel" id="cpuSel1"><option value="">-- اختر --</option><option value="ram">الذاكرة الرئيسية RAM</option><option value="printer">الطابعة</option></select>
+      <span>2. ثم ينفّذ العملية الحسابية داخل:</span>
+      <select class="inline-sel" id="cpuSel2"><option value="">-- اختر --</option><option value="alu">وحدة الحساب والمنطق</option><option value="speaker">السماعات</option></select>
+      <button class="navbtn primary" onclick="checkCpuActivity()">تحقق</button>
+    </div>
+    <div class="feedback" id="cpuFb" aria-live="polite"></div>
+  </div>
+  <span class="tag">بلوم: التطبيق</span>
+</div></section>
+
+<!-- 6 اللوحة الأم -->
+<section class="slide"><div class="content">
+  <div class="kicker">5 · اللوحة الأم Motherboard</div>
+  <h2>اللوحة الأم: حلقة الوصل</h2>
+  <div style="display:flex;align-items:center;gap:12px;width:min(880px,100%);justify-content:center">
+    <div class="icon" id="boardIcon" style="width:54px;height:54px;flex-shrink:0"></div>
+    <div class="info" style="text-align:right"><p><b>وظيفتها:</b> لوحة إلكترونية رئيسية تتصل بها جميع مكونات الحاسوب، وتتيح لها التواصل وتبادل البيانات والطاقة.</p></div>
+  </div>
+  <div class="prompt" style="font-size:clamp(11px,1.2vw,17px)">نشاط المطابقة: انقر على العنصر في عمود اليمين ثم انقر على وظيفته المناسبة في عمود اليسار:</div>
+  <div class="match-grid">
+    <div class="match-col" id="matchRight">
+      <button class="match-btn" data-id="board" onclick="selectMatch('right',this)">1. اللوحة الأم (Motherboard)</button>
+      <button class="match-btn" data-id="psu" onclick="selectMatch('right',this)">2. مزوّد الطاقة (PSU)</button>
+      <button class="match-btn" data-id="buses" onclick="selectMatch('right',this)">3. نواقل البيانات على اللوحة</button>
+    </div>
+    <div class="match-col" id="matchLeft">
+      <button class="match-btn" data-id="psu" onclick="selectMatch('left',this)">يمدّ المكونات بالتيار الكهربائي المناسب</button>
+      <button class="match-btn" data-id="board" onclick="selectMatch('left',this)">تربط المعالج والذاكرة ووحدات الإدخال والإخراج</button>
+      <button class="match-btn" data-id="buses" onclick="selectMatch('left',this)">تنقل الإشارات والبيانات بين أجزاء اللوحة</button>
+    </div>
+  </div>
+  <div class="feedback" id="matchFb" aria-live="polite"></div>
+  <span class="tag">بلوم: الفهم والربط</span>
+</div></section>
+
+<!-- 7 الرام -->
+<section class="slide"><div class="content">
+  <div class="kicker">6 · الذاكرة الرئيسية RAM</div>
+  <h2>مساحة العمل المؤقتة</h2>
+  <div class="hero-icon" id="ramIcon"></div>
+  <div class="info"><p><b>وظيفتها:</b> تحتفظ مؤقتًا بالبيانات والتعليمات أثناء تشغيل البرامج. وهي سريعة ومتطايرة؛ تفقد محتوياتها عند انقطاع الكهرباء (مثل سطح المكتب أثناء الدراسة).</p></div>
+  <div class="activity-panel">
+    <div class="prompt" style="font-size:clamp(11px,1.25vw,18px)">تشخيص حالة: فتح طالب 15 تبويبًا في المتصفح مع برنامج تصميم فأصبح الجهاز بطيئًا جدًا!</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center">
+      <span>السبب الأكثر احتمالاً هو امتلاء:</span>
+      <select class="inline-sel" id="ramDiag"><option value="">-- اختر السبب --</option><option value="ram">الذاكرة المؤقتة RAM</option><option value="mouse">ذاكرة الفأرة</option><option value="mic">الميكروفون</option></select>
+      <button class="navbtn primary" onclick="checkRamDiag()">تشخيص الحالة</button>
+    </div>
+    <div class="feedback" id="ramFb" aria-live="polite"></div>
+  </div>
+  <span class="tag">بلوم: التحليل والاستنتاج</span>
+</div></section>
+
+<!-- 8 التخزين الثانوي -->
+<section class="slide"><div class="content">
+  <div class="kicker">7 · التخزين الثانوي (HDD / SSD / USB)</div>
+  <h2>مكان حفظ الملفات الدائم</h2>
+  <div class="card-row three">
+    <div class="card"><div class="icon" id="hddIcon"></div><strong>القرص الصلب HDD</strong><p>سعة كبيرة وتخزين دائم للملفات والبرامج.</p></div>
+    <div class="card"><div class="icon" id="ssdIcon"></div><strong>قرص SSD</strong><p>تخزين دائم وسرعة فائقة في تشغيل النظام.</p></div>
+    <div class="card"><div class="icon" id="usbIcon"></div><strong>ذاكرة الفلاش USB</strong><p>وحدة تخزين محمولة لنقل الملفات بسهولة.</p></div>
+  </div>
+  <div class="prompt" style="font-size:clamp(10.5px,1.15vw,16px)">نشاط التصنيف: انقر على البطاقة ثم انقر على الصندوق المناسب لها:</div>
+  <div class="chip-pool" id="memPool"></div>
+  <div class="bins">
+    <div class="bin" onclick="dropMem('temp')"><strong>⚡ ذاكرة مؤقتة (تفقد البيانات عند الإغلاق)</strong><div id="binTemp" class="chip-pool" style="background:transparent;min-height:26px"></div></div>
+    <div class="bin" onclick="dropMem('perm')"><strong>💾 تخزين دائم (تحتفظ بالملفات)</strong><div id="binPerm" class="chip-pool" style="background:transparent;min-height:26px"></div></div>
+  </div>
+  <div class="feedback" id="memFb" aria-live="polite"></div>
+  <span class="tag">بلوم: التصنيف والتطبيق</span>
+</div></section>
+
+<!-- 9 المستشار -->
+<section class="slide"><div class="content">
+  <div class="kicker">8 · تحدّي المقارنة والقرار</div>
+  <h2>كن مستشارًا تقنيًا: اختر القطعة المناسبة!</h2>
+  <div class="scenario-box">
+    <div class="scenario-card">
+      <label>1. مصمم فيديو يريد فتح عدة برامج ضخمة في الوقت نفسه دون بطء:</label>
+      <select class="inline-sel" id="adv1"><option value="">-- اختر الترقية الأنسب --</option><option value="ram">زيادة سعة الذاكرة الرئيسية RAM</option><option value="printer">شراء طابعة ليزر</option></select>
+    </div>
+    <div class="scenario-card">
+      <label>2. مصور فوتوغرافي يريد أرشفة 5000 صورة عالية الدقة لسنوات:</label>
+      <select class="inline-sel" id="adv2"><option value="">-- اختر الحل الأنسب --</option><option value="hdd">قرص تخزين ثانوي عالي السعة (HDD/SSD)</option><option value="webcam">كاميرا ويب إضافية</option></select>
+    </div>
+    <div class="scenario-card">
+      <label>3. طالب يريد تسريع إقلاع نظام التشغيل وفتح البرامج خلال ثوانٍ:</label>
+      <select class="inline-sel" id="adv3"><option value="">-- اختر الحل الأنسب --</option><option value="ssd">استبدال القرص القديم بقرص SSD سريع</option><option value="mic">تغيير الميكروفون</option></select>
+    </div>
+    <div class="scenario-card">
+      <label>4. معلم يريد نقل عرض تقديمي من حاسوب المنزل إلى مختبر المدرسة:</label>
+      <select class="inline-sel" id="adv4"><option value="">-- اختر الوسيلة الأنسب --</option><option value="usb">ذاكرة التخزين المحمولة USB</option><option value="psu">مزود الطاقة PSU</option></select>
+    </div>
+  </div>
+  <button class="navbtn primary" onclick="checkAdvisor()">اعتماد توصيات المستشار</button>
+  <div class="feedback" id="advFb" aria-live="polite"></div>
+  <span class="tag">بلوم: التحليل والتقييم</span>
+</div></section>
+
+<!-- 10 رحلة البيانات -->
+<section class="slide"><div class="content">
+  <div class="kicker">9 · رتّب رحلة البيانات</div>
+  <h2>كيف تعمل المكونات معًا؟</h2>
+  <p>اضغط على الخطوات بالترتيب الصحيح لتتبع كتابة حرف ثم ظهوره على الشاشة.</p>
+  <div class="choice-grid" id="journeyChoices">
+    <button class="mini-card" data-step="output" onclick="journeyPick(this)">🖥️ ظهور الحرف على الشاشة</button>
+    <button class="mini-card" data-step="cpu" onclick="journeyPick(this)">🧠 معالجة المعالج للبيانات</button>
+    <button class="mini-card" data-step="input" onclick="journeyPick(this)">⌨️ إدخال الحرف بلوحة المفاتيح</button>
+    <button class="mini-card" data-step="ram" onclick="journeyPick(this)">⚡ الاحتفاظ المؤقت في RAM</button>
+  </div>
+  <div class="sequence" id="journeyResult"><span class="small-note">لم تختر أي خطوة بعد.</span></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="navbtn" onclick="resetJourney()">إعادة الترتيب 🔄</button>
+    <div class="feedback" id="journeyFeedback" aria-live="polite"></div>
+  </div>
+  <span class="tag">بلوم: التطبيق والتركيب</span>
+</div></section>
+
+<!-- 11 هرم بلوم -->
+<section class="slide"><div class="content">
+  <div class="kicker">10 · هرم بلوم المعرفي</div>
+  <h2>تدرّج التفكير من التذكر إلى الإبداع</h2>
+  <div class="bloom-wrap">
+    <div class="pyramid-col">
+      <div class="pyr-lvl" id="py5" style="width:46%;background:#dc2626" onclick="openBloom(5)">6. الإبداع</div>
+      <div class="pyr-lvl" id="py4" style="width:57%;background:#ea580c" onclick="openBloom(4)">5. التقييم</div>
+      <div class="pyr-lvl" id="py3" style="width:68%;background:#d97706" onclick="openBloom(3)">4. التحليل</div>
+      <div class="pyr-lvl" id="py2" style="width:79%;background:#059669" onclick="openBloom(2)">3. التطبيق</div>
+      <div class="pyr-lvl" id="py1" style="width:90%;background:#0284c7" onclick="openBloom(1)">2. الفهم</div>
+      <div class="pyr-lvl" id="py0" style="width:100%;background:#1e3a8a" onclick="openBloom(0)">1. التذكر</div>
+    </div>
+    <div class="bloom-panel">
+      <div>
+        <div class="kicker" id="bLvlTag">انقر على أي مستوى في الهرم للبدء</div>
+        <h3 id="bQuestion" style="margin:6px 0;color:#fff">اختر مستوى من قاعدة الهرم (1. التذكر) صعودًا إلى قمته (6. الإبداع) لحل التحدي!</h3>
+        <div id="bOpts" style="display:flex;flex-direction:column;gap:5px;margin-top:6px"></div>
+      </div>
+      <div class="feedback" id="bFb" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 12 التقييم -->
+<section class="slide"><div class="content">
+  <div class="kicker">11 · التقييم وسجل الرصد</div>
+  <h2>تحقّق من فهمك</h2>
+  <p>حدّد (صح ✓) أمام العبارة الصحيحة و(خطأ ✗) أمام العبارة الخاطئة:</p>
+  <table class="record">
+    <thead><tr><th>المفهوم</th><th>صح / خطأ</th></tr></thead>
+    <tbody>
+      <tr><td>1. لوحة المفاتيح والماسح الضوئي من وحدات الإدخال.</td><td><button class="tf-btn" onclick="setTF(0,true,this)">صح ✓</button><button class="tf-btn" onclick="setTF(0,false,this)">خطأ ✗</button></td></tr>
+      <tr><td>2. المعالج CPU ينفّذ التعليمات والعمليات الحسابية والمنطقية.</td><td><button class="tf-btn" onclick="setTF(1,true,this)">صح ✓</button><button class="tf-btn" onclick="setTF(1,false,this)">خطأ ✗</button></td></tr>
+      <tr><td>3. اللوحة الأم وظيفتها طباعة الأوراق الملونة فقط.</td><td><button class="tf-btn" onclick="setTF(2,true,this)">صح ✓</button><button class="tf-btn" onclick="setTF(2,false,this)">خطأ ✗</button></td></tr>
+      <tr><td>4. ذاكرة RAM تحتفظ بالبيانات غير المحفوظة بعد انقطاع الكهرباء.</td><td><button class="tf-btn" onclick="setTF(3,true,this)">صح ✓</button><button class="tf-btn" onclick="setTF(3,false,this)">خطأ ✗</button></td></tr>
+      <tr><td>5. القرص الصلب HDD وقرص SSD من وحدات التخزين الدائم.</td><td><button class="tf-btn" onclick="setTF(4,true,this)">صح ✓</button><button class="tf-btn" onclick="setTF(4,false,this)">خطأ ✗</button></td></tr>
+    </tbody>
+  </table>
+  <div style="display:flex;gap:10px;align-items:center;margin-top:4px">
+    <button class="navbtn primary" onclick="gradeRecord()">تصحيح التقييم</button>
+    <div class="feedback" id="recFb" aria-live="polite"></div>
+  </div>
+  <span class="tag">بلوم: التقويم</span>
+</div></section>
+
+<!-- 13 الغلق -->
+<section class="slide"><div class="content">
+  <div class="kicker">12 · الغلق الوظيفي</div>
+  <h2>مهمتك الأخيرة</h2>
+  <div class="info">
+    <div class="prompt">أمامك حاسوب تريد استخدامه لكتابة تقرير، وعرضه على الشاشة، وحفظه لتفتحه في اليوم التالي.</div>
+    <p>حدّد دور أربعة مكونات على الأقل في تنفيذ هذه المهمة: وحدة إدخال، المعالج، RAM، وحدة إخراج، ووحدة تخزين.</p>
+  </div>
+  <div class="sequence">
+    <span class="seq-item">⌨️ إدخال التقرير</span><span class="arrow">←</span>
+    <span class="seq-item">⚡ تحميل في RAM</span><span class="arrow">←</span>
+    <span class="seq-item">🧠 المعالجة</span><span class="arrow">←</span>
+    <span class="seq-item">🖥️ عرض النتيجة</span><span class="arrow">+</span>
+    <span class="seq-item">💽 حفظ الملف</span>
+  </div>
+  <h3 class="gold">كل مكوّن له وظيفة، وجميعها تعمل معًا.</h3>
+  <div id="finalSummary" class="feedback" style="color:var(--green)" aria-live="polite"></div>
+  <button class="navbtn primary" onclick="restartLesson()">إعادة الدرس من البداية</button>
+</div></section>
+
+<footer class="footer-nav">
+  <button class="navbtn" id="prev" onclick="move(-1)">السابق ▶</button>
+  <div class="progressbox"><span id="slideLabel">الشريحة 1 من 13</span><div class="progress"><span id="bar"></span></div></div>
+  <button class="navbtn" id="next" onclick="move(1)">التالي ◀</button>
+</footer>
+</main>
+
+<script>
+const ICONS=(function(){
+  const W=s=>`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;
+  const k={};
+  k.monitor=W(`<rect x="8" y="14" width="84" height="54" rx="6" fill="#334155"/><rect x="14" y="20" width="72" height="42" rx="3" fill="#7dd3fc"/><rect x="44" y="68" width="12" height="8" fill="#334155"/><rect x="28" y="76" width="44" height="7" rx="3.5" fill="#334155"/>`);
+  let keys='';
+  for(let r=0;r<3;r++) for(let c=0;c<6;c++) keys+=`<rect x="${12+c*13}" y="${36+r*11}" width="10" height="8" rx="2" fill="#e2e8f0"/>`;
+  k.keyboard=W(`<rect x="5" y="28" width="90" height="46" rx="9" fill="#334155"/>${keys}`);
+  k.mouse=W(`<rect x="30" y="14" width="40" height="72" rx="20" fill="#334155"/><rect x="47" y="24" width="6" height="16" rx="3" fill="#e2e8f0"/><rect x="30" y="46" width="40" height="4" fill="#1e293b"/>`);
+  k.systemUnit=W(`<rect x="26" y="8" width="48" height="84" rx="9" fill="#334155"/><rect x="34" y="16" width="32" height="6" rx="3" fill="#94a3b8"/><circle cx="50" cy="42" r="11" fill="#0ea5e9"/><rect x="36" y="60" width="28" height="7" rx="3" fill="#94a3b8"/><rect x="36" y="72" width="28" height="7" rx="3" fill="#94a3b8"/>`);
+  k.cpu=W(`<rect x="14" y="14" width="72" height="72" rx="10" fill="#0f766e"/><rect x="30" y="30" width="40" height="40" rx="6" fill="#5eead4"/><rect x="40" y="40" width="20" height="20" rx="4" fill="#0f766e"/>`);
+  k.ram=W(`<rect x="8" y="32" width="84" height="34" rx="5" fill="#166534"/><rect x="16" y="38" width="14" height="22" rx="2" fill="#4ade80"/><rect x="34" y="38" width="14" height="22" rx="2" fill="#4ade80"/><rect x="52" y="38" width="14" height="22" rx="2" fill="#4ade80"/><rect x="70" y="38" width="14" height="22" rx="2" fill="#4ade80"/><rect x="14" y="66" width="72" height="6" rx="2" fill="#facc15"/>`);
+  k.hdd=W(`<rect x="12" y="20" width="76" height="60" rx="9" fill="#475569"/><circle cx="50" cy="50" r="21" fill="#cbd5e1"/><circle cx="50" cy="50" r="7" fill="#475569"/><path d="M70 30l9 9" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>`);
+  k.ssd=W(`<rect x="12" y="22" width="76" height="56" rx="9" fill="#1e293b"/><rect x="22" y="34" width="24" height="16" rx="3" fill="#38bdf8"/><rect x="54" y="34" width="24" height="16" rx="3" fill="#38bdf8"/><rect x="22" y="56" width="56" height="8" rx="3" fill="#64748b"/>`);
+  k.motherboard=W(`<rect x="8" y="8" width="84" height="84" rx="8" fill="#065f46"/><rect x="18" y="18" width="26" height="26" rx="3" fill="#34d399"/><rect x="52" y="18" width="30" height="10" rx="2" fill="#facc15"/><rect x="52" y="34" width="30" height="10" rx="2" fill="#facc15"/><rect x="18" y="56" width="64" height="8" rx="2" fill="#a7f3d0"/><rect x="18" y="72" width="40" height="8" rx="2" fill="#a7f3d0"/>`);
+  k.speakers=W(`<rect x="10" y="18" width="32" height="64" rx="8" fill="#334155"/><circle cx="26" cy="40" r="10" fill="#94a3b8"/><circle cx="26" cy="64" r="7" fill="#94a3b8"/><rect x="58" y="18" width="32" height="64" rx="8" fill="#334155"/><circle cx="74" cy="40" r="10" fill="#94a3b8"/><circle cx="74" cy="64" r="7" fill="#94a3b8"/>`);
+  k.printer=W(`<rect x="30" y="10" width="40" height="28" rx="3" fill="#e2e8f0"/><rect x="14" y="38" width="72" height="34" rx="7" fill="#334155"/><rect x="22" y="46" width="26" height="8" rx="4" fill="#7dd3fc"/><rect x="30" y="66" width="40" height="20" rx="3" fill="#f8fafc"/>`);
+  k.microphone=W(`<rect x="40" y="10" width="20" height="42" rx="10" fill="#334155"/><path d="M28 44a22 22 0 0 0 44 0" fill="none" stroke="#334155" stroke-width="7" stroke-linecap="round"/><rect x="46" y="66" width="8" height="14" fill="#334155"/><rect x="32" y="80" width="36" height="7" rx="3.5" fill="#334155"/>`);
+  k.webcam=W(`<circle cx="50" cy="42" r="28" fill="#334155"/><circle cx="50" cy="42" r="16" fill="#0ea5e9"/><circle cx="50" cy="42" r="7" fill="#0f172a"/><rect x="36" y="70" width="28" height="12" rx="5" fill="#334155"/><rect x="30" y="84" width="40" height="7" rx="3.5" fill="#334155"/>`);
+  k.scanner=W(`<rect x="8" y="40" width="84" height="40" rx="8" fill="#334155"/><rect x="16" y="48" width="68" height="8" rx="4" fill="#7dd3fc"/><rect x="24" y="14" width="52" height="22" rx="3" fill="#f8fafc"/><rect x="34" y="84" width="32" height="6" rx="3" fill="#334155"/>`);
+  k.usb=W(`<rect x="34" y="26" width="32" height="62" rx="7" fill="#334155"/><rect x="40" y="10" width="20" height="18" rx="3" fill="#94a3b8"/><rect x="44" y="36" width="12" height="22" rx="2" fill="#7dd3fc"/><rect x="42" y="66" width="16" height="6" rx="2" fill="#e2e8f0"/>`);
+  return k;
+})();
+
+const slides=[...document.querySelectorAll('.slide')];
+let current=0,remaining=600,timerHandle=null,started=false,score=0;
+function addScore(p){
+  score+=p;
+  document.getElementById('scorePill').textContent='النقاط: '+score;
+  const fs=document.getElementById('finalSummary');
+  if(fs) fs.textContent=`مجموع نقاطك في الأنشطة التفاعلية: ${score} نقطة`;
+}
+function iconInto(id,key){const el=document.getElementById(id);if(el)el.innerHTML=ICONS[key];}
+iconInto('coverIcon','systemUnit');iconInto('keyboardIcon','keyboard');iconInto('monitorIcon','monitor');
+iconInto('cpuIcon','cpu');iconInto('boardIcon','motherboard');iconInto('ramIcon','ram');
+iconInto('hddIcon','hdd');iconInto('ssdIcon','ssd');iconInto('usbIcon','usb');
+
+function render(){
+  slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+  document.getElementById('prev').disabled=current===0;
+  document.getElementById('next').disabled=current===slides.length-1;
+  document.getElementById('slideLabel').textContent=`الشريحة ${current+1} من ${slides.length}`;
+  document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';
+}
+function move(d){
+  if(!started && d>0) startTimer();
+  current=Math.max(0,Math.min(slides.length-1,current+d));
+  render();
+}
+function updateClock(){
+  let m=Math.floor(remaining/60),s=remaining%60;
+  document.getElementById('clock').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  const t=document.getElementById('timer');
+  const note=document.getElementById('timerNote');
+  t.classList.toggle('warn',remaining<=60);
+  if(note) note.textContent = remaining<=0 ? 'انتهى الوقت' : 'الوقت المتبقي';
+}
+function startTimer(){
+  if(started) return;
+  started=true;
+  timerHandle=setInterval(()=>{
+    if(remaining>0){remaining--;updateClock();}
+    else{clearInterval(timerHandle);timerHandle=null;updateClock();}
+  },1000);
+}
+function startLesson(){startTimer();move(1);}
+function toggleFS(){
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+
+document.addEventListener('keydown',e=>{
+  if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))return;
+  if(e.key==='ArrowLeft')move(1);
+  if(e.key==='ArrowRight')move(-1);
+  if(e.key===' '&&current===0&&!started){e.preventDefault();startLesson();}
+  if(e.key==='f'||e.key==='F'){e.preventDefault();toggleFS();}
+});
+
+/* ===== Slide 4: Random Wheel ===== */
+const devices=[
+  {name:'لوحة المفاتيح',icon:'keyboard',type:'input'},
+  {name:'الشاشة',icon:'monitor',type:'output'},
+  {name:'الفأرة',icon:'mouse',type:'input'},
+  {name:'الطابعة',icon:'printer',type:'output'},
+  {name:'الميكروفون',icon:'microphone',type:'input'},
+  {name:'السماعات',icon:'speakers',type:'output'},
+  {name:'كاميرا الويب',icon:'webcam',type:'input'},
+  {name:'الماسح الضوئي',icon:'scanner',type:'input'}
+];
+const wheelColors=['#5ce1ee','#ffd166','#4bd4a0','#ff778d','#a78bfa','#fb923c','#38bdf8','#f472b6'];
+const wheelGroup=document.getElementById('wheelGroup');
+const wheelRotator=document.getElementById('wheelRotator');
+const wheelPointer=document.getElementById('wheelPointer');
+const spinBtn=document.getElementById('spinBtn');
+const wheelActivity=document.getElementById('wheelActivity');
+const wheelImage=document.getElementById('wheelImage');
+const wheelName=document.getElementById('wheelName');
+const wheelFeedback=document.getElementById('wheelFeedback');
+const wheelRemaining=document.getElementById('wheelRemaining');
+const wheelDone=document.getElementById('wheelDone');
+
+let wheelUsed=new Set(),wheelAnswered=new Set(),wheelCurrent=null,wheelCorrect=0;
+let spinning=false,currentRotation=0;
+
+function buildWheel(){
+  wheelGroup.innerHTML='';
+  const cx=100,cy=100,r=90;
+  const n=devices.length;
+  const seg=360/n;
+  for(let i=0;i<n;i++){
+    const a0=i*seg,a1=(i+1)*seg,mid=a0+seg/2;
+    const a0Rad=a0*Math.PI/180,a1Rad=a1*Math.PI/180;
+    const x0=cx+r*Math.sin(a0Rad),y0=cy-r*Math.cos(a0Rad);
+    const x1=cx+r*Math.sin(a1Rad),y1=cy-r*Math.cos(a1Rad);
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',`M ${cx} ${cy} L ${x0.toFixed(2)} ${y0.toFixed(2)} A ${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z`);
+    path.setAttribute('fill',wheelColors[i%wheelColors.length]);
+    path.setAttribute('stroke','#0b1a33');
+    path.setAttribute('stroke-width','1');
+    if(wheelAnswered.has(i)) path.setAttribute('opacity','0.28');
+    wheelGroup.appendChild(path);
+    const midRad=mid*Math.PI/180;
+    const tx=cx+(r*0.66)*Math.sin(midRad);
+    const ty=cy-(r*0.66)*Math.cos(midRad);
+    const text=document.createElementNS('http://www.w3.org/2000/svg','text');
+    text.setAttribute('x',tx.toFixed(2));
+    text.setAttribute('y',ty.toFixed(2));
+    text.setAttribute('text-anchor','middle');
+    text.setAttribute('dominant-baseline','central');
+    text.setAttribute('fill','#0b1a33');
+    text.setAttribute('font-weight','900');
+    text.setAttribute('font-size','16');
+    text.setAttribute('font-family','inherit');
+    text.textContent=i+1;
+    if(wheelAnswered.has(i)) text.setAttribute('opacity','0.32');
+    wheelGroup.appendChild(text);
+  }
+}
+
+function updateRemaining(){
+  const left=devices.length-wheelAnswered.size;
+  wheelRemaining.textContent = left>0 ? `بقي ${left} من ${devices.length} أجهزة` : '';
+}
+
+function spinWheel(){
+  if(spinning) return;
+  if(wheelAnswered.size===devices.length){
+    wheelDone.textContent=`اكتمل النشاط! نتيجتك ${wheelCorrect} من ${devices.length}.`;
+    return;
+  }
+  const remaining=devices.map((_,i)=>i).filter(i=>!wheelUsed.has(i));
+  if(remaining.length===0) return;
+  const target=remaining[Math.floor(Math.random()*remaining.length)];
+
+  spinning=true;
+  spinBtn.disabled=true;
+  spinBtn.textContent='جارٍ الدوران…';
+  wheelPointer.classList.add('spinning');
+  wheelActivity.hidden=true;
+  wheelFeedback.textContent='';
+  wheelDone.textContent='';
+
+  wheelUsed.add(target);
+  wheelCurrent=target;
+
+  const seg=360/devices.length;
+  const targetMid=target*seg+seg/2;
+  let delta=(360-((targetMid+currentRotation)%360))%360;
+  if(delta<0) delta+=360;
+  const extraSpins=4+Math.floor(Math.random()*2);
+  currentRotation+=delta+extraSpins*360;
+  wheelRotator.style.transform=`rotate(${currentRotation}deg)`;
+
+  setTimeout(()=>{
+    spinning=false;
+    wheelPointer.classList.remove('spinning');
+    showDevice(target);
+  },4300);
+}
+
+function showDevice(i){
+  const d=devices[i];
+  wheelImage.innerHTML=ICONS[d.icon];
+  wheelName.textContent=d.name;
+  wheelActivity.hidden=false;
+  wheelFeedback.textContent='';
+  wheelActivity.querySelectorAll('.choice').forEach(b=>{
+    b.disabled=false;
+    b.className='choice';
+  });
+  spinBtn.disabled=true;
+}
+
+function answerWheel(type,btn){
+  if(wheelCurrent===null||wheelAnswered.has(wheelCurrent))return;
+  const d=devices[wheelCurrent];
+  const ok=d.type===type;
+  wheelAnswered.add(wheelCurrent);
+  if(ok){wheelCorrect++;addScore(5);}
+
+  wheelActivity.querySelectorAll('.choice').forEach(x=>{
+    x.disabled=true;
+    if(x.dataset.type===d.type) x.classList.add('correct');
+    if(x===btn && !ok) x.classList.add('wrong');
+  });
+  wheelFeedback.textContent=ok
+    ? 'إجابة صحيحة! أحسنت 👏 (+5 نقاط)'
+    : 'الإجابة الصحيحة: '+(d.type==='input'?'وحدة إدخال':'وحدة إخراج');
+
+  buildWheel();
+  updateRemaining();
+
+  if(wheelAnswered.size===devices.length){
+    wheelDone.textContent=`اكتمل النشاط! نتيجتك ${wheelCorrect} من ${devices.length}.`;
+    spinBtn.disabled=true;
+    spinBtn.textContent='انتهى النشاط ✓';
+  }else{
+    spinBtn.disabled=false;
+    spinBtn.textContent='أدر العجلة مرة أخرى 🎯';
+  }
+}
+
+function resetWheel(){
+  wheelUsed=new Set();
+  wheelAnswered=new Set();
+  wheelCurrent=null;
+  wheelCorrect=0;
+  spinning=false;
+  currentRotation=0;
+  wheelRotator.style.transition='none';
+  wheelRotator.style.transform='rotate(0deg)';
+  void wheelRotator.offsetWidth;
+  wheelRotator.style.transition='transform 4.2s cubic-bezier(0.15,0.9,0.25,1)';
+  wheelActivity.hidden=true;
+  wheelFeedback.textContent='';
+  wheelDone.textContent='';
+  wheelPointer.classList.remove('spinning');
+  spinBtn.disabled=false;
+  spinBtn.textContent='أدر العجلة 🎯';
+  buildWheel();
+  updateRemaining();
+}
+
+/* Slide 5 CPU */
+let cpuDone=false;
+function checkCpuActivity(){
+  const v1=document.getElementById('cpuSel1').value;
+  const v2=document.getElementById('cpuSel2').value;
+  const fb=document.getElementById('cpuFb');
+  if(v1==='ram'&&v2==='alu'){
+    fb.style.color='var(--green)';
+    fb.textContent='ممتاز! يجلب المعالج التعليمات من RAM وينفّذ الحساب في وحدة الحساب والمنطق. (+10 نقاط)';
+    if(!cpuDone){cpuDone=true;addScore(10);}
+  }else{
+    fb.style.color='var(--gold)';
+    fb.textContent='حاول مجدداً: من أين يجلب المعالج التعليمات المحمّلة؟ وأين ينفذ العمليات الحسابية؟';
+  }
+}
+
+/* Slide 6 Matching */
+let selLeft=null,selRight=null,matchedCount=0;
+function selectMatch(side,btn){
+  if(btn.classList.contains('matched'))return;
+  document.querySelectorAll(side==='left'?'#matchLeft .match-btn':'#matchRight .match-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  if(side==='left')selLeft=btn; else selRight=btn;
+  if(selLeft&&selRight){
+    const fb=document.getElementById('matchFb');
+    if(selLeft.dataset.id===selRight.dataset.id){
+      selLeft.classList.remove('selected');selRight.classList.remove('selected');
+      selLeft.classList.add('matched');selRight.classList.add('matched');
+      matchedCount++;addScore(5);
+      fb.style.color='var(--green)';
+      fb.textContent=matchedCount===3?'رائع! طابقت جميع المكونات ووظائفها بنجاح! (+15 نقطة)':'مطابقة صحيحة! (+5 نقاط)';
+    }else{
+      selLeft.classList.remove('selected');selRight.classList.remove('selected');
+      fb.style.color='var(--red)';
+      fb.textContent='غير متطابق، حاول الربط مرة أخرى!';
+    }
+    selLeft=null;selRight=null;
+  }
+}
+
+/* Slide 7 RAM */
+let ramDone=false;
+function checkRamDiag(){
+  const v=document.getElementById('ramDiag').value;
+  const fb=document.getElementById('ramFb');
+  if(v==='ram'){
+    fb.style.color='var(--green)';
+    fb.textContent='تشخيص سليم! البرامج المفتوحة تُحمَّل في RAM، وعند امتلائها يبطؤ الجهاز. (+10 نقاط)';
+    if(!ramDone){ramDone=true;addScore(10);}
+  }else{
+    fb.style.color='var(--gold)';
+    fb.textContent='فكّر: ما الذاكرة التي تستضيف البرامج المفتوحة أثناء العمل؟';
+  }
+}
+
+/* Slide 8 Memory Classification */
+const memData=[
+  {txt:'بيانات برنامج مفتوح حالياً',cat:'temp'},
+  {txt:'ملف مشروع محفوظ على HDD',cat:'perm'},
+  {txt:'نظام التشغيل المثبت على SSD',cat:'perm'},
+  {txt:'محتوى يُفقد عند انقطاع الكهرباء',cat:'temp'},
+  {txt:'عرض تقديمي على ذاكرة USB',cat:'perm'}
+];
+let selMemChip=null,memDone=false;
+function initMemGame(){
+  const pool=document.getElementById('memPool');
+  pool.innerHTML='';document.getElementById('binTemp').innerHTML='';document.getElementById('binPerm').innerHTML='';
+  selMemChip=null;
+  [...memData].sort(()=>Math.random()-0.5).forEach(it=>{
+    const sp=document.createElement('span');
+    sp.className='chip';sp.textContent=it.txt;sp.dataset.cat=it.cat;
+    sp.onclick=(e)=>{
+      e.stopPropagation();
+      document.querySelectorAll('#memPool .chip, .bin .chip').forEach(c=>c.classList.remove('selected'));
+      sp.classList.add('selected');selMemChip=sp;
+    };
+    pool.appendChild(sp);
+  });
+}
+function dropMem(target){
+  if(!selMemChip)return;
+  document.getElementById(target==='temp'?'binTemp':'binPerm').appendChild(selMemChip);
+  selMemChip.classList.remove('selected');selMemChip=null;
+  const totalPlaced=document.querySelectorAll('.bin .chip').length;
+  if(totalPlaced===memData.length){
+    let ok=0;
+    document.querySelectorAll('#binTemp .chip').forEach(c=>{if(c.dataset.cat==='temp')ok++;});
+    document.querySelectorAll('#binPerm .chip').forEach(c=>{if(c.dataset.cat==='perm')ok++;});
+    const fb=document.getElementById('memFb');
+    if(ok===memData.length){
+      fb.style.color='var(--green)';
+      fb.textContent='أحسنت! صنّفت جميع حالات التخزين المؤقت والدائم بدقة! (+15 نقطة)';
+      if(!memDone){memDone=true;addScore(15);}
+    }else{
+      fb.style.color='var(--gold)';
+      fb.textContent=`أصبت في ${ok} من ${memData.length}. انقر على البطاقة لنقلها إلى الصندوق الصحيح.`;
+    }
+  }
+}
+initMemGame();
+
+/* Slide 9 Advisor */
+let advDone=false;
+function checkAdvisor(){
+  const a1=document.getElementById('adv1').value==='ram';
+  const a2=document.getElementById('adv2').value==='hdd';
+  const a3=document.getElementById('adv3').value==='ssd';
+  const a4=document.getElementById('adv4').value==='usb';
+  const count=[a1,a2,a3,a4].filter(Boolean).length;
+  const fb=document.getElementById('advFb');
+  if(count===4){
+    fb.style.color='var(--green)';
+    fb.textContent='توصيات احترافية 100%! اخترت القطعة المثالية لكل حالة. (+15 نقطة)';
+    if(!advDone){advDone=true;addScore(15);}
+  }else{
+    fb.style.color='var(--gold)';
+    fb.textContent=`أصبت في ${count} من 4 حالات. راجع اختياراتك وأكمل التوصيات.`;
+  }
+}
+
+/* Slide 10 Journey */
+const journeyOrder=['input','ram','cpu','output'];
+let journeyChosen=[],journeyDone=false;
+function journeyPick(btn){
+  const step=btn.dataset.step;
+  if(journeyChosen.includes(step))return;
+  journeyChosen.push(step);btn.classList.add('done');
+  const labels={input:'⌨️ إدخال',ram:'⚡ تخزين مؤقت RAM',cpu:'🧠 معالجة CPU',output:'🖥️ إخراج'};
+  document.getElementById('journeyResult').innerHTML=journeyChosen.map((x,i)=>`${i?'<span class="arrow">←</span>':''}<span class="seq-item">${labels[x]}</span>`).join('');
+  if(journeyChosen.length===4){
+    const ok=journeyChosen.every((x,i)=>x===journeyOrder[i]);
+    const fb=document.getElementById('journeyFeedback');
+    if(ok){
+      fb.style.color='var(--green)';
+      fb.textContent='ممتاز! رتّبت رحلة البيانات بصورة صحيحة. (+10 نقاط)';
+      if(!journeyDone){journeyDone=true;addScore(10);}
+    }else{
+      fb.style.color='var(--gold)';
+      fb.textContent='قريب! الترتيب الصحيح: إدخال ← RAM ← معالجة ← إخراج.';
+    }
+  }
+}
+function resetJourney(){
+  journeyChosen=[];
+  document.querySelectorAll('#journeyChoices .mini-card').forEach(b=>b.classList.remove('done'));
+  document.getElementById('journeyResult').innerHTML='<span class="small-note">لم تختر أي خطوة بعد.</span>';
+  document.getElementById('journeyFeedback').textContent='';
+}
+
+/* Slide 11 Bloom */
+const bloomLevels=[
+  {tag:'1. مستوى التذكر',q:'أي مما يأتي يُعد من وحدات الإدخال في الحاسوب؟',opts:['الشاشة والطابعة','الماسح الضوئي والميكروفون','السماعات'],ans:1},
+  {tag:'2. مستوى الفهم',q:'لماذا سُمّيت ذاكرة RAM بالذاكرة المتطايرة؟',opts:['لأنها تخزن الملفات لسنوات','لأنها تطير خارج الجهاز','لأنها تفقد محتوياتها عند انقطاع الكهرباء'],ans:2},
+  {tag:'3. مستوى التطبيق',q:'أنهيت كتابة بحثك وتريد حفظه لفتحه الأسبوع القادم، أين يُخزّن؟',opts:['في وحدة التخزين الثانوية (HDD أو SSD)','في ذاكرة RAM فقط','في الشاشة'],ans:0},
+  {tag:'4. مستوى التحليل',q:'ماذا يحدث إذا تعطلت اللوحة الأم في الحاسوب؟',opts:['تزيد سرعة المعالج تلقائياً','يتوقف التواصل وتبادل البيانات والطاقة بين جميع المكونات','تعمل الشاشة دون حاسوب'],ans:1},
+  {tag:'5. مستوى التقييم',q:'اشترى شخص حاسوباً بقرص تخزين 2TB لكن بذاكرة RAM 2GB فقط لتشغيل برامج حديثة. ما تقييمك؟',opts:['اختيار مثالي للألعاب والبرامج','لا حاجة لذاكرة RAM عند وجود قرص 2TB','اختيار غير متوازن؛ ضعف RAM سيجعل البرامج بطيئة جداً رغم سعة التخزين'],ans:2},
+  {tag:'6. مستوى الإبداع',q:'صمّم مواصفات حاسوب لمختبر برمجة مدرسي سريع ومتوازن:',opts:['قرص HDD قديم فقط بدون RAM','معالج حديث + ذاكرة RAM 16GB + قرص SSD سريع + شاشة واضحة ولوحة مفاتيح مريحة','طابعة وماسح ضوئي بدون معالج'],ans:1}
+];
+let bloomSolved=new Set();
+function openBloom(idx){
+  const item=bloomLevels[idx];
+  document.getElementById('bLvlTag').textContent=item.tag;
+  document.getElementById('bQuestion').textContent=item.q;
+  const fb=document.getElementById('bFb');fb.textContent='';fb.style.color='';
+  const box=document.getElementById('bOpts');box.innerHTML='';
+  const indexedOpts=item.opts.map((text,i)=>({text,isCorrect:i===item.ans})).sort(()=>Math.random()-0.5);
+  indexedOpts.forEach(op=>{
+    const b=document.createElement('button');
+    b.className='choice';b.style.textAlign='right';b.textContent=op.text;
+    b.onclick=()=>{
+      if(op.isCorrect){
+        b.classList.add('correct');
+        fb.style.color='var(--green)';
+        fb.textContent='إجابة رائعة! اجتزت هذا المستوى من هرم بلوم. (+10 نقاط)';
+        document.getElementById('py'+idx).classList.add('done');
+        if(!bloomSolved.has(idx)){bloomSolved.add(idx);addScore(10);}
+      }else{
+        b.classList.add('wrong');
+        fb.style.color='var(--red)';
+        fb.textContent='حاول مرة أخرى وفكّر في متطلبات هذا المستوى.';
+      }
+    };
+    box.appendChild(b);
+  });
+}
+
+/* Slide 12 Record */
+const recAns=[true,true,false,false,true];
+let userRec=[null,null,null,null,null],recGraded=false;
+function setTF(row,val,btn){
+  userRec[row]=val;
+  btn.parentElement.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function gradeRecord(){
+  let ok=0;
+  for(let i=0;i<5;i++) if(userRec[i]===recAns[i]) ok++;
+  const fb=document.getElementById('recFb');
+  if(ok===5){
+    fb.style.color='var(--green)';
+    if(!recGraded){recGraded=true;addScore(20);}
+    fb.textContent='ممتاز! 5 / 5 في سجل الرصد! (+20 نقطة)';
+  }else{
+    fb.style.color='var(--gold)';
+    fb.textContent=`نتيجتك ${ok} من 5. راجع العبارات التي لم تُجب عنها بدقة.`;
+  }
+}
+
+/* Reset */
+function restartLesson(){
+  clearInterval(timerHandle);timerHandle=null;remaining=600;started=false;updateClock();
+  score=0;document.getElementById('scorePill').textContent='النقاط: 0';
+  const fs=document.getElementById('finalSummary'); if(fs) fs.textContent='';
+  resetWheel();
+  cpuDone=false;ramDone=false;memDone=false;advDone=false;journeyDone=false;recGraded=false;
+  bloomSolved=new Set();document.querySelectorAll('.pyr-lvl').forEach(p=>p.classList.remove('done'));
+  matchedCount=0;selLeft=null;selRight=null;
+  document.querySelectorAll('.match-btn').forEach(b=>b.classList.remove('matched','selected'));
+  document.getElementById('matchFb').textContent='';
+  document.getElementById('cpuFb').textContent='';
+  document.getElementById('ramFb').textContent='';
+  document.getElementById('advFb').textContent='';
+  document.getElementById('memFb').textContent='';
+  document.getElementById('bFb').textContent='';
+  document.getElementById('recFb').textContent='';
+  document.getElementById('cpuSel1').value='';
+  document.getElementById('cpuSel2').value='';
+  document.getElementById('ramDiag').value='';
+  document.getElementById('adv1').value='';
+  document.getElementById('adv2').value='';
+  document.getElementById('adv3').value='';
+  document.getElementById('adv4').value='';
+  initMemGame();resetJourney();
+  userRec=[null,null,null,null,null];document.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('active'));
+  current=0;render();
+}
+
+buildWheel();updateRemaining();render();updateClock();
+</script>
+</body>
+</html>
