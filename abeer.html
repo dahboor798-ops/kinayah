@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خصائص السكان - درس مصغر تفاعلي</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --primary-light: #1e6fb8;
+    --secondary: #10b981;
+    --secondary-dark: #059669;
+    --accent: #f97316;
+    --accent-dark: #ea580c;
+    --bg: #f0f4f8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+  body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    background: rgba(15, 23, 42, 0.92);
+    color: #fff;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--accent);
+    z-index: 10;
+  }
+  header .title-area { display: flex; align-items: center; gap: 12px; }
+  header .badge { background: var(--accent); padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; }
+  header h1 { font-size: 1.2rem; }
+  .controls { display: flex; align-items: center; gap: 10px; }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+  }
+  button:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .btn-nav { background: var(--primary-light); color: #fff; }
+  .btn-fs { background: #334155; color: #fff; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-secondary { background: var(--secondary); color: #fff; }
+  .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+
+  main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .slide-container {
+    width: 100%;
+    max-width: 1220px;
+    aspect-ratio: 16 / 9;
+    max-height: 100%;
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .progress-bar { height: 6px; background: #e2e8f0; width: 100%; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--secondary), var(--accent)); transition: width 0.35s ease; }
+  .slide {
+    display: none;
+    flex: 1;
+    padding: 24px 34px;
+    overflow-y: auto;
+    animation: fadeIn 0.35s ease;
+  }
+  .slide.active { display: flex; flex-direction: column; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .slide-header h2 { color: var(--primary); font-size: 1.55rem; display: flex; align-items: center; gap: 10px; }
+  .bloom-tag {
+    background: #eff6ff;
+    color: var(--primary);
+    border: 1px solid #bfdbfe;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    transition: 0.2s;
+  }
+  .card:hover { border-color: var(--primary-light); box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .card h3 { color: var(--primary); margin-bottom: 6px; font-size: 1.1rem; }
+  .card p, .card li { font-size: 0.93rem; line-height: 1.5; color: #334155; }
+
+  /* Hero Slide 1 */
+  .hero-slide {
+    background: linear-gradient(125deg, #0f4c81 0%, #1e3a8a 58%, #059669 100%);
+    color: #fff;
+    justify-content: space-between;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .hero-title { font-size: 2.5rem; margin-bottom: 10px; line-height: 1.2; }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+  .meta-pill { background: rgba(255,255,255,0.16); padding: 7px 14px; border-radius: 10px; font-size: 0.98rem; }
+  .hook-box {
+    background: rgba(255,255,255,0.12);
+    border-right: 5px solid var(--accent);
+    padding: 16px;
+    border-radius: 12px;
+  }
+  .hook-box h3 { color: #fde047; margin-bottom: 6px; font-size: 1.18rem; }
+  .poll-options { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .poll-btn { background: #fff; color: var(--primary); padding: 8px 16px; border-radius: 8px; font-weight: bold; }
+  .poll-btn.selected { background: var(--accent); color: #fff; }
+
+  /* Interactive Boxes */
+  .interactive-box {
+    background: #fff7ed;
+    border: 2px solid #fed7aa;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+  .interactive-box h4 { color: var(--accent-dark); margin-bottom: 8px; font-size: 1.05rem; }
+  .feedback {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .feedback.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .feedback.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .feedback.info { display: block; background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+
+  /* Timeline Slide 2 */
+  .timeline { display: flex; justify-content: space-between; align-items: center; position: relative; margin: 16px 0; padding: 10px 0; }
+  .timeline::before { content: ''; position: absolute; top: 50%; left: 5%; right: 5%; height: 4px; background: var(--primary-light); z-index: 0; }
+  .t-node { background: #fff; border: 3px solid var(--primary); border-radius: 12px; padding: 10px 14px; z-index: 1; text-align: center; width: 22%; }
+  .t-node.highlight { background: var(--accent); color: #fff; border-color: #fff; transform: scale(1.06); box-shadow: 0 6px 16px rgba(249,115,22,0.4); }
+
+  /* Classification Chips */
+  .chip-pool { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; min-height: 40px; padding: 8px; background: #f1f5f9; border-radius: 8px; }
+  .chip { background: var(--primary); color: #fff; padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 0.9rem; user-select: none; }
+  .chip.selected { background: var(--accent); outline: 3px solid #fde047; }
+  .drop-zones { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+  .drop-zone { border: 2px dashed var(--primary-light); border-radius: 12px; padding: 10px; min-height: 95px; background: #f8fafc; cursor: pointer; }
+  .drop-zone h4 { text-align: center; color: var(--primary); margin-bottom: 6px; font-size: 0.98rem; }
+
+  /* Bloom Pyramid */
+  .pyramid-level {
+    margin: 4px auto;
+    padding: 9px 14px;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    font-size: 0.95rem;
+  }
+  .pyramid-level:hover { transform: scale(1.02); }
+
+  select, input[type="text"], input[type="number"], textarea {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    margin-top: 4px;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: right; font-size: 0.9rem; }
+  th { background: var(--primary); color: #fff; }
+
+  footer {
+    background: rgba(15, 23, 42, 0.95);
+    color: #cbd5e1;
+    padding: 7px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+  }
+  @media (max-width: 900px) {
+    .slide-container { aspect-ratio: auto; height: 100%; }
+    .grid-2, .grid-3, .grid-4, .grid-5, .drop-zones { grid-template-columns: 1fr; }
+    .hero-top, .timeline { flex-direction: column; gap: 10px; }
+    .t-node { width: 90%; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title-area">
+    <span class="badge">درس مصغر تفاعلي</span>
+    <h1>خصائص السكان</h1>
+  </div>
+  <div class="controls">
+    <span id="scoreBadge" style="background:#059669;padding:5px 12px;border-radius:20px;font-weight:bold;">النقاط: 0</span>
+    <button class="btn-nav" id="prevBtn" onclick="changeSlide(-1)">◀ السابق</button>
+    <span id="slideIndicator" style="font-weight:bold;min-width:85px;text-align:center;">شريحة 1 / 10</span>
+    <button class="btn-nav" id="nextBtn" onclick="changeSlide(1)">التالي ▶</button>
+    <button class="btn-fs" onclick="toggleFullScreen()">⛶ ملء الشاشة</button>
+  </div>
+</header>
+
+<main>
+  <div class="slide-container">
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:10%"></div></div>
+
+    <!-- الشريحة 1: الغلاف والتهيئة -->
+    <section class="slide hero-slide active" id="slide-1">
+      <div class="hero-top">
+        <div style="flex:1.4;">
+          <span style="background:#f97316;padding:5px 14px;border-radius:20px;font-weight:bold;display:inline-block;margin-bottom:10px;">الدراسات الاجتماعية • الجغرافيا السكانية</span>
+          <h2 class="hero-title">خصائص السكان</h2>
+          <p style="font-size:1.1rem;opacity:0.95;margin-bottom:14px;">استكشاف البيانات السكانية، التعداد السكاني في الأردن، وأسباب النمو السكاني وأثره في التخطيط المستقبلي.</p>
+          <div class="meta-pills">
+            <div class="meta-pill">👩‍🏫 إعداد المعلمة: <strong>عبير الحراسيس</strong></div>
+            <div class="meta-pill">🎓 إشراف: <strong>د. نور العمري</strong></div>
+            <div class="meta-pill">📊 عدد الشرائح: <strong>10 شرائح تفاعلية</strong></div>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;justify-content:center;align-items:center;">
+          <!-- خريطة الأردن التوضيحية مع رموز السكان -->
+          <svg width="250" height="210" viewBox="0 0 250 210" style="background:rgba(255,255,255,0.12);border-radius:16px;padding:10px;">
+            <path d="M85 35 L145 30 L195 55 L175 95 L135 105 L125 165 L75 180 L65 130 L80 85 Z" fill="#10b981" stroke="#fde047" stroke-width="3"/>
+            <circle cx="95" cy="70" r="8" fill="#fff"/>
+            <circle cx="115" cy="65" r="7" fill="#fde047"/>
+            <circle cx="105" cy="95" r="9" fill="#fb923c"/>
+            <circle cx="90" cy="145" r="7" fill="#fff"/>
+            <text x="125" y="198" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">خريطة الأردن • التوزيع والخصائص السكانية</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hook-box">
+        <h3>🤔 سؤال التهيئة المثير للتفكير:</h3>
+        <p style="font-size:1.05rem;">«إذا ازداد عدد سكان مدينة خلال عشر سنوات، فهل يعني ذلك بالضرورة أن جميع الخدمات فيها ستتحسن؟ ولماذا؟»</p>
+        <div class="poll-options">
+          <button class="poll-btn" onclick="answerWarmup(this, 'نعم، إذا رافق الزيادة تخطيط مسبق وبيانات سكانية دقيقة لبناء المدارس والمستشفيات.')">نعم، بشرط التخطيط المسبق</button>
+          <button class="poll-btn" onclick="answerWarmup(this, 'أحسنت! الزيادة السكانية دون تخطيط قد تسبب ضغطاً على المدارس والمستشفيات والمواصلات.')">لا، قد يحدث ضغط على الخدمات</button>
+          <button class="poll-btn" onclick="answerWarmup(this, 'تفكير ناقد ممتاز! يعتمد الأمر على قدرة الدولة على استثمار البيانات السكانية.')">يعتمد على التخطيط والموارد</button>
+        </div>
+        <div id="warmupFeedback" class="feedback info"></div>
+      </div>
+    </section>
+
+    <!-- الشريحة 2: التعداد السكاني في الأردن -->
+    <section class="slide" id="slide-2">
+      <div class="slide-header">
+        <h2>🇯🇴 التعداد السكاني في الأردن</h2>
+        <span class="bloom-tag">مستوى بلوم: التذكر والفهم</span>
+      </div>
+      <div class="card" style="border-right:5px solid var(--primary);margin-bottom:10px;">
+        <h3>📌 محطة تاريخية مهمة في الأردن</h3>
+        <p>أُجري <strong>أول تعداد سكاني شامل في المملكة الأردنية الهاشمية عام 1952م</strong>، وتُعد دائرة الإحصاءات العامة الجهة الرسمية المسؤولة عن تنفيذ التعدادات السكانية الدورية لمعرفة أعداد السكان وخصائصهم وتوزيعهم الجغرافي.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="t-node highlight"><strong>1952م</strong><br><small>أول تعداد سكاني في الأردن</small></div>
+        <div class="t-node"><strong>1961م / 1979م</strong><br><small>تعدادات متابعة النمو</small></div>
+        <div class="t-node"><strong>1994م / 2004م</strong><br><small>توسع البيانات الديموغرافية</small></div>
+        <div class="t-node"><strong>2015م وما بعدها</strong><br><small>التعداد الإلكتروني الحديث</small></div>
+      </div>
+
+      <div class="interactive-box">
+        <h4>🎯 نشاط تفاعلي سريع: في أي عام أُجري أول تعداد سكاني في الأردن؟ ولماذا تهتم الدولة بمعرفة عدد السكان؟</h4>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button class="btn-outline" onclick="checkJordanCensus(1921)">1921م</button>
+          <button class="btn-outline" onclick="checkJordanCensus(1946)">1946م</button>
+          <button class="btn-outline" onclick="checkJordanCensus(1952)">1952م</button>
+          <button class="btn-outline" onclick="checkJordanCensus(1970)">1970م</button>
+        </div>
+        <div id="s2Feedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- الشريحة 3: مفهوم التعداد السكاني -->
+    <section class="slide" id="slide-3">
+      <div class="slide-header">
+        <h2>📋 مفهوم التعداد السكاني والبيانات التي يجمعها</h2>
+        <span class="bloom-tag">مستوى بلوم: الفهم والتصنيف</span>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="background:#eff6ff;border-color:#93c5fd;">
+          <h3>📖 ما المقصود بالتعداد السكاني؟</h3>
+          <p>هو عملية منظمة لجمع البيانات الإحصائية المتعلقة بالسكان في الدولة خلال فترة زمنية محددة، وتبويبها وتحليلها ونشرها؛ لمعرفة عددهم وخصائصهم الديموغرافية والاجتماعية والاقتصادية وتوزيعهم الجغرافي.</p>
+        </div>
+        <div class="card" style="background:#ecfdf5;border-color:#6ee7b7;">
+          <h3>🗂️ أبرز البيانات التي يجمعها التعداد</h3>
+          <p><strong>العمر • الجنس (ذكور/إناث) • المستوى التعليمي • الحالة الاقتصادية والعمل • مكان الإقامة • عدد أفراد الأسرة.</strong></p>
+        </div>
+      </div>
+
+      <div class="interactive-box">
+        <h4>🎮 لعبة «هل هذه معلومة سكانية؟»: انقر على البطاقة ثم ضعها في الصندوق المناسب:</h4>
+        <div class="chip-pool" id="s3Pool"></div>
+        <div class="drop-zones">
+          <div class="drop-zone" onclick="placeS3Chip('pop')">
+            <h4>✅ بيانات سكانية (يجمعها التعداد)</h4>
+            <div id="popZone" class="chip-pool" style="background:transparent;"></div>
+          </div>
+          <div class="drop-zone" onclick="placeS3Chip('nonpop')">
+            <h4>❌ ليست بيانات سكانية</h4>
+            <div id="nonpopZone" class="chip-pool" style="background:transparent;"></div>
+          </div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:10px;">
+          <button class="btn-secondary" onclick="checkS3Game()">تحقق من التصنيف</button>
+          <button class="btn-outline" onclick="initS3Game()">إعادة اللعبة 🔄</button>
+        </div>
+        <div id="s3Feedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- الشريحة 4: أهمية التعداد السكاني -->
+    <section class="slide" id="slide-4">
+      <div class="slide-header">
+        <h2>🏛️ أهمية التعداد السكاني في التخطيط والتنمية</h2>
+        <span class="bloom-tag">مستوى بلوم: التحليل والتطبيق</span>
+      </div>
+      <div class="grid-5">
+        <div class="card"><h3>🏫 التعليم</h3><p>التخطيط لبناء المدارس وتعيين المعلمين وفق أعداد الطلبة.</p></div>
+        <div class="card"><h3>🏥 الصحة</h3><p>تحديد الحاجة إلى المستشفيات والمراكز الصحية والكوادر الطبية.</p></div>
+        <div class="card"><h3>🏘️ الإسكان</h3><p>التخطيط للمساكن والبنية التحتية (المياه والكهرباء).</p></div>
+        <div class="card"><h3>🚌 المواصلات</h3><p>تطوير شبكة الطرق ووسائل النقل العام لتخفيف الازدحام.</p></div>
+        <div class="card"><h3>⚖️ العدالة</h3><p>توزيع الخدمات والمشاريع التنموية بصورة عادلة بين المحافظات.</p></div>
+      </div>
+
+      <div class="interactive-box">
+        <h4>🔍 سؤال تحليل: «ما المشكلة التي قد تواجه الدولة إذا خططت لبناء المدارس دون معرفة عدد السكان وأعمارهم؟»</h4>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+          <button class="btn-outline" style="text-align:right;" onclick="checkS4Analysis(1)">أ) قد تبني مدارس أقل من الحاجة فيحدث اكتظاظ طلابي، أو تبني مدارس في مناطق لا يوجد فيها أطفال في سن الدراسة.</button>
+          <button class="btn-outline" style="text-align:right;" onclick="checkS4Analysis(2)">ب) لن تتأثر العملية التعليمية إطلاقاً لأن جميع المناطق متساوية في عدد الأطفال.</button>
+          <button class="btn-outline" style="text-align:right;" onclick="checkS4Analysis(3)">ج) ستنخفض أسعار الكتب المدرسية تلقائياً.</button>
+        </div>
+        <div id="s4Feedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- الشريحة 5: مفهوم النمو السكاني -->
+    <section class="slide" id="slide-5">
+      <div class="slide-header">
+        <h2>📈 مفهوم النمو السكاني</h2>
+        <span class="bloom-tag">مستوى بلوم: الفهم والاستنتاج</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="card" style="margin-bottom:10px;border-right:5px solid var(--secondary);">
+            <h3>📖 تعريف النمو السكاني</h3>
+            <p>هو التغير في عدد السكان (بالزيادة أو النقصان) خلال فترة زمنية معينة نتيجة عوامل طبيعية (المواليد والوفيات) وعوامل غير طبيعية (الهجرة).</p>
+          </div>
+          <div class="card">
+            <h3>⚖️ حالات التغير السكاني</h3>
+            <ul style="padding-right:18px;">
+              <li><strong>الزيادة السكانية:</strong> ارتفاع عدد السكان عن الفترة السابقة.</li>
+              <li><strong>الثبات السكاني:</strong> تساوي الداخلين إلى المجتمع مع الخارجين منه.</li>
+              <li><strong>التناقص السكاني:</strong> انخفاض عدد السكان (بسبب الحروب أو الهجرة المغادرة).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <h3>📊 رسم بياني افتراضي لتزايد عدد السكان</h3>
+          <svg width="100%" height="155" viewBox="0 0 360 155" style="background:#f1f5f9;border-radius:10px;">
+            <line x1="40" y1="130" x2="340" y2="130" stroke="#64748b" stroke-width="2"/>
+            <line x1="40" y1="20" x2="40" y2="130" stroke="#64748b" stroke-width="2"/>
+            <rect x="65" y="100" width="35" height="30" fill="#0f4c81"/>
+            <rect x="130" y="80" width="35" height="50" fill="#1e6fb8"/>
+            <rect x="195" y="55" width="35" height="75" fill="#10b981"/>
+            <rect x="260" y="30" width="35" height="100" fill="#f97316"/>
+            <text x="82" y="145" font-size="11" text-anchor="middle">السنة 1</text>
+            <text x="147" y="145" font-size="11" text-anchor="middle">السنة 5</text>
+            <text x="212" y="145" font-size="11" text-anchor="middle">السنة 10</text>
+            <text x="277" y="145" font-size="11" text-anchor="middle">السنة 15</text>
+          </svg>
+          <p style="font-size:0.82rem;color:var(--muted);margin-top:4px;">* ملاحظة: الرسم يمثل بيانات تعليمية افتراضية للتوضيح.</p>
+        </div>
+      </div>
+
+      <div class="interactive-box">
+        <h4>💡 سؤال استنتاج: ماذا يحدث للخدمات عندما يزداد عدد السكان بسرعة أكبر من قدرة الدولة على توفيرها؟</h4>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-outline" onclick="checkS5Deduce(true)">تتراجع جودة الخدمات ويحدث ضغط على المدارس والمستشفيات والمياه</button>
+          <button class="btn-outline" onclick="checkS5Deduce(false)">تتوفر مقاعد دراسية فارغة أكثر في كل مدرسة</button>
+        </div>
+        <div id="s5Feedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- الشريحة 6: أسباب النمو السكاني (عجلة الحظ + تصنيف) -->
+    <section class="slide" id="slide-6">
+      <div class="slide-header">
+        <h2>🔄 أسباب النمو السكاني</h2>
+        <span class="bloom-tag">مستوى بلوم: الفهم والتطبيق</span>
+      </div>
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:2rem;">👶</div>
+          <h3>1. المواليد</h3>
+          <p>زيادة عدد المواليد الأحياء تؤدي مباشرة إلى ارتفاع عدد السكان.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:2rem;">🏥</div>
+          <h3>2. الوفيات</h3>
+          <p>تحسن الرعاية الصحية يؤدي إلى انخفاض الوفيات وزيادة النمو السكاني.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:2rem;">✈️</div>
+          <h3>3. الهجرة</h3>
+          <p>انتقال السكان من منطقة إلى أخرى (داخلية) أو من دولة لأخرى (خارجية).</p>
+        </div>
+      </div>
+
+      <div class="interactive-box">
+        <h4>🎡 لعبة عجلة المواقف السكانية: أدر العجلة أو حدد السبب المناسب لكل موقف:</h4>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div style="flex:1.4;">
+            <p id="s6Prompt" style="font-weight:bold;font-size:1.05rem;color:var(--primary);">الموقف: انتقال مئات العائلات للعمل والسكن في مدينة صناعية جديدة.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-outline" onclick="checkS6Choice('المواليد')">المواليد</button>
+            <button class="btn-outline" onclick="checkS6Choice('الوفيات')">الوفيات</button>
+            <button class="btn-outline" onclick="checkS6Choice('الهجرة')">الهجرة</button>
+            <button class="btn-accent" onclick="nextS6Situation()">🎲 موقف جديد</button>
+          </div>
+        </div>
+        <div id="s6Feedback" class="feedback"></div>
+      </div>
+    </section>
+
+    <!-- الشريحة 7: نشاط التحليل – المحقق السكاني -->
+    <section class="slide" id="slide-7">
+      <div class="slide-header">
+        <h2>🕵️‍♂️ نشاط التحليل: المحقق السكاني (حالة افتراضية)</h2>
+        <span class="bloom-tag">مستوى بلوم: التحليل والعمليات الحسابية</span>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="background:#eff6ff;">
+          <h3>📊 معطيات المدينة الافتراضية (خلال عام واحد)</h3>
+          <p style="font-size:0.85rem;color:var(--muted);margin-bottom:6px;">* أرقام تعليمية افتراضية وليست إحصاءات رسمية للأردن.</p>
+          <table>
+            <tr><th>البيان</th><th>العدد (نسمة)</th></tr>
+            <tr><td>عدد السكان في بداية العام</td><td><strong>100,000</strong></td></tr>
+            <tr><td>عدد المواليد (+)</td><td>3,000</td></tr>
+            <tr><td>عدد الوفيات (−)</td><td>1,000</td></tr>
+            <tr><td>عدد الوافدين (+)</td><td>2,000</td></tr>
+            <tr><td>عدد المغادرين (−)</td><td>500</td></tr>
+          </table>
+          <div style="margin-top:8px;font-size:0.88rem;background:#fff;padding:8px;border-radius:8px;">
+            <strong>القوانين:</strong><br>
+            • الزيادة الطبيعية = المواليد − الوفيات<br>
+            • صافي الهجرة = الوافدون − المغادرون
+          </div>
+        </div>
+
+        <div class="card" style="background:#fff7ed;">
+          <h3>🧮 احسب النتائج كمحقق سكاني:</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div><label>1. الزيادة الطبيعية:</label><input type="number" id="c_nat" placeholder="مثال: 2000"></div>
+            <div><label>2. صافي الهجرة:</label><input type="number" id="c_mig" placeholder="مثال: 1500"></div>
+            <div><label>3. التغير السكاني الكلي:</label><input type="number" id="c_tot" placeholder="الزيادة + صافي الهجرة"></div>
+            <div><label>4. السكان نهاية العام:</label><input type="number" id="c_end" placeholder="البداية + التغير"></div>
+          </div>
+          <div style="margin-top:10px;display:flex;gap:8px;">
+            <button class="btn-secondary" onclick="verifyDetective()">تحقق من حساباتي</button>
+            <button class="btn-outline" onclick="showDetectiveSolution()">إظهار الحل النموذجي</button>
+          </div>
+          <div id="s7Feedback" class="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 8: نشاط التركيب والإبداع – تحدي المدينة الذكية -->
+    <section class="slide" id="slide-8">
+      <div class="slide-header">
+        <h2>🏙️ تحدي المدينة الذكية: خطط لمدينة المستقبل</h2>
+        <span class="bloom-tag">مستوى بلوم: التركيب والإبداع</span>
+      </div>
+      <div class="card" style="background:#fef2f2;border-color:#fecaca;margin-bottom:10px;">
+        <p><strong>الموقف التعليمي:</strong> «مدينة يزداد عدد سكانها باستمرار، وأصبحت مدارسها ومستشفياتها وطرقها غير كافية لخدمة السكان». بصفتك مخططاً سكانياً، صمم خطة مستقبلية متكاملة:</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <label>1. الخدمة الأكثر أولوية للتطوير:</label>
+          <select id="cityService"><option>التعليم والصحة معاً</option><option>المواصلات والطرق الذكية</option><option>الإسكان والمرافق المائية</option></select>
+          <label style="margin-top:6px;display:block;">2. الموقع المقترح لبناء المدارس الجديدة:</label>
+          <select id="citySchool"><option>في الأحياء الحديثة ذات الكثافة الشبابية العالية</option><option>في المناطق الصناعية غير المأهولة</option></select>
+          <label style="margin-top:6px;display:block;">3. حلول تنظيم التوسع العمراني:</label>
+          <select id="cityUrban"><option>التوسع العمودي وتخصيص مناطق خضراء بعيداً عن الأراضي الزراعية</option><option>البناء العشوائي دون تراخيص</option></select>
+        </div>
+        <div class="card" style="background:#f0fdf4;">
+          <h3>💡 تبرير القرار بالبيانات السكانية</h3>
+          <p style="font-size:0.9rem;margin-bottom:6px;">اشرح كيف تساعدك بيانات التعداد السكاني (العمر، التوزيع الجغرافي) في نجاح خطتك:</p>
+          <textarea id="cityJustification" rows="3" placeholder="اكتب تبريرك هنا..."></textarea>
+          <button class="btn-accent" style="margin-top:8px;" onclick="submitCityPlan()">اعتماد خطة المدينة الذكية</button>
+          <div id="s8Feedback" class="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 9: التحدي الكبير – لعبة هرم بلوم -->
+    <section class="slide" id="slide-9">
+      <div class="slide-header">
+        <h2>🏆 التحدي الكبير: لعبة مستويات هرم بلوم الستة</h2>
+        <span class="bloom-tag">جميع مستويات التفكير</span>
+      </div>
+      <div class="grid-2" style="align-items:center;">
+        <div>
+          <p style="margin-bottom:8px;font-weight:bold;">اختر مستوى من هرم بلوم لحل التحدي الخاص به:</p>
+          <div class="pyramid-level" style="width:46%;background:#dc2626;" onclick="loadBloom(5)">6. الإبداع والابتكار</div>
+          <div class="pyramid-level" style="width:57%;background:#ea580c;" onclick="loadBloom(4)">5. التقييم وإصدار الأحكام</div>
+          <div class="pyramid-level" style="width:68%;background:#d97706;" onclick="loadBloom(3)">4. التحليل</div>
+          <div class="pyramid-level" style="width:79%;background:#059669;" onclick="loadBloom(2)">3. التطبيق</div>
+          <div class="pyramid-level" style="width:90%;background:#0284c7;" onclick="loadBloom(1)">2. الفهم</div>
+          <div class="pyramid-level" style="width:100%;background:#1e3a8a;" onclick="loadBloom(0)">1. التذكر</div>
+        </div>
+        <div class="card" style="min-height:260px;">
+          <h3 id="bTitle">انقر على قاعدة الهرم (1. التذكر) للبدء</h3>
+          <p id="bDesc" style="margin:10px 0;font-size:1rem;">تدرج في مستويات التفكير من التذكر إلى الإبداع واجمع أكبر عدد من النقاط!</p>
+          <div id="bChoices" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <div id="s9Feedback" class="feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الشريحة 10: التقويم والختام -->
+    <section class="slide" id="slide-10">
+      <div class="slide-header">
+        <h2>🎓 التقويم الختامي وبطاقة الخروج</h2>
+        <span class="bloom-tag">التقييم والتأمل</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>📝 اختبار ختامي شامل (5 أسئلة متنوعة)</h3>
+          <div style="font-size:0.88rem;display:flex;flex-direction:column;gap:5px;">
+            <div>1. (اختيار) أول تعداد سكاني في الأردن كان عام: <select id="q10_1"><option value="">اختر...</option><option value="1">1952م</option><option value="0">1921م</option></select></div>
+            <div>2. (صح/خطأ) الزيادة الطبيعية = الوافدون − المغادرون: <select id="q10_2"><option value="">اختر...</option><option value="1">خطأ</option><option value="0">صح</option></select></div>
+            <div>3. (إكمال) انتقال السكان من مكان لآخر يسمى: <select id="q10_3"><option value="">اختر...</option><option value="1">الهجرة</option><option value="0">التعداد</option></select></div>
+            <div>4. (تحليل) ارتفاع فئة الأطفال يتطلب التوسع في بناء: <select id="q10_4"><option value="">اختر...</option><option value="1">المدارس ورياض الأطفال</option><option value="0">المصانع الثقيلة</option></select></div>
+            <div>5. (إبداع) الحل الأمثل لمواجهة النمو السكاني السريع: <select id="q10_5"><option value="">اختر...</option><option value="1">التخطيط المستقبلي المبني على التعداد</option><option value="0">وقف جمع البيانات</option></select></div>
+          </div>
+          <button class="btn-secondary" style="margin-top:8px;" onclick="gradeFinal()">تصحيح الاختبار الختامي</button>
+          <div id="s10Feedback" class="feedback"></div>
+        </div>
+
+        <div class="card" style="background:#fffbeb;border-color:#fde68a;">
+          <h3>💡 سؤال التفكير العميق</h3>
+          <p style="font-size:0.9rem;"><strong>هل يمثل النمو السكاني مشكلة دائماً، أم يمكن أن يكون فرصة للتنمية؟</strong></p>
+          <p style="font-size:0.85rem;color:#78350f;margin-top:4px;">المناقشة: يمثل فرصة ذهبية للتنمية إذا توافر التعليم الجيد والتدريب والتخطيط الاقتصادي لاستثمار طاقات الشباب، ويصبح تحدياً إذا فاق قدرة الموارد والخدمات.</p>
+          <hr style="margin:8px 0;">
+          <h3>🎫 بطاقة الخروج</h3>
+          <input type="text" id="exitNew" placeholder="معلومة جديدة تعلمتها اليوم...">
+          <input type="text" id="exitQuestion" placeholder="سؤال ما زلت تبحث عن إجابته...">
+          <button class="btn-accent" style="margin-top:6px;" onclick="saveExit()">إرسال بطاقة الخروج</button>
+          <div id="exitFb" class="feedback ok"></div>
+        </div>
+      </div>
+      <div style="margin-top:10px;background:linear-gradient(90deg,#0f4c81,#059669);color:#fff;padding:10px 18px;border-radius:10px;text-align:center;font-weight:bold;font-size:0.95rem;">
+        🌟 رسالة ختامية: «الأرقام السكانية ليست مجرد إحصاءات، بل هي البوصلة التي نبني بها مستقبل وطننا!» — أ. عبير الحراسيس | إشراف د. نور العمري
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div>إعداد المعلمة: عبير الحراسيس | إشراف: د. نور العمري</div>
+  <div>التنقل: الأزرار العلوية أو أسهم لوحة المفاتيح (يمين / يسار)</div>
+</footer>
+
+<script>
+  let currentSlide = 1;
+  const totalSlides = 10;
+  let score = 0;
+
+  function addScore(pts) {
+    score += pts;
+    document.getElementById('scoreBadge').textContent = 'النقاط: ' + score;
+  }
+
+  function showSlide(n) {
+    if (n < 1) n = 1;
+    if (n > totalSlides) n = totalSlides;
+    currentSlide = n;
+    document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+    document.getElementById('slide-' + currentSlide).classList.add('active');
+    document.getElementById('slideIndicator').textContent = `شريحة ${currentSlide} / ${totalSlides}`;
+    document.getElementById('progressFill').style.width = (currentSlide / totalSlides * 100) + '%';
+    document.getElementById('prevBtn').disabled = currentSlide === 1;
+    document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+  }
+
+  function changeSlide(delta) { showSlide(currentSlide + delta); }
+
+  document.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowLeft') changeSlide(1);
+    if (e.key === 'ArrowRight') changeSlide(-1);
+  });
+
+  function toggleFullScreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+    else document.exitFullscreen().catch(()=>{});
+  }
+
+  // Slide 1
+  function answerWarmup(btn, msg) {
+    document.querySelectorAll('.poll-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const fb = document.getElementById('warmupFeedback');
+    fb.textContent = '💡 ' + msg;
+    fb.style.display = 'block';
+    addScore(5);
+  }
+
+  // Slide 2
+  function checkJordanCensus(yr) {
+    const fb = document.getElementById('s2Feedback');
+    if (yr === 1952) {
+      fb.className = 'feedback ok';
+      fb.textContent = 'إجابة صحيحة! أُجري أول تعداد سكاني في الأردن عام 1952م، وهو أساس التخطيط للخدمات. (+10 نقاط)';
+      addScore(10);
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = 'غير صحيح! راجع الخط الزمني أعلاه واختر عام أول تعداد سكاني.';
+    }
+  }
+
+  // Slide 3 Game
+  const s3Items = [
+    { txt: 'العمر والجنس', type: 'pop' },
+    { txt: 'المستوى التعليمي', type: 'pop' },
+    { txt: 'نوع المهنة والعمل', type: 'pop' },
+    { txt: 'مكان الإقامة', type: 'pop' },
+    { txt: 'لون السيارة المفضل', type: 'nonpop' },
+    { txt: 'درجة الحرارة اليومية', type: 'nonpop' },
+    { txt: 'نوع الطعام المفضل', type: 'nonpop' }
+  ];
+  let selS3 = null;
+
+  function initS3Game() {
+    const pool = document.getElementById('s3Pool');
+    document.getElementById('popZone').innerHTML = '';
+    document.getElementById('nonpopZone').innerHTML = '';
+    pool.innerHTML = '';
+    document.getElementById('s3Feedback').style.display = 'none';
+    [...s3Items].sort(()=>Math.random()-0.5).forEach(it => {
+      const c = document.createElement('span');
+      c.className = 'chip';
+      c.textContent = it.txt;
+      c.dataset.type = it.type;
+      c.onclick = (e) => {
+        e.stopPropagation();
+        document.querySelectorAll('#slide-3 .chip').forEach(x => x.classList.remove('selected'));
+        c.classList.add('selected');
+        selS3 = c;
+      };
+      pool.appendChild(c);
+    });
+  }
+
+  function placeS3Chip(zone) {
+    if (!selS3) return;
+    document.getElementById(zone === 'pop' ? 'popZone' : 'nonpopZone').appendChild(selS3);
+    selS3.classList.remove('selected');
+    selS3 = null;
+  }
+
+  function checkS3Game() {
+    let ok = 0;
+    document.querySelectorAll('#popZone .chip').forEach(c => { if (c.dataset.type === 'pop') ok++; });
+    document.querySelectorAll('#nonpopZone .chip').forEach(c => { if (c.dataset.type === 'nonpop') ok++; });
+    const fb = document.getElementById('s3Feedback');
+    if (ok === s3Items.length) {
+      fb.className = 'feedback ok';
+      fb.textContent = 'رائع! ميزت بدقة بين البيانات السكانية الرسمية والمعلومات العامة. (+15 نقطة)';
+      addScore(15);
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = `أصبت في ${ok} من ${s3Items.length}. تأكد من تصنيف جميع البطاقات في الصناديق.`;
+    }
+  }
+
+  // Slide 4
+  function checkS4Analysis(opt) {
+    const fb = document.getElementById('s4Feedback');
+    if (opt === 1) {
+      fb.className = 'feedback ok';
+      fb.textContent = 'تحليل دقيق! معرفة الفئات العمرية وتوزيع السكان تمنع هدر الموارد والاكتظاظ المدرسي. (+10 نقاط)';
+      addScore(10);
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = 'فكر في أثر غياب البيانات على توزيع المقاعد الدراسية والمدارس في المناطق المختلفة.';
+    }
+  }
+
+  // Slide 5
+  function checkS5Deduce(isCorrect) {
+    const fb = document.getElementById('s5Feedback');
+    if (isCorrect) {
+      fb.className = 'feedback ok';
+      fb.textContent = 'استنتاج سليم! النمو السكاني المتسارع دون توسع موازٍ في المرافق يضغط على البنية التحتية. (+10 نقاط)';
+      addScore(10);
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = 'بالعكس، زيادة الطلبة تزيد الضغط على الغرف الصفية!';
+    }
+  }
+
+  // Slide 6
+  const s6Bank = [
+    { text: 'انتقال مئات العائلات للعمل والسكن في مدينة صناعية جديدة.', ans: 'الهجرة' },
+    { text: 'ارتفاع عدد الأطفال حديثي الولادة المسجلين في سجلات الأحوال المدنية.', ans: 'المواليد' },
+    { text: 'تراجع أعداد الوفيات نتيجة توفر اللقاحات والمستشفيات الحديثة.', ans: 'الوفيات' },
+    { text: 'انتقال سكان من الريف إلى العاصمة بحثاً عن فرص التعليم الجامعي.', ans: 'الهجرة' }
+  ];
+  let s6Idx = 0;
+  function checkS6Choice(choice) {
+    const fb = document.getElementById('s6Feedback');
+    if (choice === s6Bank[s6Idx].ans) {
+      fb.className = 'feedback ok';
+      fb.textContent = `ممتاز! السبب الصحيح هو "${choice}". (+10 نقاط)`;
+      addScore(10);
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = 'حاول مرة أخرى! اقرأ الموقف وحدد العامل المؤثر في عدد السكان.';
+    }
+  }
+  function nextS6Situation() {
+    s6Idx = (s6Idx + 1) % s6Bank.length;
+    document.getElementById('s6Prompt').textContent = 'الموقف: ' + s6Bank[s6Idx].text;
+    document.getElementById('s6Feedback').style.display = 'none';
+  }
+
+  // Slide 7 Detective
+  function verifyDetective() {
+    const nat = Number(document.getElementById('c_nat').value);
+    const mig = Number(document.getElementById('c_mig').value);
+    const tot = Number(document.getElementById('c_tot').value);
+    const end = Number(document.getElementById('c_end').value);
+    const fb = document.getElementById('s7Feedback');
+    if (nat === 2000 && mig === 1500 && tot === 3500 && end === 103500) {
+      fb.className = 'feedback ok';
+      fb.textContent = 'تحليل حسابي عبقري! جميع الأرقام صحيحة 100%. (+20 نقطة)';
+      addScore(20);
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = 'راجع القوانين: الزيادة الطبيعية (3000 - 1000)، صافي الهجرة (2000 - 500)، ثم اجمعهما مع السكان الأصليين.';
+    }
+  }
+  function showDetectiveSolution() {
+    document.getElementById('c_nat').value = 2000;
+    document.getElementById('c_mig').value = 1500;
+    document.getElementById('c_tot').value = 3500;
+    document.getElementById('c_end').value = 103500;
+    const fb = document.getElementById('s7Feedback');
+    fb.className = 'feedback info';
+    fb.textContent = 'الحل: الزيادة الطبيعية = 2,000 | صافي الهجرة = 1,500 | التغير الكلي = 3,500 | السكان نهاية العام = 103,500 نسمة.';
+  }
+
+  // Slide 8 City Plan
+  function submitCityPlan() {
+    const just = document.getElementById('cityJustification').value.trim();
+    const fb = document.getElementById('s8Feedback');
+    if (just.length < 5) {
+      fb.className = 'feedback err';
+      fb.textContent = 'يرجى كتابة تبرير يوضح دور البيانات السكانية في نجاح خطتك.';
+      return;
+    }
+    fb.className = 'feedback ok';
+    fb.textContent = 'خطة تخطيطية متميزة! ربطت التوسع العمراني والخدمات ببيانات التعداد السكاني. (+15 نقطة)';
+    addScore(15);
+  }
+
+  // Slide 9 Bloom
+  const bloomData = [
+    { t: '1. مستوى التذكر', q: 'في أي عام أُجري أول تعداد سكاني في الأردن؟', opts: ['عام 1952م', 'عام 1980م', 'عام 2000م'], ans: 0 },
+    { t: '2. مستوى الفهم', q: 'أي العبارات الآتية تعبّر بدقة عن مفهوم التعداد السكاني؟', opts: ['عملية منظمة لجمع البيانات الإحصائية عن السكان وخصائصهم وتوزيعهم في فترة محددة', 'تقدير عشوائي لعدد المنازل دون زيارة الأسر', 'حصر أعداد السياح فقط'], ans: 0 },
+    { t: '3. مستوى التطبيق', q: 'كيف تؤثر زيادة المواليد وانخفاض الوفيات في النمو السكاني؟', opts: ['تزيد من الزيادة الطبيعية وترفع معدل النمو السكاني', 'تؤدي إلى تناقص عدد السكان', 'لا تؤثر في عدد السكان'], ans: 0 },
+    { t: '4. مستوى التحليل', q: 'مدينة سجلّت مواليد 1000 ووفيات 1000، لكن سكانها زادوا بمقدار 4000 نسمة. ما السبب؟', opts: ['ارتفاع صافي الهجرة الوافدة إليها (+4000)', 'خطأ في حساب المواليد', 'انخفاض عدد المدارس'], ans: 0 },
+    { t: '5. مستوى التقييم', q: 'ما تقييمك لقرار بناء مستشفى ضخم في منطقة يقل سكانها عن 500 نسمة دون دراسة سكانية؟', opts: ['قرار غير سليم يسبب هدراً للموارد ويحرم المناطق المزدحمة من الخدمة', 'قرار مثالي دائماً', 'لا علاقة لعدد السكان بالمستشفيات'], ans: 0 },
+    { t: '6. مستوى الإبداع', q: 'لحل مشكلة الازدحام في مدينة سريعة النمو، ما أفضل حزمة حلول متكاملة؟', opts: ['تطوير النقل العام، بناء مدارس في الأحياء الجديدة، وتحليل بيانات التعداد دورياً', 'منع السكان من التنقل', 'إغلاق المدارس القائمة'], ans: 0 }
+  ];
+
+  function loadBloom(idx) {
+    const item = bloomData[idx];
+    document.getElementById('bTitle').textContent = item.t;
+    document.getElementById('bDesc').textContent = item.q;
+    document.getElementById('s9Feedback').style.display = 'none';
+    const box = document.getElementById('bChoices');
+    box.innerHTML = '';
+    item.opts.forEach((op, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'btn-outline';
+      btn.style.textAlign = 'right';
+      btn.textContent = op;
+      btn.onclick = () => {
+        const fb = document.getElementById('s9Feedback');
+        if (i === item.ans) {
+          fb.className = 'feedback ok';
+          fb.textContent = 'أحسنت! أجبت بنجاح عن تحدي هذا المستوى. (+15 نقطة)';
+          addScore(15);
+        } else {
+          fb.className = 'feedback err';
+          fb.textContent = 'حاول مرة أخرى وفكر في العلاقة السكانية بدقة.';
+        }
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  // Slide 10 Final
+  function gradeFinal() {
+    let ok = 0;
+    for (let i = 1; i <= 5; i++) {
+      if (document.getElementById('q10_' + i).value === '1') ok++;
+    }
+    const fb = document.getElementById('s10Feedback');
+    if (ok === 5) {
+      fb.className = 'feedback ok';
+      fb.textContent = 'ممتاز! حصلت على 5 / 5 في التقويم الختامي! (+25 نقطة)';
+      addScore(25);
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = `نتيجتك: ${ok} / 5. راجع إجاباتك وحاول الوصول للعلامة الكاملة.`;
+    }
+  }
+
+  function saveExit() {
+    const n = document.getElementById('exitNew').value.trim();
+    const q = document.getElementById('exitQuestion').value.trim();
+    const fb = document.getElementById('exitFb');
+    if (!n || !q) {
+      fb.className = 'feedback err';
+      fb.textContent = 'يرجى تعبئة حقلي بطاقة الخروج أولاً.';
+      return;
+    }
+    fb.className = 'feedback ok';
+    fb.textContent = 'تم حفظ بطاقة الخروج بنجاح! شكراً لتفاعلك المميز في الدرس.';
+    addScore(10);
+  }
+
+  initS3Game();
+</script>
+</body>
+</html>
