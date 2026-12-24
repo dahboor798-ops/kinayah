@@ -60,6 +60,27 @@
     margin-bottom: 1.2rem;
   }
 
+  /* === العناوين الفرعية الجديدة === */
+  h3.sub-title {
+    font-size: 1.22rem;
+    font-weight: bold;
+    color: var(--gold-dark);
+    margin: 1.2rem 0 0.8rem;
+    padding-right: 0.75rem;
+    border-right: 3px solid var(--gold);
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  h3.sub-title::before {
+    content: "◆";
+    font-size: 0.7em;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .essay-card h3.sub-title { margin-top: 1.4rem; }
+
   /* Hero Profile Card */
   .profile-card {
     background: var(--card);
@@ -252,6 +273,8 @@
   <!-- 1. Basic Info -->
   <section id="profile">
     <h2 class="section-title">المعلومات الأساسية والنبذة التعريفية</h2>
+
+    <h3 class="sub-title">البيانات التعريفية للمعلم الطالب</h3>
     <div class="profile-card">
       <div class="info-grid">
         <div class="info-item"><strong>اسم المعلم الطالب</strong><span>عواد حسين جمعه دحبور</span></div>
@@ -265,8 +288,9 @@
       </div>
     </div>
 
-    <div style="margin-top:1.2rem;">
-      <details class="acc" CLOSE>
+    <h3 class="sub-title">المؤهلات الأكاديمية والخبرات والدورات التدريبية</h3>
+    <div>
+      <details class="acc" close>
         <summary>المؤهلات الأكاديمية</summary>
         <div class="acc-body">
           <ul>
@@ -290,12 +314,12 @@
             <li>ICDL</li>
             <li>INTEL</li>
             <li>مناهج مطورة</li>
-	       <li>سراج</li>
+            <li>سراج</li>
             <li>اصنع مستقبل طلابك: ستيم في التعليم</li>
-	       <li>لنعلم بذكاء: الذكاء الاصطناعي في التعليم</li>
-	       <li>هندسة الأوامر في التعليم</li>
-	       <li>إدارة السلوك – المرشدين ومقدمي الرعاية</li>
-	       <li>اساسيات العمل عبر الانترنت</li>
+            <li>لنعلم بذكاء: الذكاء الاصطناعي في التعليم</li>
+            <li>هندسة الأوامر في التعليم</li>
+            <li>إدارة السلوك – المرشدين ومقدمي الرعاية</li>
+            <li>اساسيات العمل عبر الانترنت</li>
           </ul>
         </div>
       </details>
@@ -305,14 +329,19 @@
   <!-- 2. Closing Statement -->
   <section id="closing">
     <h2 class="section-title">رحلة الدبلوم: البيان الختامي</h2>
+
+    <h3 class="sub-title">ملخص الرحلة وأثرها على الممارسة التدريسية</h3>
     <div class="essay-card">
       <p>التحقتُ ببرنامج الدبلوم المهني في التعليم بدافعٍ واضح لتطوير ممارساتي التدريسية وتحقيق نموٍّ مهنيٍّ مستدام، بعد مسيرةٍ طويلة في الميدان التربوي. كنتُ أحمل في بداياتي تصوراً يركّز على نقل المعرفة وشرح المادة بوضوح، غير أن هذه الرحلة أعادت صياغة قناعاتي الجذرية؛ فأدركتُ أن جوهر التعليم لا يكمن في الاكتفاء بتقديم المعلومات، بل في تهيئة فرص المشاركة والتجريب، وبناء المهارات الاجتماعية والتعليمية والتعاونية والقيادية لدى الطلبة.</p>
       <p>تجلى هذا التحول بوضوح في تدريسي لوحدة بايثون لطلبة الصف الأول الثانوي، حيث لم أكتفِ بالشرح المباشر، بل صممتُ موارد تعليمية متدرجة بصيغة HTML وربطتها بصفحة رئيسية تيسّر الوصول، وأتحتُ للطلبة العمل الجماعي والتجريب واستخدام أدوات مساندة مثل الذكاء الاصطناعي. كما عزّز بحثي الاستقصائي حول فاعلية الموارد الرقمية التفاعلية في التعابير الحسابية والمنطقية هذا الفهم؛ إذ ارتفع متوسط أداء العينة من 1.825 في الاختبار القبلي إلى 6.625 في الاختبار البعدي، غير أنني تعاملتُ مع هذا الفارق بوصفه مؤشراً وصفياً يستدعي قراءة الفروق الفردية والتحقق من قدرة كل طالب على تفسير خطواته، لا مجرد الوصول إلى إجابة قد تحتمل التخمين أو الاتكال.</p>
+
+      <h3 class="sub-title">مؤشرات نتائج البحث الاستقصائي</h3>
       <div class="stats-row">
         <div class="stat-box"><span class="num">1.825</span><span class="lbl">متوسط الاختبار القبلي</span></div>
         <div class="stat-box"><span class="num">6.625</span><span class="lbl">متوسط الاختبار البعدي</span></div>
         <div class="stat-box"><span class="num">+4.8</span><span class="lbl">مقدار التحسن (مؤشر وصفي)</span></div>
       </div>
+
       <p>وتعمّق وعيي بالتقويم والتغذية الراجعة بوصفهما أداةً لتوجيه الخطوة التالية لا مجرد تصحيحٍ صوري، وبالتمايز بوصفه متابعةً مستمرة للتشخيص والدعم وتقديم أنشطة علاجية وإثرائية. وفي خطواتي القادمة، أسعى إلى إتاحة صفحات HTML عبر GitHub لتوسيع الوصول المنزلي، وتجريب آليات متابعة موثوقة وقاعدة بيانات للنتائج، وربط كل نتاجٍ قابلٍ للملاحظة بنشاطٍ وأداة تقويم واضحة قبل بدء الحصة، مع مراجعة أسبوعية لشواهد التقدّم.</p>
       <p>لقد تغيّرت هويتي المهنية خلال الدبلوم: لم يعد معيار النجاح عندي مقدار ما أشرحه، بل مقدار ما يمتلكه الطلبة من فهمٍ مستقلٍّ وقدرةٍ على التطبيق والتفسير، حين يصبح المتعلم شريكاً حقيقياً في بناء تعلمه.</p>
       <p><strong>رسالة شكر:</strong> في ختام هذه الرحلة، أتوجّه بخالص الشكر والتقدير إلى مرشدي الأكاديمي <strong>د. نور العمري</strong> على متابعته وتوجيهه وإثرائه لمسيرتي المهنية، سائلاً الله أن ينفع بما تعلمناه طلبتنا وميداننا التربوي.</p>
@@ -322,12 +351,22 @@
   <!-- 3. Professional Knowledge -->
   <section id="knowledge">
     <h2 class="section-title">أولاً: أدلة المعرفة المهنية (المساق الأول)</h2>
+
+    <h3 class="sub-title">الكتابات النقدية والتأملية</h3>
     <div class="links-grid">
       <div class="link-card"><h3>المقالة النقدية</h3><p class="desc">تحليل نقدي للممارسات التربوية وفق أطر المساق.</p><a class="btn" href="https://docs.google.com/document/d/1xa_FQUVIiIqsCcLen7sb_gbu9I-cGmUh/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
       <div class="link-card"><h3>المقالة التأملية الختامية</h3><p class="desc">تأمل شامل حول تطور الفهم والممارسة التدريسية.</p><a class="btn" href="https://docs.google.com/document/d/1i1OpDZwqu2INNbfZZMFcPPxbMbZCcDma/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+    </div>
+
+    <h3 class="sub-title">تحليل المحتوى والتخطيط للدروس</h3>
+    <div class="links-grid">
       <div class="link-card"><h3>تحليل محتوى وتخطيط درس — نموذج (1)</h3><p class="desc">وثيقة تحليل محتوى وتخطيط من المساق الأول.</p><a class="btn" href="https://docs.google.com/document/u/1/d/1SJI8HQKGbWamyyWm_0UeFAeLt1UTIBbC/edit?usp=drive_link&ouid=100663874999655446128&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
       <div class="link-card"><h3>تحليل خطة درس (1) — الفصل الأول</h3><p class="desc">قراءة تحليلية لعناصر التخطيط والنتاجات.</p><a class="btn" href="https://docs.google.com/document/d/1i5XCDzQam7AswKevyKmqpzTIgb1xcoW1/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
       <div class="link-card"><h3>تحليل خطة درس (2) — الفصل الأول</h3><p class="desc">تحليل خطة درس إضافية ومواءمتها مع التعلم النشط.</p><a class="btn" href="https://docs.google.com/document/d/1U184-3xFkD_OnWcq8dwebwTLbK8jIfDL/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
+    </div>
+
+    <h3 class="sub-title">دراسة الحالة</h3>
+    <div class="links-grid">
       <div class="link-card"><h3>دراسة حالة — الفصل الأول</h3><p class="desc">مهمة دراسة الحالة وتحليل حاجات الطلبة.</p><a class="btn" href="https://docs.google.com/document/d/1gxdnNmAQkRa-gBHxfYcxm0_ABEQ8dctx/edit" target="_blank" rel="noopener">فتح المستند</a></div>
     </div>
   </section>
@@ -335,23 +374,49 @@
   <!-- 4. Professional Practice -->
   <section id="practice">
     <h2 class="section-title">ثانياً: أدلة الممارسة المهنية (المساق الأول والثاني)</h2>
+
+    <h3 class="sub-title">البحث الاستقصائي</h3>
     <div class="links-grid">
       <div class="link-card"><h3>تقرير البحث الاستقصائي</h3><p class="desc">فاعلية الموارد الرقمية التفاعلية في تدريس بايثون.</p><a class="btn" href="https://docs.google.com/document/d/1G34LwxrXTBTwdW6YB_iXoh1-Rfzpzn5P/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح التقرير</a></div>
+    </div>
+
+    <h3 class="sub-title">التخطيط والتنفيذ الصفي</h3>
+    <div class="links-grid">
       <div class="link-card"><h3>خطة درس — الفصل الأول</h3><p class="desc">دمج المعرفة التربوية بالمبحث والتمايز.</p><a class="btn" href="https://docs.google.com/document/d/1nVMclf6EEakCr_nmHwNSHfSiA097qWR_/edit?usp=sharing&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح الخطة</a></div>
       <div class="link-card"><h3>تطبيق حصة صفية — الفصل الأول</h3><p class="desc">توثيق تنفيذ حصة صفية عملية.</p><a class="btn" href="https://drive.google.com/file/d/1QTI8pKFBcuEmVlNw-9cRXVpBNumspY2G/view?usp=sharing" target="_blank" rel="noopener">عرض الملف</a></div>
       <div class="link-card"><h3>شواهد من حصة صفية (1)</h3><p class="desc">شواهد تطبيقية من الفصل الأول.</p><a class="btn" href="https://drive.google.com/file/d/1LVxabB1Lmvfa-7ltmtiQsDfBUFsa7nYG/view?usp=drive_link" target="_blank" rel="noopener">عرض الشاهد</a></div>
       <div class="link-card"><h3>شواهد من حصة صفية (2)</h3><p class="desc">شواهد إضافية من الفصل الأول.</p><a class="btn" href="https://drive.google.com/file/d/1a4qFZuOh1e94OPONT3EzVTf28IB19m0j/view?usp=sharing" target="_blank" rel="noopener">عرض الشاهد</a></div>
+    </div>
+
+    <h3 class="sub-title">أدوات التقويم والاختبار التحصيلي</h3>
+    <div class="links-grid">
       <div class="link-card"><h3>تحليل محتوى لبناء أداة تقويم</h3><p class="desc">تحليل محتوى لإعداد الاختبار التحصيلي.</p><a class="btn" href="https://docs.google.com/document/d/1Chv94KedjYNQavE68UiyQr0s5fjAk73_/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح المستند</a></div>
       <div class="link-card"><h3>نموذج الاختبار</h3><p class="desc">نسخة أداة التقويم المعتمدة.</p><a class="btn" href="https://drive.google.com/file/d/1VQ5NWLnrQ0dQDe9Qebj052WVxDx_97YP/view?usp=drive_link" target="_blank" rel="noopener">عرض الاختبار</a></div>
       <div class="link-card"><h3>جدول مواصفات الاختبار</h3><p class="desc">جدول المواصفات المرتبط بالنتاجات والمستويات.</p><a class="btn" href="https://docs.google.com/spreadsheets/d/1Qd5O2vsvS0montaf8dQNL-IL9Q5FMNLb/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح الجدول</a></div>
       <div class="link-card"><h3>تحليل نتائج الاختبار</h3><p class="desc">تحليل إحصائي لدرجات الطلبة ومؤشرات الأداء.</p><a class="btn" href="https://docs.google.com/spreadsheets/d/1OLOHk_ElVRBxMwmxQFzkxaqHk-eerHky/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح الجدول</a></div>
+    </div>
+
+    <h3 class="sub-title">التدريس المصغر</h3>
+    <div class="links-grid">
       <div class="link-card"><h3>نموذج تدريس مصغر (1) — الفصل الأول</h3><p class="desc">تغذية راجعة وتوثيق درس مصغر.</p><a class="btn" href="https://docs.google.com/document/d/1qe2xAH_eKyZQBSMhykkSS1fbYIMU5ze_/edit#heading=h.pfitwd613oo1" target="_blank" rel="noopener">فتح النموذج</a></div>
       <div class="link-card"><h3>نموذج تدريس مصغر (2)</h3><p class="desc">تغذية راجعة لتدريس مصغر.</p><a class="btn" href="https://docs.google.com/document/d/1PqJiB1-d_7atD_GGDjPYyVbQtk1V67nB/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح النموذج</a></div>
       <div class="link-card"><h3>نموذج تدريس مصغر (3)</h3><p class="desc">تغذية راجعة إضافية لتدريس مصغر.</p><a class="btn" href="https://docs.google.com/document/d/182Aopa66B3MWn5guZQbSbhnZCNTDV8YP/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح النموذج</a></div>
+    </div>
+
+    <h3 class="sub-title">الملاحظة الصفية الرسمية</h3>
+    <div class="links-grid">
       <div class="link-card"><h3>نموذج الملاحظة الرسمية (1)</h3><p class="desc">تقرير ملاحظة صفية رسمية.</p><a class="btn" href="https://docs.google.com/document/d/11l8D8zte9E1ytQq-lxzdLbdqwRSHrw5R/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح النموذج</a></div>
       <div class="link-card"><h3>نموذج الملاحظة الرسمية (2)</h3><p class="desc">تقرير ملاحظة صفية رسمية ثانية.</p><a class="btn" href="https://docs.google.com/document/d/1oczVPvdbKi3YSOJYMP8e_f5XOjL10E8R/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح النموذج</a></div>
+    </div>
+
+    <h3 class="sub-title">أدوات التطور المهني البنائية والجلسات الإرشادية</h3>
+    <div class="links-grid">
       <div class="link-card"><h3>أداة التطور المهني البنائية</h3><p class="desc">تقييم التطور المهني المرحلي.</p><a class="btn" href="https://docs.google.com/document/d/1Nidh6Mi11aasTgE8Rrlc0Y-Rm9uNiQbn/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح الأداة</a></div>
       <div class="link-card"><h3>تقرير الجلسة الإرشادية البنائية</h3><p class="desc">توثيق الجلسة الإرشادية المرحلية.</p><a class="btn" href="https://docs.google.com/document/d/18HybxWf3CXd742fzYX2K5ADbxUgGbTg8/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح التقرير</a></div>
+    </div>
+
+    <h3 class="sub-title">أدوات التطور المهني الختامية والجلسات الإرشادية</h3>
+    <div class="links-grid">
       <div class="link-card"><h3>أداة التطور المهني الختامية</h3><p class="desc">التقييم الختامي للتطور المهني.</p><span class="badge-pending">قيد الإعداد</span></div>
       <div class="link-card"><h3>تقرير الجلسة الإرشادية الختامية</h3><p class="desc">توثيق الجلسة الإرشادية الختامية.</p><span class="badge-pending">قيد الإعداد</span></div>
     </div>
@@ -360,8 +425,14 @@
   <!-- 5. Professional Ethics -->
   <section id="ethics">
     <h2 class="section-title">ثالثاً: أدلة الأخلاقيات المهنية</h2>
+
+    <h3 class="sub-title">شواهد الممارسة المهنية التعاونية</h3>
     <div class="links-grid">
       <div class="link-card"><h3>بيئة التعلم: تدريب تعاوني للمعلمين</h3><p class="desc">شاهد من الفصل الأول على العمل التعاوني المهني.</p><a class="btn" href="https://drive.google.com/file/d/1Vv0-2z0lCnbTpD-jgwBATbZ0MMJef5R8/view?usp=sharing" target="_blank" rel="noopener">عرض الملف</a></div>
+    </div>
+
+    <h3 class="sub-title">الشهادات والدورات التدريبية</h3>
+    <div class="links-grid">
       <div class="link-card"><h3>شهادة ICDL</h3><p class="desc">شهادة حضور/اجتياز الدورة التدريبية.</p><a class="btn" href="https://drive.google.com/file/d/1W68uUSicrmG7V4rMoCOSsq6AtDJlxe8C/view?usp=drive_link" target="_blank" rel="noopener">عرض الشهادة</a></div>
       <div class="link-card"><h3>شهادة INTEL</h3><p class="desc">شهادة حضور/اجتياز برنامج إنتل للتعليم.</p><a class="btn" href="https://drive.google.com/file/d/1eF7O2ApocIkDnaxs2ipkdWw-rw5NoRaR/view?usp=drive_link" target="_blank" rel="noopener">عرض الشهادة</a></div>
       <div class="link-card"><h3>شهادة سراج</h3><p class="desc">شهادة تدريبية على منصة سراج.</p><a class="btn" href="https://drive.google.com/file/d/1aoyj4Ju7TsZ1nN9JmlCaSx5kW5hSxMnW/view?usp=drive_link" target="_blank" rel="noopener">عرض الشهادة</a></div>
@@ -371,6 +442,10 @@
       <div class="link-card"><h3>شهادة هندسة الأوامر في التعليم</h3><p class="desc">شهادة هندسة الأوامر في التعليم.</p><a class="btn" href="https://drive.google.com/file/d/1iURR-MCjvvV6Msiqjh3oKsmYDyTKDe12/view?usp=drive_link" target="_blank" rel="noopener">عرض الشهادة</a></div>
       <div class="link-card"><h3>شهادة إدارة السلوك – المرشدين ومقدمي الرعاية</h3><p class="desc">شهادة إدارة السلوك – المرشدين ومقدمي الرعاية.</p><a class="btn" href="https://drive.google.com/file/d/1Hy27L2N9IgvmbdO_pGDuqsBmYit8jYyo/view?usp=drive_link" target="_blank" rel="noopener">عرض الشهادة</a></div>
       <div class="link-card"><h3>شهادة اساسيات العمل عبر الانترنت</h3><p class="desc">شهادة اساسيات العمل عبر الانترنت.</p><a class="btn" href="https://drive.google.com/file/d/1AKmPlMspqPsa6lRQMCmZe51zHj4YfW1s/view?usp=drive_link" target="_blank" rel="noopener">عرض الشهادة</a></div>
+    </div>
+
+    <h3 class="sub-title">أدوات التقييم والتطوير المهني واللقاء التأملي</h3>
+    <div class="links-grid">
       <div class="link-card"><h3>تقييم (1) — إشراف / إدارة / صديق ناقد</h3><p class="desc">نموذج تقييم وتغذية راجعة مهنية.</p><a class="btn" href="https://docs.google.com/document/d/1_ll8ROn-vxnyxYFzWMvvb9OJgIcnk6kw/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح التقييم</a></div>
       <div class="link-card"><h3>تقييم (2) — إشراف / إدارة / صديق ناقد</h3><p class="desc">نموذج تقييم وتغذية راجعة مهنية إضافي.</p><a class="btn" href="https://docs.google.com/document/d/12V9D6l6OrFZx_pD1NSj3ic1aJD0-EJUM/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح التقييم</a></div>
       <div class="link-card"><h3>خطة التطوير المهني المستقبلية</h3><p class="desc">خطة التطوير ضمن معايير المعلمين الثلاثة (المعرفة، الممارسة، الأخلاقيات).</p><a class="btn" href="https://docs.google.com/document/d/19gQpi8NTQBBe_CM2So6k_AUEK7eYcg-u/edit?usp=drive_link&ouid=105518455259888204924&rtpof=true&sd=true" target="_blank" rel="noopener">فتح الخطة</a></div>
@@ -381,14 +456,12 @@
   <!-- 6. Poster Summary -->
   <section id="poster">
     <h2 class="section-title">ملخص العرض التقديمي للبحث الاستقصائي (البوستر)</h2>
-   <div class="essay-card" style="text-align: center;">
-      
-<img class="profile-photo" src="https://drive.google.com/thumbnail?id=1pZncDQ1XRruRToZ9RQ58wL4ZebT6IdD5&sz=w900" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1RNOSxD_mW7IBRIZhC5m4t-7eJAOWau_M';" alt="الصورة البوستر" referrerpolicy="no-referrer">
 
-<a class="btn" href="https://drive.google.com/file/d/1pZncDQ1XRruRToZ9RQ58wL4ZebT6IdD5/view?usp=drive_link" target="_blank" rel="noopener">عرض البوستر</a>
-
-
-</div>   
+    <h3 class="sub-title">العرض المرئي لنتائج البحث الاستقصائي</h3>
+    <div class="essay-card" style="text-align: center;">
+      <img class="profile-photo" src="https://drive.google.com/thumbnail?id=1pZncDQ1XRruRToZ9RQ58wL4ZebT6IdD5&sz=w900" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1RNOSxD_mW7IBRIZhC5m4t-7eJAOWau_M';" alt="الصورة البوستر" referrerpolicy="no-referrer">
+      <a class="btn" href="https://drive.google.com/file/d/1pZncDQ1XRruRToZ9RQ58wL4ZebT6IdD5/view?usp=drive_link" target="_blank" rel="noopener">عرض البوستر</a>
+    </div>
   </section>
 
 </div>
