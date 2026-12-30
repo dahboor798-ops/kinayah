@@ -127,6 +127,65 @@ body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(-
   grid-column:1/-1;
 }
 
+/* تنسيق البيان الختامي / رحلتي في الدبلوم */
+.closing-section{
+  background:var(--card-bg);
+  padding:60px 0 90px;
+}
+.closing-card{
+  background:var(--page-bg);
+  border:1px solid var(--line-light);
+  border-radius:14px;
+  padding:46px 40px;
+  max-width:820px;
+  margin:0 auto;
+  box-shadow:0 4px 18px rgba(0,0,0,.04);
+}
+.closing-card .gold-accent{
+  width:56px;height:4px;background:var(--gold);border-radius:2px;margin:0 auto 22px;
+}
+.closing-card h2{
+  font-family:Roboto,"Segoe UI",Arial,sans-serif;
+  color:var(--brown-title);
+  font-size:26px;
+  font-weight:700;
+  text-align:center;
+  margin-bottom:30px;
+}
+.closing-card h3{
+  font-family:Roboto,"Segoe UI",Arial,sans-serif;
+  color:var(--brown-title);
+  font-size:19px;
+  font-weight:700;
+  margin:32px 0 14px;
+  padding-inline-start:14px;
+  border-inline-start:4px solid var(--gold);
+  line-height:1.5;
+}
+.closing-card h3:first-of-type{margin-top:0;}
+.closing-card p{
+  color:var(--brown-text);
+  font-size:16.5px;
+  line-height:1.95;
+  margin-bottom:16px;
+  text-align:justify;
+}
+.closing-card p:last-child{margin-bottom:0;}
+.closing-card .lead{
+  font-size:17px;
+  color:var(--text-soft);
+  text-align:justify;
+}
+.closing-card .final-word{
+  text-align:center;
+  font-weight:700;
+  color:var(--brown-title);
+  font-size:18px;
+  margin-top:28px;
+  padding-top:24px;
+  border-top:1px dashed var(--line-light);
+}
+
 @media (max-width:820px){
   .header-bar{flex-wrap:wrap;padding:10px 16px;}
   .nav-links{gap:12px;}
@@ -135,6 +194,11 @@ body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(-
   .info-list{grid-template-columns:1fr;}
   .files-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
   .file-preview{height:150px;}
+  .closing-card{padding:30px 22px;}
+  .closing-card h2{font-size:21px;}
+  .closing-card h3{font-size:17px;}
+  .closing-card p{font-size:15px;}
+  .closing-card .lead{font-size:15.5px;}
 }
 </style>
 </head>
@@ -144,11 +208,12 @@ body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(-
   <header class="header-bar">
     <span class="site-name">Aisha Al-Khutaimi</span>
     <nav class="nav-links">
-      <span class="search">🔍</span>
-      <a href="#home" id="nav-home" class="active" onclick="showView('home');return false;">الرئيسة <span class="caret">▼</span></a>
-      <a href="#home" onclick="showView('home');return false;">رحلة الدبلوم <span class="caret">▼</span></a>
-      <a href="#standards" id="nav-standards" onclick="showView('standards');return false;">معايير المعلمين <span class="caret">▼</span></a>
-      <a href="#">بصمات تربوية</a>
+      <span class="search"></span>
+      <a href="#home" id="nav-home" class="active" onclick="showView('home');return false;">الرئيسة <span class="caret"></span></a>
+      <a href="#home" onclick="showView('home');return false;"> <span class="caret"></span></a>
+      <a href="#journey" id="nav-journey" onclick="showView('journey');return false;">رحلتي في الدبلوم <span class="caret"></span></a>
+      <a href="#standards" id="nav-standards" onclick="showView('standards');return false;">معايير المعلمين <span class="caret"></span></a>
+      
     </nav>
   </header>
 
@@ -216,6 +281,166 @@ body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(-
         </div>
       </div>
 
+    </div>
+
+    <!-- ===================== عرض رحلتي في الدبلوم (البيان الختامي) ===================== -->
+    <div id="view-journey" class="view">
+      <div class="closing-card">
+        <div class="gold-accent"></div>
+        <h2>البيان الختامي</h2>
+
+        <p class="lead">
+          مع اقتراب رحلتي في برنامج الدبلوم المهني لإعداد وتأهيل المعلمين من نهايتها،
+          أجد نفسي أمام تجربة تربوية ومهنية غنية بالتعلم والتأمل والتطوير، تجربة لم تكن
+          مجرد مرحلة دراسية أضيفها إلى مسيرتي التي تمتد لعشرين عاماً في المدارس الحكومية،
+          بل كانت نقطة تحول حقيقية في نظرتي إلى التعليم ومفهومي لدور المعلم داخل الغرفة
+          الصفية. فقد التحقت بهذا البرنامج وأنا أمتلك خبرة ميدانية في تدريس مبحث الدراسات
+          الاجتماعية، إلا أنني كنت أدرك أن الخبرة وحدها لا تكفي ليكون المعلم ناجحاً
+          ومؤثراً؛ فالتعليم مهنة تتطلب مجموعة متكاملة من المهارات والكفايات، تجمع بين
+          المعرفة التخصصية والقدرة على التخطيط والتنفيذ والتقويم والتعامل الإنساني مع
+          المتعلمين.
+        </p>
+
+        <h3>إعادة النظر في الممارسات التدريسية</h3>
+        <p>
+          لقد ساعدني الدبلوم على إعادة النظر في ممارساتي التدريسية، وجعلني أكثر وعياً
+          بأهمية الانتقال من التعليم التقليدي القائم على الشرح والتلقين إلى التعليم الذي
+          يتمحور حول الطالب، ويمنحه دوراً فاعلاً في بناء معرفته واكتساب خبراته. وأصبحت
+          أكثر اقتناعاً بأن دور معلمة الدراسات الاجتماعية لا يقتصر على سرد الأحداث
+          التاريخية أو تحديد المواقع على الخريطة، وإنما يتمثل في مساعدة الطلاب على التفكير
+          والتحليل والاستنتاج، واكتشاف العلاقات بين المفاهيم بأنفسهم، وربط ما يتعلمونه
+          بواقعهم ومواطنتهم. وهذا ما جعلني أحرص على تقديم المبحث بأساليب متنوعة تساعد
+          الطلاب على إدراك قيمته، وتجاوز الحفظ المجرد نحو الفهم والتبرير.
+        </p>
+
+        <h3>مهارة التخطيط للتدريس</h3>
+        <p>
+          ومن أبرز الجوانب التي تطورت لدي خلال الدبلوم مهارة التخطيط للتدريس؛ إذ أصبحت
+          أكثر إدراكاً لأهمية التخطيط المسبق والمنظم للحصة الدراسية، وتحديد النتاجات
+          التعليمية بصورة واضحة وقابلة للقياس، واختيار الاستراتيجيات والأنشطة التي تتناسب
+          مع طبيعة محتوى الدراسات الاجتماعية ومستويات الطلاب واحتياجاتهم. تعلمت أن التخطيط
+          الناجح لا يعني إعداد خطوات ثابتة ينبغي تنفيذها حرفياً، بل هو عملية مرنة تتطلب
+          الاستعداد للتعديل وفقاً لاستجابات الطلاب والمواقف التي تحدث أثناء الدرس، كما تجلى
+          في تخطيطي لوحدات ودروس مثل (العالم من حولي)، و(الخريطة وعناصرها)، و(بلاد الشام
+          والعراق)، و(الحياة البرية)، و(الصناعة)، و(الدستور).
+        </p>
+
+        <h3>استراتيجيات التدريس الحديثة</h3>
+        <p>
+          كما أسهم البرنامج في تطوير قدرتي على استخدام استراتيجيات التدريس الحديثة، وأدركت
+          أن تنويع الاستراتيجيات ضرورة تربوية وليس مجرد تغيير في أسلوب الشرح. فقد تعرفت
+          إلى التعلم التعاوني، والتعلم القائم على حل المشكلات، والاستقصاء، والتعلم النشط،
+          وطرح الأسئلة، وغيرها من الاستراتيجيات التي يمكن توظيفها في الدراسات الاجتماعية.
+          وأصبحت أحرص على إشراك الطلاب في الأنشطة التي تتطلب منهم التفكير والمناقشة وتبادل
+          الأفكار والوصول إلى التصنيفات بأنفسهم. فعندما أقدم نشاطاً حول الحقوق أو الخرائط
+          أو القضايا الوطنية، لم يعد اهتمامي مقتصراً على الوصول إلى الإجابة الصحيحة، بل
+          أصبحت أهتم أيضاً بالطريقة التي اتبعها الطالب في الوصول إليها، ومدى قدرته على
+          تفسير خطواته وتبرير اختياراته واكتشاف الأخطاء وتصحيحها.
+        </p>
+
+        <h3>مراعاة الفروق الفردية</h3>
+        <p>
+          ومن الخبرات المهمة التي اكتسبتها خلال الدبلوم إدراكي لأهمية مراعاة الفروق الفردية
+          بين الطلاب. فقد تعلمت أن الطلاب لا يتعلمون بالطريقة نفسها، وأن مستوياتهم وقدراتهم
+          وسرعة استيعابهم تختلف من طالب إلى آخر. وفي الصف الرابع تحديداً، تظهر هذه الفروق
+          بوضوح؛ فهناك طلاب يمتلكون قدرة عالية على الربط والتحليل، بينما يحتاج آخرون إلى
+          مزيد من الوقت والدعم البصري والتوضيح. لذلك أصبحت أكثر حرصاً على تنويع الأنشطة
+          والأسئلة، وتقديم الدعم للطلاب الذين يواجهون صعوبات، وإتاحة فرص إضافية للطلاب
+          المتقدمين لتوسيع معارفهم وتطوير مهاراتهم. كما أصبحت أؤمن بأن نجاح المعلمة لا يقاس
+          فقط بمدى تقدم الطلاب المتفوقين، بل بقدرتها على مساعدة جميع الطلاب على تحقيق أفضل
+          مستوى ممكن من التعلم.
+        </p>
+
+        <h3>التقويم التربوي</h3>
+        <p>
+          وقد كان للتقويم التربوي نصيب مهم من تطوري المهني خلال هذا البرنامج؛ إذ تغيرت
+          نظرتي إليه من كونه إجراءً يأتي في نهاية الدرس لقياس تحصيل الطلاب ومنحهم العلامات،
+          إلى كونه عملية مستمرة ترافق التعلم في جميع مراحله. أصبحت أستخدم الأسئلة الشفوية،
+          وبطاقات الخروج، وقوائم الرصد، وأوراق العمل، والاختبارات القصيرة للتعرف إلى مدى
+          فهم الطلاب للمفاهيم الاجتماعية. كما أدركت أهمية التغذية الراجعة الفاعلة التي توضح
+          للطالب جوانب القوة لديه والجوانب التي تحتاج إلى تحسين، وتساعده على معرفة كيفية
+          تطوير أدائه. وأصبحت أتعامل مع أخطاء الطلاب بوصفها فرصاً لفهم طريقة تفكيرهم وتحديد
+          مواطن الصعوبة لديهم، بدلاً من الاكتفاء بتصحيح الإجابة وإعطائهم الحل الجاهز.
+        </p>
+
+        <h3>توظيف التكنولوجيا والموارد الرقمية</h3>
+        <p>
+          ومن الجوانب التي أضافت قيمة حقيقية إلى تجربتي أهمية توظيف التكنولوجيا والموارد
+          التعليمية الرقمية في تدريس الدراسات الاجتماعية. فقد أصبحت أكثر وعياً بالإمكانات
+          التي توفرها الأدوات الرقمية في تبسيط المفاهيم، وتقديم التمثيلات البصرية، وإتاحة
+          فرص التفاعل والتجريب والاستكشاف. فقد وظفت في ممارساتي أدوات مثل Wordwall
+          وMentimeter وCanva وMagic School والعروض التفاعلية إلى جانب السبورة وبطاقات العمل.
+          وقد ساعدني ذلك على التفكير في طرق جديدة لتقديم الدروس، تجعل الطالب أكثر مشاركة
+          وتساعده على الانتقال من الفهم النظري إلى التطبيق العملي، مع الحرص على اختيار
+          التكنولوجيا بما يخدم النتاجات التعليمية لا لمجرد التنويع.
+        </p>
+
+        <h3>البيئة الصفية والعلاقات الإنسانية</h3>
+        <p>
+          ولم يقتصر أثر الدبلوم على تطوير مهاراتي في التخطيط والتنفيذ والتقويم، بل امتد
+          ليشمل فهمي للبيئة الصفية والعلاقات الإنسانية داخل المدرسة. فقد تعلمت أن بناء بيئة
+          تعليمية آمنة ومحفزة يتطلب احترام الطلاب والاستماع إلى آرائهم، وتعزيز ثقتهم
+          بأنفسهم، وتشجيعهم على المشاركة دون خوف من الخطأ أو السخرية. وأصبحت أكثر اهتماماً
+          ببناء علاقات إيجابية مع الطلاب تقوم على الاحترام المتبادل والعدل والتعاون، وتفعيل
+          المبادرات المدرسية والأنشطة الوطنية والبيئية التي تعزز روح الانتماء.
+        </p>
+
+        <h3>البحث الإجرائي</h3>
+        <p>
+          ومن خلال المهام التطبيقية والأنشطة التأملية التي تضمنها البرنامج، تعلمت أهمية البحث
+          الإجرائي في تحسين الممارسات التعليمية ومعالجة المشكلات التي تواجهني داخل الغرفة
+          الصفية. فقد تجلى ذلك في بحثي الاستقصائي حول فاعلية التعلم التعاوني والاستقصائي في
+          تنمية مهارات تصنيف الحقوق وتنظيمها في درس الدستور لدى عينة من 15 طالباً في الصف
+          الرابع، حيث ارتفع متوسط الأداء من 55.3% في الحصة الأولى إلى 82.0% في الحصة الثانية،
+          غير أنني تعاملت مع هذا الفارق بوصفه مؤشراً وصفياً يستدعي قراءة الفروق الفردية
+          والتحقق من قدرة كل طالب على تبرير خطواته وتصنيفاته، لا مجرد الاكتفاء برقم قد يحتمل
+          التخمين أو الاتكال.
+        </p>
+
+        <h3>التحديات</h3>
+        <p>
+          وبالطبع، لم تخلُ رحلتي في الدبلوم من التحديات؛ فقد واجهت ضغط المهام ومتطلبات
+          البرنامج، والحاجة إلى التوفيق بين المسؤوليات المهنية والدراسة، إلى جانب التحديات
+          التي تظهر عند تطبيق بعض الاستراتيجيات داخل الغرفة الصفية، مثل ضيق الوقت، وتفاوت
+          مستويات الطلاب، وإدارة النقاشات والأنشطة الجماعية. إلا أنني تعلمت من هذه التحديات
+          أهمية تنظيم الوقت، وتحديد الأولويات، والمرونة في التعامل مع المواقف التعليمية،
+          وعدم الاستسلام عند مواجهة الصعوبات، والاستفادة من ملاحظات المرشد الأكاديمي
+          د. نور العمري والصديق الناقد شذى سكر.
+        </p>
+
+        <h3>الأثر على المستوى الشخصي</h3>
+        <p>
+          وعلى المستوى الشخصي، ساعدني الدبلوم على تعزيز ثقتي بقدراتي المهنية، وتنمية مهارات
+          التواصل والعمل التعاوني وتبادل الخبرات مع الزميلات ضمن مجتمعات التعلم. فقد أدركت
+          أن المعلم لا يعمل بمعزل عن الآخرين، وأن التعلم المهني المستمر ومشاركة التجارب
+          ومناقشة الممارسات التدريسية تسهم في بناء مجتمع مهني قادر على التطور والتحسين، كما
+          أصبحت أكثر تقبلاً للنقد البناء واستعداداً لمراجعة أدائي باستمرار.
+        </p>
+
+        <h3>المستقبل المهني</h3>
+        <p>
+          وفي ضوء هذه الرحلة، أصبحت أنظر إلى مستقبلي المهني باعتباره مسؤولية متجددة تتطلب
+          مني الاستمرار في التعلم والتطوير. وأطمح إلى توظيف ما اكتسبته من معارف ومهارات في
+          بناء دروس دراسات اجتماعية أكثر تفاعلاً وارتباطاً بحياة الطلاب، وإعداد أنشطة تنمي
+          التفكير الناقد والاستقصاء والمواطنة الفاعلة، والاستفادة من التقنيات الحديثة،
+          وتطوير أساليب التقويم بما يضمن متابعة تقدم الطلاب بصورة مستمرة.
+        </p>
+
+        <h3>خاتمة</h3>
+        <p>
+          وفي الختام، أستطيع القول إن الدبلوم المهني لم يكن مجرد برنامج انتهت متطلباته، بل
+          كان رحلة أسهمت في تشكيل رؤيتي الجديدة لمهنة التعليم، وعززت لدي قناعة راسخة بأن
+          المعلم الحقيقي هو متعلم مدى الحياة، يسعى باستمرار إلى تطوير ذاته وتحسين أدائه. لقد
+          تعلمت أن نجاح الحصة لا يقاس فقط بكمية المعلومات التي أقدمها، وإنما بمدى ما يحققه
+          الطلاب من تعلم حقيقي، وبقدرتهم على التفكير والتطبيق والاستفادة مما يتعلمونه في
+          حياتهم. وسأحمل معي من هذه التجربة الكثير من المعارف والخبرات والقيم المهنية التي
+          ستظل مرجعاً لي في مسيرتي التعليمية، مؤمنة بأن رسالتي بوصفي معلمة دراسات اجتماعية
+          لا تقتصر على نقل المعلومات، بل تمتد إلى بناء عقول واعية وقادرة على التفكير
+          والتحليل والمشاركة الإيجابية في المجتمع.
+        </p>
+
+        <p class="final-word">والحمد لله رب العالمين.</p>
+      </div>
     </div>
 
     <!-- ===================== عرض معايير المعلمين ===================== -->
@@ -690,6 +915,10 @@ body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(-
               <div class="file-preview"><iframe src="https://docs.google.com/document/d/1aDZT6Z9zuNw5n0O_DoyeUQP2-wJD6rxM/preview" loading="lazy"></iframe></div>
               <div class="file-title"><a href="https://docs.google.com/document/d/1aDZT6Z9zuNw5n0O_DoyeUQP2-wJD6rxM/edit" target="_blank">اداة تقييم التطور المهني الأولى</a></div>
             </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1Wx-g8CQXGlLYG3GZ0bXpNEsvh8KZDrX_/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1Wx-g8CQXGlLYG3GZ0bXpNEsvh8KZDrX_/edit?usp=drive_link&ouid=112292081086661806345&rtpof=true&sd=true" target="_blank">أداة تقييم التطور المهني الثانية</a></div>
+            </div>
           </div>
         </div>
       </div>
@@ -705,6 +934,10 @@ body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(-
             <div class="file-card">
               <div class="file-preview"><iframe src="https://docs.google.com/document/d/1vmYHoF486g7Tx2vDnTZMUhJ4FAWWa-e-/preview" loading="lazy"></iframe></div>
               <div class="file-title"><a href="https://docs.google.com/document/d/1vmYHoF486g7Tx2vDnTZMUhJ4FAWWa-e-/edit" target="_blank">تقرير الجلسة الإرشادية الأولى</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1gnB35sUsunILYm6x8J5D285ppjbcpLme/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1gnB35sUsunILYm6x8J5D285ppjbcpLme/edit?usp=drive_link&ouid=112292081086661806345&rtpof=true&sd=true" target="_blank">تقرير الجلسة الإرشادية الثانية</a></div>
             </div>
           </div>
         </div>
@@ -802,12 +1035,13 @@ body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(-
         <div class="acc-lines"><span></span><span></span></div>
         <div class="acc-body">
           <div class="files-grid">
-            <div class="placeholder-card">📌 قيد الإعداد — سيتم إدراج خطة التطوير المهني المستقبلية هنا</div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1qB4U7Hs3sfAlFEXxaNu1ybt3nPI9M34h/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1qB4U7Hs3sfAlFEXxaNu1ybt3nPI9M34h/edit?usp=drive_link&ouid=112292081086661806345&rtpof=true&sd=true" target="_blank">خطة التطوير المهني</a></div>
+            </div>
           </div>
         </div>
       </div>
-
-      <!-- تم حذف بند 4: مقطع الفيديو الذي تم تصويره في اللقاء التأملي -->
 
     </div>
 
@@ -829,6 +1063,9 @@ function showView(name){
   if(name === 'standards'){
     heroTitle.textContent = 'معايير المعلمين';
     heroSub.textContent = 'توثيق الأداء وفق معايير المعلم الأردني';
+  } else if(name === 'journey'){
+    heroTitle.textContent = 'رحلتي في الدبلوم';
+    heroSub.textContent = 'البيان الختامي';
   } else {
     heroTitle.textContent = 'رحلة الدبلوم';
     heroSub.textContent = 'توثيق مسيرتي في الدبلوم المهني في التعليم';
@@ -836,8 +1073,10 @@ function showView(name){
 
   var navHome = document.getElementById('nav-home');
   var navStandards = document.getElementById('nav-standards');
+  var navJourney = document.getElementById('nav-journey');
   if(navHome) navHome.classList.toggle('active', name === 'home');
   if(navStandards) navStandards.classList.toggle('active', name === 'standards');
+  if(navJourney) navJourney.classList.toggle('active', name === 'journey');
 
   if(history.replaceState){
     history.replaceState(null, '', '#' + name);
@@ -850,6 +1089,8 @@ function showView(name){
 window.addEventListener('DOMContentLoaded', function(){
   if(location.hash === '#standards'){
     showView('standards');
+  } else if(location.hash === '#journey'){
+    showView('journey');
   } else {
     showView('home');
   }
