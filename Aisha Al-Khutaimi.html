@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الصفحة الرئيسية - عائشة علي فالح شطي الخطيمي</title>
+<style>
+:root{
+  --page-bg:#f7f4ee; --card-bg:#fff; --brown-title:#857251;
+  --brown-text:#6f6148; --gold:#cea964; --line-light:#e6e3dc;
+  --line-dark:#3f3f3f; --text-main:#212121; --text-soft:#444;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(--page-bg);color:var(--text-main);line-height:1.65;direction:rtl;}
+.container{max-width:980px;margin:0 auto;padding:0 24px;}
+
+.site-header{
+  color:#fff;
+  background:
+    linear-gradient(rgba(15,15,15,.72),rgba(15,15,15,.72)),
+    repeating-linear-gradient(-35deg,#2a2c2e 0 18px,#1a1c1e 18px 36px,#3b3e42 36px 40px,#141516 40px 68px);
+  background-size:cover;
+}
+.header-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 26px;background:rgba(0,0,0,.28);font-size:13.5px;
+}
+.site-name{font-family:Roboto,"Segoe UI",Arial,sans-serif;font-weight:700;font-size:15px;color:#fff;text-decoration:none;direction:ltr;white-space:nowrap;}
+.nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+.nav-links a{color:rgba(255,255,255,.88);text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:color .2s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-links a.active{color:#fff;font-weight:700;}
+.nav-links .search{font-size:14px;opacity:.85;cursor:pointer;margin-inline-end:6px;}
+.caret{font-size:9px;opacity:.8;transform:translateY(-1px);}
+
+.hero{text-align:center;padding:58px 20px 66px;}
+.hero h1{font-family:Roboto,"Segoe UI",Arial,sans-serif;font-size:40px;font-weight:700;color:#fff;margin-bottom:16px;letter-spacing:.5px;}
+.hero .gold-line{width:56px;height:5px;background:var(--gold);border-radius:2px;margin:0 auto 18px;}
+.hero p{font-size:13.5px;color:rgba(255,255,255,.9);}
+
+.sections{background:var(--card-bg);padding:34px 0 64px;}
+.acc-item{border-bottom:1px solid var(--line-light);padding:6px 0;}
+.acc-header{
+  width:100%;background:none;border:none;border-bottom:1.5px solid var(--line-dark);
+  padding:14px 2px 12px;display:flex;align-items:center;gap:8px;cursor:pointer;
+  font-family:inherit;color:var(--brown-title);font-size:16.5px;font-weight:700;text-align:right;transition:color .2s;
+}
+.acc-header:hover{color:var(--gold);}
+.acc-header .arrow{font-size:15px;font-weight:400;color:var(--brown-title);transition:transform .25s;}
+.acc-item.open .acc-header .arrow{transform:rotate(180deg);}
+.acc-lines{padding-top:7px;}
+.acc-lines span{display:block;height:1px;background:var(--line-light);margin-bottom:9px;}
+.acc-lines span:last-child{margin-bottom:0;}
+.acc-body{display:none;padding:16px 6px 20px;color:var(--text-soft);font-size:14.5px;line-height:1.8;}
+.acc-item.open .acc-body{display:block;}
+.acc-body ul{padding-right:22px;}
+.acc-body li{margin-bottom:6px;}
+
+.info-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;}
+.info-list li{background:var(--page-bg);padding:12px 16px;border-radius:6px;border-right:3px solid var(--gold);margin-bottom:0;}
+.info-label{color:var(--brown-text);font-weight:700;margin-inline-end:6px;}
+
+@media (max-width:820px){
+  .header-bar{flex-wrap:wrap;padding:10px 16px;}
+  .nav-links{gap:12px;}
+  .hero{padding:42px 16px 50px;}
+  .hero h1{font-size:28px;}
+  .info-list{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <header class="header-bar">
+    <span class="site-name">Aisha Al-Khutaimi</span>
+    <nav class="nav-links">
+      <span class="search">🔍</span>
+      <a href="#" class="active">الرئيسة <span class="caret">▼</span></a>
+      <a href="#">رحلة الدبلوم <span class="caret">▼</span></a>
+      <a href="#">معايير المعلمين <span class="caret">▼</span></a>
+      <a href="#">بصمات تربوية</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>رحلة الدبلوم</h1>
+    <div class="gold-line"></div>
+    <p>توثيق مسيرتي في الدبلوم المهني في التعليم</p>
+  </div>
+</div>
+
+<section class="sections">
+  <div class="container">
+
+    <div class="acc-item">
+      <button class="acc-header" onclick="toggleAcc(this)">
+        <span>المعلومات الأساسية</span><span class="arrow">⌄</span>
+      </button>
+      <div class="acc-lines"><span></span><span></span></div>
+      <div class="acc-body">
+        <ul class="info-list">
+          <li><span class="info-label">اسم المعلم الطالب:</span> عائشة علي فالح شطي الخطيمي</li>
+          <li><span class="info-label">التخصص / المسار:</span> معلم مجال اجتماعيات</li>
+          <li><span class="info-label">المرشد الأكاديمي:</span> د. نور العمري</li>
+          <li><span class="info-label">الرقم الوزاري / الأكاديمي:</span> 142075</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-header" onclick="toggleAcc(this)">
+        <span>الدورات التدريبية والشهادات</span><span class="arrow">⌄</span>
+      </button>
+      <div class="acc-lines"><span></span><span></span></div>
+      <div class="acc-body">
+        <ul>
+          <li>الشهادة الجامعية</li>
+          <li>النوع الاجتماعي</li>
+          <li>إدماج النوع الاجتماعي</li>
+          <li>سراج</li>
+          <li>اصنع مستقبل طلابك: ستيم (STEM) في التعليم</li>
+          <li>لنعلم بذكاء: الذكاء الاصطناعي في التعليم</li>
+          <li>هندسة الأوامر في التعليم</li>
+          <li>إدارة السلوك – المرشدين ومقدمي الرعاية</li>
+          <li>أساسيات العمل عبر الإنترنت</li>
+          <li>دورات ICDL</li>
+          <li>تطوير المناهج</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-header" onclick="toggleAcc(this)">
+        <span>المؤهلات الأكاديمية</span><span class="arrow">⌄</span>
+      </button>
+      <div class="acc-lines"><span></span><span></span></div>
+      <div class="acc-body">
+        <ul>
+          <li>بكالوريوس معلم مجال اجتماعيات</li>
+          <li>خبرة 20 عاماً في المدارس الحكومية</li>
+          <li>قائمة بمشاريع الدبلوم والأنشطة التربوية.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function toggleAcc(btn){ btn.parentElement.classList.toggle('open'); }
+</script>
+</body>
+</html>
+
