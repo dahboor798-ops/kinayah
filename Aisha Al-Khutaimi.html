@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الصفحة الرئيسية - عائشة علي فالح شطي الخطيمي</title>
+<title>عائشة علي فالح شطي الخطيمي - رحلة الدبلوم ومعايير المعلمين</title>
 <style>
 :root{
   --page-bg:#f7f4ee; --card-bg:#fff; --brown-title:#857251;
@@ -12,7 +12,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;}
 body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(--page-bg);color:var(--text-main);line-height:1.65;direction:rtl;}
-.container{max-width:980px;margin:0 auto;padding:0 24px;}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;}
 
 .site-header{
   color:#fff;
@@ -27,7 +27,7 @@ body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(-
 }
 .site-name{font-family:Roboto,"Segoe UI",Arial,sans-serif;font-weight:700;font-size:15px;color:#fff;text-decoration:none;direction:ltr;white-space:nowrap;}
 .nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
-.nav-links a{color:rgba(255,255,255,.88);text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:color .2s;}
+.nav-links a{color:rgba(255,255,255,.88);text-decoration:none;font-size:13px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:color .2s;cursor:pointer;}
 .nav-links a:hover{color:var(--gold);}
 .nav-links a.active{color:#fff;font-weight:700;}
 .nav-links .search{font-size:14px;opacity:.85;cursor:pointer;margin-inline-end:6px;}
@@ -39,6 +39,20 @@ body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(-
 .hero p{font-size:13.5px;color:rgba(255,255,255,.9);}
 
 .sections{background:var(--card-bg);padding:34px 0 64px;}
+
+.view{display:none;}
+.view.active{display:block;}
+
+.major-title{
+  font-family:Roboto,"Segoe UI",Arial,sans-serif;
+  font-size:22px;font-weight:700;color:var(--brown-title);
+  border-right:5px solid var(--gold);
+  padding:8px 16px 8px 8px;
+  margin:38px 0 14px;
+  background:linear-gradient(to left, transparent, rgba(206,169,100,.08));
+  border-radius:0 6px 6px 0;
+}
+
 .acc-item{border-bottom:1px solid var(--line-light);padding:6px 0;}
 .acc-header{
   width:100%;background:none;border:none;border-bottom:1.5px solid var(--line-dark);
@@ -46,19 +60,72 @@ body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(-
   font-family:inherit;color:var(--brown-title);font-size:16.5px;font-weight:700;text-align:right;transition:color .2s;
 }
 .acc-header:hover{color:var(--gold);}
-.acc-header .arrow{font-size:15px;font-weight:400;color:var(--brown-title);transition:transform .25s;}
+.acc-header .arrow{font-size:15px;font-weight:400;color:var(--brown-title);transition:transform .25s;margin-inline-start:auto;}
 .acc-item.open .acc-header .arrow{transform:rotate(180deg);}
 .acc-lines{padding-top:7px;}
 .acc-lines span{display:block;height:1px;background:var(--line-light);margin-bottom:9px;}
 .acc-lines span:last-child{margin-bottom:0;}
-.acc-body{display:none;padding:16px 6px 20px;color:var(--text-soft);font-size:14.5px;line-height:1.8;}
+.acc-body{display:none;padding:16px 0 24px;color:var(--text-soft);font-size:14.5px;line-height:1.8;}
 .acc-item.open .acc-body{display:block;}
-.acc-body ul{padding-right:22px;}
-.acc-body li{margin-bottom:6px;}
 
 .info-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;}
 .info-list li{background:var(--page-bg);padding:12px 16px;border-radius:6px;border-right:3px solid var(--gold);margin-bottom:0;}
 .info-label{color:var(--brown-text);font-weight:700;margin-inline-end:6px;}
+
+.files-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:16px;
+  padding:4px 2px;
+}
+
+.file-card{
+  border:1px solid var(--line-light);
+  border-radius:10px;
+  overflow:hidden;
+  background:#fafafa;
+  transition:box-shadow .2s, transform .15s;
+  display:flex;flex-direction:column;
+}
+.file-card:hover{box-shadow:0 4px 14px rgba(133,114,81,.15);transform:translateY(-2px);}
+
+.file-preview{
+  height:190px;
+  overflow:hidden;
+  background:#ececec;
+  position:relative;
+}
+.file-preview img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.file-preview iframe{
+  width:100%;height:100%;border:none;display:block;
+}
+
+.file-title{
+  padding:10px 12px;
+  font-size:12.5px;
+  color:var(--text-soft);
+  background:#fff;
+  border-top:1px solid var(--line-light);
+  line-height:1.55;
+  flex:1;
+  display:flex;align-items:center;
+  min-height:56px;
+}
+.file-title a{color:var(--text-soft);text-decoration:none;display:block;width:100%;}
+.file-title a:hover{color:var(--gold);}
+
+.placeholder-card{
+  border:1.5px dashed var(--line-light);
+  border-radius:10px;
+  padding:28px 18px;
+  text-align:center;
+  color:var(--brown-text);
+  font-size:13.5px;
+  background:#fcfaf5;
+  grid-column:1/-1;
+}
 
 @media (max-width:820px){
   .header-bar{flex-wrap:wrap;padding:10px 16px;}
@@ -66,6 +133,8 @@ body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(-
   .hero{padding:42px 16px 50px;}
   .hero h1{font-size:28px;}
   .info-list{grid-template-columns:1fr;}
+  .files-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
+  .file-preview{height:150px;}
 }
 </style>
 </head>
@@ -76,80 +145,715 @@ body{font-family:"Open Sans","Segoe UI",Tahoma,Arial,sans-serif;background:var(-
     <span class="site-name">Aisha Al-Khutaimi</span>
     <nav class="nav-links">
       <span class="search">🔍</span>
-      <a href="#" class="active">الرئيسة <span class="caret">▼</span></a>
-      <a href="#">رحلة الدبلوم <span class="caret">▼</span></a>
-      <a href="#">معايير المعلمين <span class="caret">▼</span></a>
+      <a href="#home" id="nav-home" class="active" onclick="showView('home');return false;">الرئيسة <span class="caret">▼</span></a>
+      <a href="#home" onclick="showView('home');return false;">رحلة الدبلوم <span class="caret">▼</span></a>
+      <a href="#standards" id="nav-standards" onclick="showView('standards');return false;">معايير المعلمين <span class="caret">▼</span></a>
       <a href="#">بصمات تربوية</a>
     </nav>
   </header>
 
   <div class="hero">
-    <h1>رحلة الدبلوم</h1>
+    <h1 id="heroTitle">رحلة الدبلوم</h1>
     <div class="gold-line"></div>
-    <p>توثيق مسيرتي في الدبلوم المهني في التعليم</p>
+    <p id="heroSub">توثيق مسيرتي في الدبلوم المهني في التعليم</p>
   </div>
 </div>
 
 <section class="sections">
   <div class="container">
 
-    <div class="acc-item">
-      <button class="acc-header" onclick="toggleAcc(this)">
-        <span>المعلومات الأساسية</span><span class="arrow">⌄</span>
-      </button>
-      <div class="acc-lines"><span></span><span></span></div>
-      <div class="acc-body">
-        <ul class="info-list">
-          <li><span class="info-label">اسم المعلم الطالب:</span> عائشة علي فالح شطي الخطيمي</li>
-          <li><span class="info-label">التخصص / المسار:</span> معلم مجال اجتماعيات</li>
-          <li><span class="info-label">المرشد الأكاديمي:</span> د. نور العمري</li>
-          <li><span class="info-label">الرقم الوزاري / الأكاديمي:</span> 142075</li>
-        </ul>
+    <!-- ===================== عرض الرئيسة / رحلة الدبلوم ===================== -->
+    <div id="view-home" class="view active">
+
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>المعلومات الأساسية</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <ul class="info-list">
+            <li><span class="info-label">اسم المعلم الطالب:</span> عائشة علي فالح شطي الخطيمي</li>
+            <li><span class="info-label">التخصص / المسار:</span> معلم مجال اجتماعيات</li>
+            <li><span class="info-label">المرشد الأكاديمي:</span> د. نور العمري</li>
+            <li><span class="info-label">الرقم الوزاري / الأكاديمي:</span> 142075</li>
+          </ul>
+        </div>
       </div>
+
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>الدورات التدريبية والشهادات</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <ul>
+            <li>الشهادة الجامعية</li>
+            <li>النوع الاجتماعي</li>
+            <li>إدماج النوع الاجتماعي</li>
+            <li>سراج</li>
+            <li>اصنع مستقبل طلابك: ستيم (STEM) في التعليم</li>
+            <li>لنعلم بذكاء: الذكاء الاصطناعي في التعليم</li>
+            <li>هندسة الأوامر في التعليم</li>
+            <li>إدارة السلوك – المرشدين ومقدمي الرعاية</li>
+            <li>أساسيات العمل عبر الإنترنت</li>
+            <li>دورات ICDL</li>
+            <li>تطوير المناهج</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>المؤهلات الأكاديمية</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <ul>
+            <li>بكالوريوس معلم مجال اجتماعيات</li>
+            <li>خبرة 20 عاماً في المدارس الحكومية</li>
+            <li>قائمة بمشاريع الدبلوم والأنشطة التربوية.</li>
+          </ul>
+        </div>
+      </div>
+
     </div>
 
-    <div class="acc-item">
-      <button class="acc-header" onclick="toggleAcc(this)">
-        <span>الدورات التدريبية والشهادات</span><span class="arrow">⌄</span>
-      </button>
-      <div class="acc-lines"><span></span><span></span></div>
-      <div class="acc-body">
-        <ul>
-          <li>الشهادة الجامعية</li>
-          <li>النوع الاجتماعي</li>
-          <li>إدماج النوع الاجتماعي</li>
-          <li>سراج</li>
-          <li>اصنع مستقبل طلابك: ستيم (STEM) في التعليم</li>
-          <li>لنعلم بذكاء: الذكاء الاصطناعي في التعليم</li>
-          <li>هندسة الأوامر في التعليم</li>
-          <li>إدارة السلوك – المرشدين ومقدمي الرعاية</li>
-          <li>أساسيات العمل عبر الإنترنت</li>
-          <li>دورات ICDL</li>
-          <li>تطوير المناهج</li>
-        </ul>
-      </div>
-    </div>
+    <!-- ===================== عرض معايير المعلمين ===================== -->
+    <div id="view-standards" class="view">
 
-    <div class="acc-item">
-      <button class="acc-header" onclick="toggleAcc(this)">
-        <span>المؤهلات الأكاديمية</span><span class="arrow">⌄</span>
-      </button>
-      <div class="acc-lines"><span></span><span></span></div>
-      <div class="acc-body">
-        <ul>
-          <li>بكالوريوس معلم مجال اجتماعيات</li>
-          <li>خبرة 20 عاماً في المدارس الحكومية</li>
-          <li>قائمة بمشاريع الدبلوم والأنشطة التربوية.</li>
-        </ul>
+      <!-- أولًا: أدلة المعرفة المهنية -->
+      <h2 class="major-title">أولًا: أدلة المعرفة المهنية</h2>
+
+      <!-- 1 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>1. المقالة النقدية - المقالات التأملية</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1RnjntI5VWUse0r4t1eRJ8O6WwfYo7OU2/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1RnjntI5VWUse0r4t1eRJ8O6WwfYo7OU2/edit" target="_blank">مقال تأملي حول إدارة سؤال طالب عن فلسطين والتفكير التاريخي والبحث الاستقصائي</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1La6esP4_jQOVVIQ7r0R_pi2P40U-FP4H/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1La6esP4_jQOVVIQ7r0R_pi2P40U-FP4H/edit" target="_blank">مقال تأملي حول التقويم التكويني وبطاقة الخروج في درس الأنشطة البشرية</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1Z27htiZanwdlLc9tMbnPaD5akzZXx1JT/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1Z27htiZanwdlLc9tMbnPaD5akzZXx1JT/edit" target="_blank">مقال تأملي حول فوائد وتحديات وخطط توظيف الذكاء الاصطناعي في التعليم الإلكتروني</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1tbFXjzWv-1ff6kBpCVm8Ikcpg5s-urMK/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1tbFXjzWv-1ff6kBpCVm8Ikcpg5s-urMK/edit" target="_blank">مقال ختامي</a></div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <!-- 2 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>2. تحليل محتوى دروس</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1z77B02xkKkom_Ev6MynZN3O4VNRJYkVt/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1z77B02xkKkom_Ev6MynZN3O4VNRJYkVt/edit" target="_blank">تحليل محتوى - العالم من حولي - الصف الرابع</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1aNRn7GWFAvoJ0OHzD2UjL7CtcmZ2w7GF/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1aNRn7GWFAvoJ0OHzD2UjL7CtcmZ2w7GF/edit" target="_blank">جدول تحليل محتوى لإعداد الاختبار (4 دروس، 8 نتاجات)</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>3. نماذج من مهمات المساق الأول الرئيسية</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/13_rz3PBvyYcie3pC4Zz61uvjR6Vxbk5L/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/13_rz3PBvyYcie3pC4Zz61uvjR6Vxbk5L/edit" target="_blank">نموذج يضم مثال اللغة العربية من الدليل مع تعديل أسئلة الوحدة الأولى</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1x9JI04LIDBPJVNpd5HkFWs3MxpEbg28l/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1x9JI04LIDBPJVNpd5HkFWs3MxpEbg28l/edit" target="_blank">إعادة صياغة خطة درس التربية الفنية (الخط والخداع البصري) للمسار العام</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/13MLKUrg87PGjaqhidsWhKlOcfI1Ah__X/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/13MLKUrg87PGjaqhidsWhKlOcfI1Ah__X/edit" target="_blank">التخطيط في ظل نظريات التعلم - رحلة المستكشف الصغير</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1TP_5oWnCBpmlrN52JEfrHjsVlKytb2mf/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1TP_5oWnCBpmlrN52JEfrHjsVlKytb2mf/edit" target="_blank">تقييم الخطة المعيارية - كفاح أديسون</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1dosMmRCjsfn1shNuaemM-rAT7PRAXZhI/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1dosMmRCjsfn1shNuaemM-rAT7PRAXZhI/edit" target="_blank">تقييم الخطة المعيارية - معيار SMART و Rubric</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1VtKqGgx0aboSQ343ZzE5Dqls1hca4Lhd/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1VtKqGgx0aboSQ343ZzE5Dqls1hca4Lhd/edit" target="_blank">جدول اختيار ومسوّغ استراتيجيات التدريس لثلاثة صفوف ومباحث</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>4. نماذج من دراسة الحالة من المساق الأول</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1qm_Uc3l7U1Ge8ZYmBQFrDBqtS7GI6wGo/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1qm_Uc3l7U1Ge8ZYmBQFrDBqtS7GI6wGo/edit" target="_blank">دراسة حالة - الطالب أحمد - عسر القراءة - الصف الثالث</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1SVNBWUuRIo0x-llKdaqh_QX27t0GCWxD/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1SVNBWUuRIo0x-llKdaqh_QX27t0GCWxD/edit" target="_blank">دراسة حالة - الطالبة الموهوبة رنا - الصف الخامس</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1J1GDWft9s5rT7rrLomb_3DXMR2D96q2L/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1J1GDWft9s5rT7rrLomb_3DXMR2D96q2L/edit" target="_blank">دراسة حالة - التوتر التربوي والتغيير - ميرفت وسلوى</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1raAlBXL8xZoc5t9neDReENLHTGRPSQxm/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1raAlBXL8xZoc5t9neDReENLHTGRPSQxm/edit" target="_blank">دمج طالب في التعلم - اضطراب القلق - عائشة علي الخطيمي</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/15lFmTen_hyOYEXXMhsM0B0BJf0Gdzj-F/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/15lFmTen_hyOYEXXMhsM0B0BJf0Gdzj-F/edit" target="_blank">دمج أصحاب العلاقة - ولي أمر - الخريطة وعناصرها</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>5. تحليل ممارسات صفية بناء على فهم المساق الأول</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1yvrohrajr3Eacu5woyejRZ3xr1Ovzb-V/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1yvrohrajr3Eacu5woyejRZ3xr1Ovzb-V/edit" target="_blank">ممارسات تعليمية تدعم التعلم - عائشة الخطيمي</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1n4TJ8xqs18wId59XgeeXW7e1AToEKSNC&sz=w600" loading="lazy" alt="توثيق صفي"></div>
+              <div class="file-title"><a href="https://drive.google.com/file/d/1n4TJ8xqs18wId59XgeeXW7e1AToEKSNC/view" target="_blank">توثيق صفي - الخريطة وعناصرها</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ثانيًا: أدلة الممارسة المهنية -->
+      <h2 class="major-title">ثانيًا: أدلة الممارسة المهنية</h2>
+
+      <!-- 1 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>1. خطط دروس توضح دمج المعرفة التربوية بالمبحث</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1hXBWBt-0bI3_0kGBld6JylsxRKuWVhao/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1hXBWBt-0bI3_0kGBld6JylsxRKuWVhao/edit" target="_blank">خطة الحصة الأولى لدرس الدستور (45 دقيقة، التعرف والتصنيف الأولي)</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1ytIouH51PaOC--WvJogzpvPQbL2hszI2/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1ytIouH51PaOC--WvJogzpvPQbL2hszI2/edit" target="_blank">خطة الحصة الثانية لدرس الدستور (45 دقيقة، تطبيق جديد وتبرير)</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1mfUle1NPuFguSeb8ARRlhCEJm0zTv1SP/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1mfUle1NPuFguSeb8ARRlhCEJm0zTv1SP/edit" target="_blank">خطة توظيف تطبيق Mentimeter في درس الدستور للصف الرابع مع التأمل</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1k7gMS6fDpeNEtBAklpB_dhAUwfJnCyOr/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1k7gMS6fDpeNEtBAklpB_dhAUwfJnCyOr/edit" target="_blank">خطة حصة تعليم مصغر (15 د) لدرس الأنشطة البشرية مع Wordwall</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1J8ta_ZA_x7VQrEh5udkaXpcKk6-jSIbe/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1J8ta_ZA_x7VQrEh5udkaXpcKk6-jSIbe/edit" target="_blank">خطة درس الحياة البرية (المحميات، رموز الأردن، الملكية لحماية الطبيعة)</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/11Lvb1wLHxtOnR-8KZhSLpVIShFe_64PK/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/11Lvb1wLHxtOnR-8KZhSLpVIShFe_64PK/edit" target="_blank">خطة درس الحياة البرية (حصتان) بنماذج ميرل وجانيه وUDL وكولب</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/18U0-WoKmcqKcAJz4O96nhUYSB3klRXFm/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/18U0-WoKmcqKcAJz4O96nhUYSB3klRXFm/edit" target="_blank">خطة درس الزراعة (حصة 45 دقيقة) مع دمج Magic School وأنشطة متمايزة</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/12UGYZO6zYLIjt6vU6xXrheAXVQ6KPNyq/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/12UGYZO6zYLIjt6vU6xXrheAXVQ6KPNyq/edit" target="_blank">خطة درس الصناعة (تحويلية، استخراجية، رقمية) مع بطاقة ملاحظة</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1V_0nFTrQaYtK0tUsheDqwBxQ1sxrzERY/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1V_0nFTrQaYtK0tUsheDqwBxQ1sxrzERY/edit" target="_blank">خطة درس توظيف Canva Magic Media وGemini وWordwall في درس الأنشطة البشرية</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1wYEBzwp4obChZMcI0Zx-71_WoSGdjMat/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1wYEBzwp4obChZMcI0Zx-71_WoSGdjMat/edit" target="_blank">خطة درس حصة واحدة حول معركة الكرامة (21 آذار 1968م)</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1R0OJE7gDiV5tv7NnjAZQ_9CJuMDXcW3h/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1R0OJE7gDiV5tv7NnjAZQ_9CJuMDXcW3h/edit" target="_blank">خطة درس مصغر 2 الأنشطة البشرية وأثرها في البيئة (PowerPoint وWordwall)</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1TXYh2aHfkwP1vnoFMz-XnPPQMiRWKO3F/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1TXYh2aHfkwP1vnoFMz-XnPPQMiRWKO3F/edit" target="_blank">خطة درس معبأة لجلسة التدريس المصغّر 2</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1o8PKgSF5k2rQx2L5d3pRsYMovKYg6Q7P/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1o8PKgSF5k2rQx2L5d3pRsYMovKYg6Q7P/edit" target="_blank">خطة مصغرة تدمج Canva Magic Media وGeminiChatGPT وWordwall</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1VxwItINZOApvjmwO7Yds5tPfBAa-hRqk/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1VxwItINZOApvjmwO7Yds5tPfBAa-hRqk/edit" target="_blank">خطة درس - الحياة البرية - مكتملة</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1nNa3bMdlU_xGrSgCzYXfiSGdAWWBh0Dq/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1nNa3bMdlU_xGrSgCzYXfiSGdAWWBh0Dq/edit" target="_blank">خطة درس - الخريطة وعناصرها - الصف الرابع</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1Zs-PDG3CE00QdPOwrDGqkbVGFhNjrkcn/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1Zs-PDG3CE00QdPOwrDGqkbVGFhNjrkcn/edit" target="_blank">خطة درس - بلاد الشام والعراق - حصة 45 دقيقة</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1Bnw82XiVvfxUEEZ8CS72HGY0ZNCGL8Td/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1Bnw82XiVvfxUEEZ8CS72HGY0ZNCGL8Td/edit" target="_blank">خطة درس - بلاد الشام والعراق - مع التمايز والتأمل</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1Yzi5Vna1-XFRqQD9ES9dXss05XXb7Bfb/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1Yzi5Vna1-XFRqQD9ES9dXss05XXb7Bfb/edit" target="_blank">خطة درس - بلاد الشام والعراق - نسخة مختصرة</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1s2YearApXNm4L1KN9KHT9Rw-tXOfZ94f/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1s2YearApXNm4L1KN9KHT9Rw-tXOfZ94f/edit" target="_blank">بطاقة درس - بلاد الشام والعراق - الصف الرابع</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/198onZehrZjOygHLlhO5De2iQCx1pMMqx/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/198onZehrZjOygHLlhO5De2iQCx1pMMqx/edit" target="_blank">نسخة متقاربة من خطة الذكاء الاصطناعي مضافاً إليها فقرة «التأمل الذاتي»</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>2. أنشطة صفية مبتكرة</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1APLxOS1tbsUMRbd1UDcO1hb4WgRGzSDl&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1APLxOS1tbsUMRbd1UDcO1hb4WgRGzSDl/view" target="_blank">إذاعة مدرسية وطنية وتوعوية بإشراف عائشة الخطيمي</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1R6i_XTTbrMNyxws3rN85f9bu0_To_PpC&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1R6i_XTTbrMNyxws3rN85f9bu0_To_PpC/view" target="_blank">أنشطة الزيتون والطبيعة متبوعة بملصق رسالة صحية عن الوقاية</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1qXYSHZ4905q_wAlE2PNY3i43IMSP82AO&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1qXYSHZ4905q_wAlE2PNY3i43IMSP82AO/view" target="_blank">أنشطة الصف المناوب الرابع متبوعة بملصق رسالة صحية حول النظر في الشاشات</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1KVqUHKEOg0MM19i4V587rDFl0tS57hue&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1KVqUHKEOg0MM19i4V587rDFl0tS57hue/view" target="_blank">إنفوجرافيك مبادرة إعادة تدوير الورق بإشراف بدور العزة ولجنة التدوير</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1goGSJ_BbccgXJbeqbk5ZHI9JrA1cewDq&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1goGSJ_BbccgXJbeqbk5ZHI9JrA1cewDq/view" target="_blank">بطاقات المستوى الأول (يونس وميار) متبوعة بمنشور تعزية لأهل الكرك</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1LzfujI4GP0go4FiVbtOqFVp_qWKFCz0T&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1LzfujI4GP0go4FiVbtOqFVp_qWKFCz0T/view" target="_blank">تصميم تكريم شهداء الأردن من منشور المدرسة</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=10W1_x0rZ3ECOW3b1jqJXbvZLYKZrKLjv&sz=600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/10W1_x0rZ3ECOW3b1jqJXbvZLYKZrKLjv/view" target="_blank">زاوية الأركان والعجلات التفاعلية واللافتات في مهرجان اللغة العربية</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1w0I9coLvoCtDvZyeyOyP9WBcbkkATgxg&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1w0I9coLvoCtDvZyeyOyP9WBcbkkATgxg/view" target="_blank">صور مجمعة لركن فرسان اللغة العربية ومعرض الأركان</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1GxhlTczpG32KR11YN4EQsGmWn5qBCI3V&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1GxhlTczpG32KR11YN4EQsGmWn5qBCI3V/view" target="_blank">لوحة أشهار علماء اللغة العربية (عمل الطالب أمير لؤي بركة)</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1FfJIeNfJiK3lJE7_92EbJT8kFTJj0nvs&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1FfJIeNfJiK3lJE7_92EbJT8kFTJj0nvs/view" target="_blank">لوحة اليوم العالمي للغة العربية ومشاركة الطلبة</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1pIAizA8SnoRElTjKLCzGiOw2g59G8G21&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1pIAizA8SnoRElTjKLCzGiOw2g59G8G21/view" target="_blank">مجلة أسبوعية (العدد 1) من مبادرة بيئتنا الأجمل حول النظافة الشخصية</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=113-t5AUtKsAZ9FIK5MZ3JTXpy5vG-Ggt&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/113-t5AUtKsAZ9FIK5MZ3JTXpy5vG-Ggt/view" target="_blank">مجلة أسبوعية (العدد 2) من مبادرة بيئتنا الأجمل بإشراف دلال أبو جودة</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1RqPJs9uAIwrB_9mzpBw7P4Puqb_LuzOq&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1RqPJs9uAIwrB_9mzpBw7P4Puqb_LuzOq/view" target="_blank">مشاركة الطلاب في الانتخابات البرلمانية الطلابية ووضع بطاقة الاقتراع</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1jM8B4e7LigOqCfpm9PDLB8N7ud2jwVRk&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1jM8B4e7LigOqCfpm9PDLB8N7ud2jwVRk/view" target="_blank">مشاركة طلبة الكشافة بصور وصفي التل والعلم الأردني</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1nS8-hwIyqa-GD-tLV768L_JeUZLh7bVA&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1nS8-hwIyqa-GD-tLV768L_JeUZLh7bVA/view" target="_blank">ملصق مبادرة إعادة تدوير الورق متبوعاً بمنشور زيارة إشرافية تفقدية</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1r8B5NIszzMW8ZEGfeNtl4qnA6iFKOw8L&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1r8B5NIszzMW8ZEGfeNtl4qnA6iFKOw8L/view" target="_blank">ملصقات لجنة كشافة مدرسة الجويدة الأساسية الثانية باستذكار الراحل الحسين بن طلال</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1F-we7cVLea5jmOvl1kLD8MDBRDt3eCXw&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1F-we7cVLea5jmOvl1kLD8MDBRDt3eCXw/view" target="_blank">منشور السلام الملكي الأردني وبطاقة الطالب عبدالله محمد مسلم (الرابع د) وأنشطة فنية</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=17C9B1ArBDIzL8Jv8FuWQCHziIU57ZgLC&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/17C9B1ArBDIzL8Jv8FuWQCHziIU57ZgLC/view" target="_blank">منشور أنشطة العلم الأردني والفلسطيني ورسومات الطلبة متبوعاً ببطاقات مبادرة صف بلا ضعف</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1H2uls81udQ6CIKXDIbPZfHj9XLPBGy_Z&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1H2uls81udQ6CIKXDIbPZfHj9XLPBGy_Z/view" target="_blank">منشور أنشطة يوم الطفل العالمي وتعليق على المعلمة رانيا</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1QsaUgQVqxv7liCWdZKsdHDS_UOS9JO9b&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1QsaUgQVqxv7liCWdZKsdHDS_UOS9JO9b/view" target="_blank">منشور ترسيخ قيم التسامح ومحبة ونبذ العنف متبوعاً ببطاقة أبطال القراءة</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1BOT9F-u8bu7w9GU06u8dsQBafnPbVJ9b&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1BOT9F-u8bu7w9GU06u8dsQBafnPbVJ9b/view" target="_blank">منشور تكريم المعلمات وتوزيع الحلوى بمناسبة يوم المعلم</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=15cvr2mNecnh-qXZzS2OYynTzIXtmyqvY&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/15cvr2mNecnh-qXZzS2OYynTzIXtmyqvY/view" target="_blank">منشور حملة النظافة ضمن مبادرة لمدرستي أنتمي وبيئتي الأجمل</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1mNj4X9IGO1hcYBnGmcuNacZ1OsE3_Bzc&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1mNj4X9IGO1hcYBnGmcuNacZ1OsE3_Bzc/view" target="_blank">منشور درس تطبيقي للسلام الملكي والنشيد الوطني بمشاركة عائشة الخطيمي وزميلاتها</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1yhtpRc-YmJR60dYgE1fhJX1mOhDjqDmz&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1yhtpRc-YmJR60dYgE1fhJX1mOhDjqDmz/view" target="_blank">منشور مهرجان اللغة العربية وتعليق على المعلمة سهى وصور تكريم الطلبة</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1qeTdhcTvJl6W4uRW_DvWlJec-yktJKQm&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1qeTdhcTvJl6W4uRW_DvWlJec-yktJKQm/view" target="_blank">منشور نشاط راقي بأخلاقي لطلبة الصف الرابع بإشراف نسرين أبو يحيى وآيات العدوان</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1zJFz0QqrOFQI03auhCoMZN4AikKwPh_y&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1zJFz0QqrOFQI03auhCoMZN4AikKwPh_y/view" target="_blank">ورشة عمل تطبيقية للمعلمات حول منصة أجيال بإشراف المديرة مثايل العراقبة</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1o_o5_PjXqzcdgBdyRkDqHlRj-2BBya8F&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1o_o5_PjXqzcdgBdyRkDqHlRj-2BBya8F/view" target="_blank">شكر المعلمة عائشة الخطيمي لطلبة الرابع على أنشطة الدراسات الاجتماعية والتربية الإسلامية</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1D73qeurDXQNXE-ksW8qUl4MFIHfxdPTv&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1D73qeurDXQNXE-ksW8qUl4MFIHfxdPTv/view" target="_blank">لقطة شاشة لمنشور شكر عائشة الخطيمي لطلاب الرابع</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1F8eLUC_qpIksjjNOdVnewQ_ePgD_aBM1&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1F8eLUC_qpIksjjNOdVnewQ_ePgD_aBM1/view" target="_blank">صورة صفية لطلاب يجلسون على مقاعدهم وأمامهم الكتب المدرسية</a></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>3. نماذج من مهمات المساق الثاني الرئيسية</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1v-pXfWNspZ7igRdxmPZZdLqXI3lZnktl/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1v-pXfWNspZ7igRdxmPZZdLqXI3lZnktl/edit" target="_blank">دراسة حالة حول دمج Magic School في دورة الماء (العلوم)</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1yPJhQlAxhdmjAG0bWiXg2y32gduRW1h_/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1yPJhQlAxhdmjAG0bWiXg2y32gduRW1h_/edit" target="_blank">دراسة حالة لتوظيف 10 أدوات رقمية (حالة المعلم عماد) مع تغذية راجعة</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1JOC1DE0NMOAHd5KKTockddCxjBWwSg4p/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1JOC1DE0NMOAHd5KKTockddCxjBWwSg4p/edit" target="_blank">دراسة حالة لتوظيف الذكاء الاصطناعي في النطق والتحدث (الصف العاشر)</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/presentation/d/17vC4M-bcCNlHYwGVJF8aNucb3gVJf6kQ/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/presentation/d/17vC4M-bcCNlHYwGVJF8aNucb3gVJf6kQ/edit" target="_blank">درس مصغر 1 عرض تقديمي بإعداد عائشة الخطيمي لوحدة الإنسان والبيئة</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/presentation/d/1gzDjilfCU3WWV0x5IYzERSba_tWdkjgP/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/presentation/d/1gzDjilfCU3WWV0x5IYzERSba_tWdkjgP/edit" target="_blank">درس مصغر 2 عرض تقديمي لدرس الأنشطة البشرية مع Wordwall وبطاقة خروج</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1V0G6qb8fIULNDFGIbC_P22txYrDmdLlo/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1V0G6qb8fIULNDFGIbC_P22txYrDmdLlo/edit" target="_blank">مستند الإجابة - توظيف تطبيقات الذكاء الاصطناعي 2</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1vxqrGb0ejGTx0h16PRAmbqmHzLjQtqP9/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1vxqrGb0ejGTx0h16PRAmbqmHzLjQtqP9/edit" target="_blank">نموذج دراسة حالة (142075) حول توظيف الذكاء الاصطناعي وفق ICARE</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1UMT0RS7PTrBfodsliMgO4iDfZF-RzbGo/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1UMT0RS7PTrBfodsliMgO4iDfZF-RzbGo/edit" target="_blank">نموذج تغذية راجعة واستراتيجيات تطوير للتدريس المصغر</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1-bszxSo2Gdp0YufHA_MdqqU5KRRcRLRw/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1-bszxSo2Gdp0YufHA_MdqqU5KRRcRLRw/edit" target="_blank">نموذج التغذية الراجعة من شذى سكر (إشراف نور العمري)</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>4. مخطط البحث الاستقصائي</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1MSESnRSd3m2iNQHCNQMqTgYiMIq_1mn7/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1MSESnRSd3m2iNQHCNQMqTgYiMIq_1mn7/edit" target="_blank">مخطط تقرير البحث الاستقصائي (6 أقسام ومراجع) لدرس الدستور</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1_cDzFZz3Wv9NZc7QHYDTuMB2fQcq2NRP/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1_cDzFZz3Wv9NZc7QHYDTuMB2fQcq2NRP/edit" target="_blank">الأجزاء الثلاثة للبحث الاستقصائي (المجموعات الصغيرة، 15 طالباً)</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1BmF2OZtQZKD8ork3oa-Rj_M37APR6AsE/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1BmF2OZtQZKD8ork3oa-Rj_M37APR6AsE/edit" target="_blank">نموذج السؤال الاستقصائي بإشراف د. نور العمري</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1TCV2kJ0CXWIG_lqTNJVUX24ZmuybxujR/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1TCV2kJ0CXWIG_lqTNJVUX24ZmuybxujR/edit" target="_blank">نموذج سؤال استقصائي (مفرد مهارة حل المشكلات البيئية) بإشراف د. نور العمري</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1pAev-2DrcESqR6S5XfgJ3RyWFEva_T4H/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1pAev-2DrcESqR6S5XfgJ3RyWFEva_T4H/edit" target="_blank">نموذج سؤال استقصائي لدرس الدستور (تصنيف الحقوق وتنظيمها)</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/17aSylemMr3bU15JuNA_Wnm4ImdOHfevF/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/17aSylemMr3bU15JuNA_Wnm4ImdOHfevF/edit" target="_blank">مراجعة وتعديل أسئلة استقصائية لمباحث وصفوف متعددة</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>5. تقرير البحث الاستقصائي</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/107fhxnzl23fupe5tDAXuaG1_KpBt1ZP-/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/107fhxnzl23fupe5tDAXuaG1_KpBt1ZP-/edit" target="_blank">تقرير البحث الاستقصائي حول تصنيف الحقوق وتنظيمها لدى 15 طالباً</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1Na_CwG2aJzv2eJK7QP1uQLNdc5YYUOTv/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1Na_CwG2aJzv2eJK7QP1uQLNdc5YYUOTv/edit" target="_blank">تقييم ونقاط تطوير لتقرير طالب حول دور المرأة الأردنية في الزراعة وتربية المواشي</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>6. صور وفيديوهات تطبيق البحث الاستقصائي</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1WE2Rm_-dk9MuPqGkGkjNpjDxRkiSRC4G&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1WE2Rm_-dk9MuPqGkGkjNpjDxRkiSRC4G/view" target="_blank">تصنيف الحقوق (مدنية، سياسية، اجتماعية وثقافية) على السبورة</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1RqnlWwo7W3WRRktIbzG4nXy3IMVBIPKW&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1RqnlWwo7W3WRRktIbzG4nXy3IMVBIPKW/view" target="_blank">تصوير سبورة درس الدستور وبطاقات المراحل التاريخية</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1iHpuufB3PVCRwdnRHb_xiOXxb_-MKmHy&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1iHpuufB3PVCRwdnRHb_xiOXxb_-MKmHy/view" target="_blank">تنفيذ نشاط المجال السياسي ضمن مجموعات تعلم صفية بإشراف عائشة الخطيمي</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1-r6HxurgFGK3FrwNkqehU8Wwiyb2JVnJ&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1-r6HxurgFGK3FrwNkqehU8Wwiyb2JVnJ/view" target="_blank">شرح درس الدستور وحقوق المواطن (2)</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1_4xQ9cMEn5l4ZcRS9_KGlMsfW3I_vWQr&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1_4xQ9cMEn5l4ZcRS9_KGlMsfW3I_vWQr/view" target="_blank">شرح درس الدستور وحقوق المواطن</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=14ic4xCs3pdbNbZsJTur6hOqqf8NL22gh&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/14ic4xCs3pdbNbZsJTur6hOqqf8NL22gh/view" target="_blank">صورة صفية لطلاب الصف الرابع أثناء العمل التعاوني على درس الدستور</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1xw6TK7xwCUF2kwIfZrHZefejVU5Eq92d&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1xw6TK7xwCUF2kwIfZrHZefejVU5Eq92d/view" target="_blank">طالب يحل ورقة عمل خارطة الأردن ومحافظاته في الصف</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1a54t3j5P3B79HNsVZRtlZo23C8Ccfm9K&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1a54t3j5P3B79HNsVZRtlZo23C8Ccfm9K/view" target="_blank">طالب يلوّن ويحدد محافظات الأردن على ورقة عمل الاجتماعيات</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1Q86mqYIP9eGFMbnGSVb-uQOwwSJ0K_La&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1Q86mqYIP9eGFMbnGSVb-uQOwwSJ0K_La/view" target="_blank">طلاب الصف الرابع يحملون بطاقات الحقوق (الأمن، التعليم، التعبير...)</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1l4LdaXDbBY8HbokTK6bWmx3fFnZti2d0&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1l4LdaXDbBY8HbokTK6bWmx3fFnZti2d0/view" target="_blank">ورقة عمل مادة الاجتماعيات للصف الرابع حول خارطة الأردن ومحافظاته</a></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>7. العرض التقديمي لتقرير البحث الاستقصائي (البوستر)</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1QkjlZb17cZbsnbDfgvWpgzaR-ye0um6o&sz=w800" loading="lazy" alt="البوستر"></div>
+              <div class="file-title"><a href="https://drive.google.com/file/d/1QkjlZb17cZbsnbDfgvWpgzaR-ye0um6o/view?usp=drive_link" target="_blank">العرض التقديمي لتقرير البحث الاستقصائي (البوستر)</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>8. أدوات تقويم تم إعدادها أو اختبارات وجدول المواصفات</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/spreadsheets/d/1Y3AZtaXZROgtZmRhEAxu7J1N66-CYN8Z/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/spreadsheets/d/1Y3AZtaXZROgtZmRhEAxu7J1N66-CYN8Z/edit" target="_blank">تحليل نتائج اختبار الوحدة الأولى (الفرد والمجتمع) لـ 30 طالباً مع ورقة تأمل الممارسة</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/document/d/1mGm_dAI__AXEtZ_oI24fHybeNoydwKBc/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/document/d/1mGm_dAI__AXEtZ_oI24fHybeNoydwKBc/edit" target="_blank">تعديل وتقييم فقرات اختبار الوحدة الأولى (الفرد والمجتمع) مع معايير الصياغة والكفايات</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/document/d/15KU0TqR1xagznBLqOcTyCQ32MeF7ZE_Z/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/document/d/15KU0TqR1xagznBLqOcTyCQ32MeF7ZE_Z/edit" target="_blank">جدول وملخص مقارنة بين الحصة الأولى (55.3%) والثانية (82%)</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/document/d/1ErNH7kxbIv_pQMOJQRNA62X42kAOaa0u/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/document/d/1ErNH7kxbIv_pQMOJQRNA62X42kAOaa0u/edit" target="_blank">رصد أداء 15 طالباً في الحصة الأولى (166300 — 55.3%)</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/document/d/1o-37jJfVm6Nu6z_-pW6pZZ8U91xLK4bz/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/document/d/1o-37jJfVm6Nu6z_-pW6pZZ8U91xLK4bz/edit" target="_blank">رصد أداء 15 طالباً في الحصة الثانية (246300 — 82%)</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/spreadsheets/d/1lGb32j4xPFqu4Vh4yKfAGAcfzru5wr1O/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/spreadsheets/d/1lGb32j4xPFqu4Vh4yKfAGAcfzru5wr1O/edit" target="_blank">مصنف تحليل درجات (30 طالباً) مع تأمل الممارسة للشعبة (د)</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/document/d/1bViRFA3URJWV3SZ9pLzyfYvGb7seuiO-/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/document/d/1bViRFA3URJWV3SZ9pLzyfYvGb7seuiO-/edit" target="_blank">مهمة تصميم موقف تقويمي وقائمة رصد (الزراعة البعلية والمروية)</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/spreadsheets/d/1pEBRZgWpuQ0WlO_At-2pm9WIWSXzllkS/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/spreadsheets/d/1pEBRZgWpuQ0WlO_At-2pm9WIWSXzllkS/edit" target="_blank">نسخة محدثة من ملف تحليل نتائج اختبار طلبة الصف الرابع في الدراسات الاجتماعية</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/document/d/115pCx2H0D1WMFBWqqfvwtKAhyMWuXr0C/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/document/d/115pCx2H0D1WMFBWqqfvwtKAhyMWuXr0C/edit" target="_blank">نموذج تصميم موقف تقويمي الزراعة الصف الرابع</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/document/d/1GST1nDOyptO2I1MecMyIhry6tn7OoqMZ/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/document/d/1GST1nDOyptO2I1MecMyIhry6tn7OoqMZ/edit" target="_blank">نموذج توظيف التقويم لدرس الزراعة مع تأمل الممارسة ومراجعة شذى سكر</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/document/d/12X9sznh-T6CY3oDQEG0R8v3T8HCQgT7L/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/document/d/12X9sznh-T6CY3oDQEG0R8v3T8HCQgT7L/edit" target="_blank">مهمة توظيف التقويم - دراسات اجتماعية - الزراعة</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/document/d/1RQ6xpSxAFhI56ZkGw3pNBvGhxg1drs_m/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/document/d/1RQ6xpSxAFhI56ZkGw3pNBvGhxg1drs_m/edit" target="_blank">تغذية راجعة إملائية ومضمونية مع صورة دفتر طالب لدرس الزراعة</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/document/d/1Ts340Ney8KeTV6rHIxKobCLjfgdNTXwY/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/document/d/1Ts340Ney8KeTV6rHIxKobCLjfgdNTXwY/edit" target="_blank">تغذية راجعة</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/document/d/1tpWHH5zmggjR4GBw7SPJbRjMeVeDDcbP/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/document/d/1tpWHH5zmggjR4GBw7SPJbRjMeVeDDcbP/edit" target="_blank">تغذية راجعة - نشاط درس الزراعة ودور المرأة الأردنية</a></div></div>
+            <div class="file-card"><div class="file-preview"><iframe src="https://docs.google.com/document/d/1IgKz2hMyBIuBsIy-TolnZLmStn5A_6t3/preview" loading="lazy"></iframe></div><div class="file-title"><a href="https://docs.google.com/document/d/1IgKz2hMyBIuBsIy-TolnZLmStn5A_6t3/edit" target="_blank">نموذج دراسة حالة حول التقويم التكويني في درس الفاعل مع تضمين المعيار</a></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>9. استخدام أدوات رقمية في التدريس</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1zJFz0QqrOFQI03auhCoMZN4AikKwPh_y&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1zJFz0QqrOFQI03auhCoMZN4AikKwPh_y/view" target="_blank">ورشة عمل تطبيقية للمعلمات حول منصة أجيال بإشراف المديرة مثايل العراقبة</a></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>10. أداة التطور المهني البنائية والختامية</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1aDZT6Z9zuNw5n0O_DoyeUQP2-wJD6rxM/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1aDZT6Z9zuNw5n0O_DoyeUQP2-wJD6rxM/edit" target="_blank">اداة تقييم التطور المهني الأولى</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>11. تقرير الجلسة الإرشادية البنائية والختامية</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1vmYHoF486g7Tx2vDnTZMUhJ4FAWWa-e-/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1vmYHoF486g7Tx2vDnTZMUhJ4FAWWa-e-/edit" target="_blank">تقرير الجلسة الإرشادية الأولى</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>12. نموذج التغذية الراجعة للتدريس المصغر (عدد 2)</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1UMT0RS7PTrBfodsliMgO4iDfZF-RzbGo/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1UMT0RS7PTrBfodsliMgO4iDfZF-RzbGo/edit" target="_blank">نموذج تغذية راجعة واستراتيجيات تطوير للتدريس المصغر</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1-bszxSo2Gdp0YufHA_MdqqU5KRRcRLRw/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1-bszxSo2Gdp0YufHA_MdqqU5KRRcRLRw/edit" target="_blank">نموذج التغذية الراجعة من شذى سكر (إشراف نور العمري)</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>13. نموذج الملاحظة الرسمية (عدد 2)</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1VKVPGdC9Nor5y3YWkkX4PGbT-tcdteL2/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1VKVPGdC9Nor5y3YWkkX4PGbT-tcdteL2/edit" target="_blank">ملاحظة رسمية لحصة تعليم مصغر (15 د) بإشراف نور العمري ومراجعة شذى سكر</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1PxbiL6e0Wu_cyheJNYZzqiF9uCwIpyk7/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1PxbiL6e0Wu_cyheJNYZzqiF9uCwIpyk7/edit" target="_blank">نموذج ملاحظة رسمية معبأ بإشراف نور العمري ومراجعة شذى سكر</a></div>
+            </div>
+            <div class="file-card">
+              <div class="file-preview"><iframe src="https://docs.google.com/document/d/1XUY3euFrbesYE8k96UDtRvD9kGxaDbzg/preview" loading="lazy"></iframe></div>
+              <div class="file-title"><a href="https://docs.google.com/document/d/1XUY3euFrbesYE8k96UDtRvD9kGxaDbzg/edit" target="_blank">نموذج ملاحظة رسمية معبأ لدرس الصناعة بإشراف نور العمري ومراجعة شذى سكر</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ثالثًا: أدلة الأخلاقيات المهنية -->
+      <h2 class="major-title">ثالثًا: أدلة الأخلاقيات المهنية</h2>
+
+      <!-- 1 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>1. شهادات حضور لدورات تدريبية</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1g-5GV0E4q3nOPhb2_neJNbj1c5kEZj-h&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1g-5GV0E4q3nOPhb2_neJNbj1c5kEZj-h/view" target="_blank">تجميعة لـ 5 وثائق (شهادة تقدير 17-11-2025، دورة التصميم المعرفي 2021، شهادة حضور المعايير المهنية 15 ساعة، كتاب شكر 2021-2022، شهادة ورشة توظيف التكنولوجيا)</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1698HmRXO4lNiDF-vDJQjGTLsDBi1n31d&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1698HmRXO4lNiDF-vDJQjGTLsDBi1n31d/view" target="_blank">هندسة الأوامر في التعليم - عربي (28 ديسمبر 2026)</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1dQ2OYt29ZnX6WOGXqgDVukuXCXH9FEim&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1dQ2OYt29ZnX6WOGXqgDVukuXCXH9FEim/view" target="_blank">إدارة السلوك - المرشدين ومقدمي الرعاية (16 أغسطس 2026)</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1GU5pZU5GwP-p99OOaXPVrEvW62EBtdgo&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1GU5pZU5GwP-p99OOaXPVrEvW62EBtdgo/view" target="_blank">اصنع مستقبل طلبتك ستيم في التعليم (14 أغسطس 2026)</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1MMCxGOb-7fVGOX6xqlxO6bQnp3I-v9q7&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1MMCxGOb-7fVGOX6xqlxO6bQnp3I-v9q7/view" target="_blank">الثقافة الرقمية أساسيات العمل عبر الإنترنت (8 أبريل 2026)</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1rYTITht-aJBWHkRGDdRzLXWZtVTwX8oL&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1rYTITht-aJBWHkRGDdRzLXWZtVTwX8oL/view" target="_blank">لنتعلّم بذكاء الذكاء الاصطناعي في التعليم — لقطة شاشة (16 أغسطس 2026)</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=133-rddGKTaxAjGb23M2Q2L9ePRexGcCy&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/133-rddGKTaxAjGb23M2Q2L9ePRexGcCy/view" target="_blank">لنتعلّم بذكاء الذكاء الاصطناعي في التعليم — نسخة مطابقة للمحتوى (16 أغسطس 2026)</a></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>2. تقييمات من مشرفين أو من الصديق الناقد أو مدير المدرسة</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=13TRmOagxdJ6-CCNLRnTzOqhkYw5SVdH8&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/13TRmOagxdJ6-CCNLRnTzOqhkYw5SVdH8/view" target="_blank">زيارة المشرف التربوي وحضور حصة صفية ومجتمع تعلم مع عائشة الخطيمي والمديرة</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1V7XsIWUiWWqqlIgK8Q6Qk3awckJrdMGN&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1V7XsIWUiWWqqlIgK8Q6Qk3awckJrdMGN/view" target="_blank">زيارة المشرف التربوي ومجتمع تعلم للدراسات الاجتماعية وتفقد السجلات الرسمية</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1FPJ6ffa10ITgclxh41euJp7VCa-FpZZV&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1FPJ6ffa10ITgclxh41euJp7VCa-FpZZV/view" target="_blank">منشور اجتماع المديرة مثايل العراقبة حول الاختبارات والتقييمات النهائية</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=17fQMFDFxdVQ4JDti4q9zSKD87I7JLwKq&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/17fQMFDFxdVQ4JDti4q9zSKD87I7JLwKq/view" target="_blank">منشور اجتماع المديرة مثايل العراقبة ونقل أثر منصة أجيال والنتائج النهائية</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1JQsVnu6QJrTlpIJknoI3AwvZO6SD3iJk&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1JQsVnu6QJrTlpIJknoI3AwvZO6SD3iJk/view" target="_blank">منشور اجتماعلقاء في المدرسة ضمن مبادرة لمدرستي أنتمي والخطة التطويرية</a></div></div>
+            <div class="file-card"><div class="file-preview"><img src="https://drive.google.com/thumbnail?id=1ipWl4So8oPzeHNfAIxXjumxGSili3027&sz=w600" loading="lazy"></div><div class="file-title"><a href="https://drive.google.com/file/d/1ipWl4So8oPzeHNfAIxXjumxGSili3027/view" target="_blank">النص الكامل لمنشور الورشة التدريبية حول التعليم الدامج ومشاركة المديرة</a></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="acc-item">
+        <button class="acc-header" onclick="toggleAcc(this)">
+          <span>3. خطة تطوير مهني مستقبلية</span><span class="arrow">⌄</span>
+        </button>
+        <div class="acc-lines"><span></span><span></span></div>
+        <div class="acc-body">
+          <div class="files-grid">
+            <div class="placeholder-card">📌 قيد الإعداد — سيتم إدراج خطة التطوير المهني المستقبلية هنا</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- تم حذف بند 4: مقطع الفيديو الذي تم تصويره في اللقاء التأملي -->
+
     </div>
 
   </div>
 </section>
 
 <script>
-function toggleAcc(btn){ btn.parentElement.classList.toggle('open'); }
+function toggleAcc(btn){
+  btn.parentElement.classList.toggle('open');
+}
+
+function showView(name){
+  document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+  var target = document.getElementById('view-' + name);
+  if(target){ target.classList.add('active'); }
+
+  var heroTitle = document.getElementById('heroTitle');
+  var heroSub = document.getElementById('heroSub');
+  if(name === 'standards'){
+    heroTitle.textContent = 'معايير المعلمين';
+    heroSub.textContent = 'توثيق الأداء وفق معايير المعلم الأردني';
+  } else {
+    heroTitle.textContent = 'رحلة الدبلوم';
+    heroSub.textContent = 'توثيق مسيرتي في الدبلوم المهني في التعليم';
+  }
+
+  var navHome = document.getElementById('nav-home');
+  var navStandards = document.getElementById('nav-standards');
+  if(navHome) navHome.classList.toggle('active', name === 'home');
+  if(navStandards) navStandards.classList.toggle('active', name === 'standards');
+
+  if(history.replaceState){
+    history.replaceState(null, '', '#' + name);
+  } else {
+    location.hash = name;
+  }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+  if(location.hash === '#standards'){
+    showView('standards');
+  } else {
+    showView('home');
+  }
+});
 </script>
 </body>
 </html>
-
